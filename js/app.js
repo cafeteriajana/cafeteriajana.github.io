@@ -69,7 +69,7 @@
   // para que nadie imprima un QR que lleve a un 404.
   function qrPendienteHtml() {
     return '<div class="qr-pendiente" role="status"><p>QR pendiente</p>' +
-      "<small>Pon el usuario de GitHub en config.url y ejecuta npm run qr.</small></div>";
+      "<small>Pon el usuario de GitHub en config.url y ejecuta npm run&nbsp;qr.</small></div>";
   }
   function qrPendiente(img) {
     img.insertAdjacentHTML("afterend", qrPendienteHtml());
