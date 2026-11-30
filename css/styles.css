@@ -293,6 +293,12 @@ main { padding: 1.75rem var(--hueco) 3rem; }
 .qr-lema { font-family: var(--f-titulo); font-style: italic; color: var(--tinta-suave); font-size: 1.05rem; }
 .qr-hoja .separador { width: 70%; margin: .9rem 0 1.1rem; }
 .qr-codigo { width: 58%; height: auto; }
+.qr-pendiente {
+  width: 58%; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .4rem; padding: 1rem; border: 1px dashed var(--dorado); text-align: center; color: var(--tinta-suave);
+}
+.qr-pendiente p { font: italic 500 1.5rem/1.1 var(--f-titulo); color: var(--chocolate); }
+.qr-pendiente small { font-size: .8rem; line-height: 1.35; }
 .qr-texto { font-size: 1.55rem; margin-top: 1rem; }
 .qr-ig { margin-top: .5rem; font-size: .95rem; }
 .qr-acciones { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }

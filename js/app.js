@@ -65,7 +65,19 @@
     img.onerror = null;
     if (img.parentNode) img.parentNode.replaceChild(div, img);
   }
-  window.JANA = { sinFoto: sinFoto };
+  // QR que falta (o con TU_USUARIO en config.url): aviso en su sitio y sin botón Imprimir,
+  // para que nadie imprima un QR que lleve a un 404.
+  function qrPendienteHtml() {
+    return '<div class="qr-pendiente" role="status"><p>QR pendiente</p>' +
+      "<small>Pon el usuario de GitHub en config.url y ejecuta npm run qr.</small></div>";
+  }
+  function qrPendiente(img) {
+    img.insertAdjacentHTML("afterend", qrPendienteHtml());
+    img.remove();
+    var b = document.getElementById("imprimir");
+    if (b) b.remove();
+  }
+  window.JANA = { sinFoto: sinFoto, qrPendiente: qrPendiente };
 
   /* ---------- horario ---------- */
   function tramosTexto(tramos) {
@@ -347,17 +359,19 @@
 
   PAGINAS.qr = function () {
     var ig = instagram();
+    var urlLista = !/TU_USUARIO/.test(String(C.config.url || ""));
     app.innerHTML = '<main id="contenido" class="qr-pagina" tabindex="-1"><div class="qr-hoja">' +
       '<p class="qr-logo">' + esc(C.local.nombre) + "</p>" +
       '<p class="qr-lema">' + esc(C.local.lema) + "</p>" +
       I.separador() +
-      '<img class="qr-codigo" src="img/qr.svg" alt="Código QR de la carta digital" width="300" height="300">' +
+      (urlLista ? '<img class="qr-codigo" src="img/qr.svg" alt="Código QR de la carta digital" width="300" height="300" onerror="JANA.qrPendiente(this)">' : qrPendienteHtml()) +
       '<h1 class="qr-texto">Escanea y mira <em>nuestra carta</em></h1>' +
       (ig ? '<p class="qr-ig">' + esc(ig.usuario) + "</p>" : "") +
       "</div>" +
-      '<div class="qr-acciones"><button type="button" class="boton" id="imprimir">' + I.ui("imprimir") + "Imprimir</button>" +
+      '<div class="qr-acciones">' + (urlLista ? '<button type="button" class="boton" id="imprimir">' + I.ui("imprimir") + "Imprimir</button>" : "") +
       '<a class="boton boton-claro" href="index.html">Volver a la carta</a></div></main>';
-    document.getElementById("imprimir").addEventListener("click", function () { window.print(); });
+    var imprimir = document.getElementById("imprimir");
+    if (imprimir) imprimir.addEventListener("click", function () { window.print(); });
   };
 
   function paginaSeccion(sec, i) {
