@@ -1,0 +1,85 @@
+// Capturas de todas las páginas en móvil y ordenador + comprobaciones de desbordamiento.
+// Uso: npm run capturas  (requiere `npm install` y `npx playwright install chromium` una vez)
+// Escribe capturas/<pagina>-<ancho>x<alto>.png y capturas/informe.json. Exit 1 si hay problemas.
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const salida = path.join(raiz, "capturas");
+const PAGINAS = ["index", "desayunos", "tostadas", "panes", "acompanar", "bebidas", "alergenos", "local", "qr"];
+const VISTAS = [
+  { width: 390, height: 844 },
+  { width: 375, height: 667 },
+  { width: 1440, height: 900 }
+];
+const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png" };
+
+// Servidor estático mínimo bajo /jana-carta/ para imitar GitHub Pages.
+const servidor = http.createServer((req, res) => {
+  const url = decodeURIComponent(req.url.split("?")[0]);
+  if (!url.startsWith("/jana-carta/")) { res.writeHead(404); return res.end(); }
+  let f = path.join(raiz, url.slice("/jana-carta/".length) || "index.html");
+  if (!f.startsWith(raiz) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { "content-type": TIPOS[path.extname(f)] || "application/octet-stream" });
+  fs.createReadStream(f).pipe(res);
+});
+await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
+const base = `http://127.0.0.1:${servidor.address().port}/jana-carta/`;
+
+fs.mkdirSync(salida, { recursive: true });
+const navegador = await chromium.launch();
+const informe = [];
+let fallos = 0;
+
+for (const vista of VISTAS) {
+  const ctx = await navegador.newContext({ viewport: vista, deviceScaleFactor: vista.width < 960 ? 2 : 1 });
+  for (const p of PAGINAS) {
+    const page = await ctx.newPage();
+    const errores = [];
+    page.on("pageerror", (e) => errores.push(String(e)));
+    page.on("console", (m) => { if (m.type() === "error") errores.push(m.text()); });
+    page.on("requestfailed", (r) => { if (!r.url().includes("/img/")) errores.push("Falló " + r.url()); });
+    await page.goto(base + p + ".html", { waitUntil: "networkidle" });
+    await page.evaluate(() => document.querySelectorAll(".ficha").forEach((f) => f.classList.add("visible")));
+    await page.waitForTimeout(300);
+    const r = await page.evaluate(() => {
+      const ancho = window.innerWidth;
+      const dentroDeScroll = (el) => el.closest(".nav-lista, .tabla-scroll");
+      const salen = [...document.querySelectorAll("body *")]
+        .filter((el) => !dentroDeScroll(el) && el.getClientRects().length)
+        .filter((el) => { const b = el.getBoundingClientRect(); return b.right > ancho + 1 || b.left < -1; })
+        .filter((el) => !el.classList.contains("sr") && !el.classList.contains("skip"))
+        .slice(0, 10)
+        .map((el) => el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : ""));
+      const rotas = [...document.querySelectorAll("img")].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute("src"));
+      const pequenos = [...document.querySelectorAll("a, button")]
+        .filter((el) => el.getClientRects().length && !el.classList.contains("skip"))
+        .filter((el) => { const b = el.getBoundingClientRect(); return b.height < 43.5 && b.width > 0; })
+        .slice(0, 10)
+        .map((el) => el.textContent.trim().slice(0, 30) + " (" + Math.round(el.getBoundingClientRect().height) + "px)");
+      return { scrollWidth: document.documentElement.scrollWidth, ancho, salen, rotas, pequenos };
+    });
+    const archivo = path.join(salida, `${p}-${vista.width}x${vista.height}.png`);
+    await page.screenshot({ path: archivo, fullPage: true });
+    const problemas = [];
+    if (r.scrollWidth > r.ancho) problemas.push(`scroll horizontal: scrollWidth ${r.scrollWidth} > ${r.ancho}`);
+    if (r.salen.length) problemas.push("elementos que se salen: " + r.salen.join(", "));
+    if (r.rotas.length) problemas.push("imágenes rotas: " + r.rotas.join(", "));
+    if (r.pequenos.length) problemas.push("objetivos < 44 px: " + r.pequenos.join(", "));
+    if (errores.length) problemas.push("errores: " + errores.join(" | "));
+    fallos += problemas.length;
+    informe.push({ pagina: p, vista: `${vista.width}x${vista.height}`, captura: path.relative(raiz, archivo), problemas });
+    console.log(`${problemas.length ? "✗" : "✓"} ${p} ${vista.width}x${vista.height}${problemas.length ? "\n    " + problemas.join("\n    ") : ""}`);
+    await page.close();
+  }
+  await ctx.close();
+}
+
+await navegador.close();
+servidor.close();
+fs.writeFileSync(path.join(salida, "informe.json"), JSON.stringify(informe, null, 2));
+console.log(fallos ? `\n${fallos} problema(s). Informe: capturas/informe.json` : "\nSin problemas. Capturas en capturas/");
+process.exit(fallos ? 1 : 0);

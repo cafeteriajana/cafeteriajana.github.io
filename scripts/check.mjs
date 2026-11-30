@@ -1,0 +1,152 @@
+// Validación de la carta. Uso: sh scripts/check.sh   (o node scripts/check.mjs --fotos)
+// Errores → exit 1. Avisos (precios pendientes, alérgenos a revisar, fotos que faltan) no fallan.
+import fs from "node:fs";
+import path from "node:path";
+import { cargar, raiz } from "./cargar-carta.mjs";
+import { bloqueNoscript, extraerNoscript } from "./sincronizar-noscript.mjs";
+
+const errores = [];
+const avisos = [];
+const rel = (f) => path.relative(raiz, f);
+const existe = (r) => fs.existsSync(path.join(raiz, r));
+
+function listar(dir, ext) {
+  const out = [];
+  for (const e of fs.readdirSync(path.join(raiz, dir), { withFileTypes: true })) {
+    if (["node_modules", ".git", "capturas", ".claude"].includes(e.name)) continue;
+    const r = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...listar(r, ext));
+    else if (ext.includes(path.extname(e.name))) out.push(path.join(raiz, r));
+  }
+  return out;
+}
+
+// Fotos esperadas: platos + local.
+function fotosEsperadas(CARTA) {
+  const fotos = [];
+  for (const s of CARTA.secciones) for (const p of s.platos) fotos.push(`img/platos/${p.id}.jpg`);
+  for (const f of CARTA.local.fotos || []) fotos.push(`img/local/${f}.jpg`);
+  return fotos;
+}
+
+// (a) carta.js e iconos.js cargan y definen lo esperado.
+let win;
+try {
+  win = cargar({ iconos: true });
+} catch (e) {
+  console.error(`✗ data/carta.js o js/iconos.js no cargan: ${e.message}`);
+  process.exit(1);
+}
+const { CARTA, ICONOS } = win;
+if (!CARTA || !Array.isArray(CARTA.secciones) || !Array.isArray(CARTA.alergenos)) {
+  console.error("✗ data/carta.js no define window.CARTA con secciones y alergenos");
+  process.exit(1);
+}
+
+if (process.argv.includes("--fotos")) {
+  const faltan = fotosEsperadas(CARTA).filter((f) => !existe(f));
+  console.log(faltan.length ? `Faltan ${faltan.length} foto(s):\n` + faltan.map((f) => "  " + f).join("\n") : "No falta ninguna foto.");
+  process.exit(0);
+}
+
+// (c) datos de platos y alérgenos.
+const idsAlergeno = new Set();
+for (const a of CARTA.alergenos) {
+  if (!a.id || !a.nombre) errores.push(`alérgeno sin id o nombre: ${JSON.stringify(a)}`);
+  if (idsAlergeno.has(a.id)) errores.push(`alérgeno repetido: ${a.id}`);
+  idsAlergeno.add(a.id);
+  if (ICONOS && !ICONOS.existe(a.id)) errores.push(`alérgeno "${a.id}" sin icono en js/iconos.js`);
+}
+if (CARTA.alergenos.length !== 14) avisos.push(`hay ${CARTA.alergenos.length} alérgenos (la normativa UE tiene 14)`);
+
+const idsPlato = new Set();
+const idsSeccion = new Set();
+const pendientes = [];
+const revisar = [];
+for (const s of CARTA.secciones) {
+  if (!s.id || !s.pagina || !s.titulo) errores.push(`sección sin id, pagina o titulo: ${s.id || JSON.stringify(s).slice(0, 60)}`);
+  if (idsSeccion.has(s.id)) errores.push(`sección repetida: ${s.id}`);
+  idsSeccion.add(s.id);
+  if (!Array.isArray(s.platos) || !s.platos.length) { errores.push(`sección "${s.id}" sin platos`); continue; }
+  for (const p of s.platos) {
+    const donde = `plato "${p.id || p.nombre || "?"}" (${s.id})`;
+    if (!p.id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id)) errores.push(`${donde}: id vacío o no está en minúsculas-con-guiones`);
+    if (idsPlato.has(p.id)) errores.push(`${donde}: id repetido`);
+    idsPlato.add(p.id);
+    if (!p.nombre) errores.push(`${donde}: falta nombre`);
+    if (typeof p.precio !== "number" || !Number.isFinite(p.precio) || p.precio < 0) errores.push(`${donde}: precio no es un número (${JSON.stringify(p.precio)})`);
+    if (!Array.isArray(p.alergenos)) errores.push(`${donde}: alergenos debe ser una lista (aunque esté vacía)`);
+    else for (const a of p.alergenos) if (!idsAlergeno.has(a)) errores.push(`${donde}: alérgeno desconocido "${a}"`);
+    if (p.incluye !== undefined && !Array.isArray(p.incluye)) errores.push(`${donde}: incluye debe ser una lista`);
+    if (p.pendiente) pendientes.push(p.id);
+    if (p.revisar) revisar.push(p.id);
+  }
+}
+const h = CARTA.local && CARTA.local.horario;
+if (h) for (const [dia, tramos] of Object.entries(h)) {
+  if (!["lun", "mar", "mie", "jue", "vie", "sab", "dom"].includes(dia)) errores.push(`horario: día desconocido "${dia}"`);
+  if (!Array.isArray(tramos) || tramos.some((t) => !Array.isArray(t) || t.length !== 2 || t.some((x) => !/^\d{2}:\d{2}$/.test(x)))) {
+    errores.push(`horario.${dia}: debe ser [] o [["08:00","13:00"], ...]`);
+  }
+}
+
+// (b) enlaces internos y (d) rutas absolutas.
+const htmls = listar(".", [".html"]);
+const paginasHtml = new Set(htmls.map(rel));
+for (const s of CARTA.secciones) if (!paginasHtml.has(s.pagina)) errores.push(`sección "${s.id}": la página ${s.pagina} no existe`);
+for (const s of CARTA.secciones) {
+  const f = path.join(raiz, s.pagina);
+  if (fs.existsSync(f) && !fs.readFileSync(f, "utf8").includes(`data-page="${s.id}"`)) errores.push(`${s.pagina}: falta data-page="${s.id}"`);
+}
+
+const externo = (u) => /^(https?:|mailto:|tel:|data:|#|javascript:)/i.test(u) || u.startsWith("//");
+for (const f of htmls) {
+  const txt = fs.readFileSync(f, "utf8");
+  for (const m of txt.matchAll(/\b(?:href|src)\s*=\s*["']([^"']*)["']/g)) {
+    const u = m[1];
+    if (u.startsWith("/") && !u.startsWith("//")) { errores.push(`${rel(f)}: ruta absoluta "${u}" (usa rutas relativas)`); continue; }
+    if (externo(u) || !u) continue;
+    const destino = path.join(path.dirname(rel(f)), u.split(/[?#]/)[0]);
+    if (!existe(destino)) errores.push(`${rel(f)}: enlace roto "${u}"`);
+  }
+  if (!/<body[^>]*\bdata-page="[a-z]+"/.test(txt)) errores.push(`${rel(f)}: falta <body data-page="...">`);
+  if (!/<html[^>]*\blang="es"/.test(txt)) errores.push(`${rel(f)}: falta lang="es"`);
+  // noscript sincronizado con los datos.
+  const actual = extraerNoscript(txt);
+  if (actual === null) errores.push(`${rel(f)}: faltan los marcadores <!-- noscript:inicio --> / <!-- noscript:fin -->`);
+  else if (actual !== bloqueNoscript(CARTA)) errores.push(`${rel(f)}: <noscript> desfasado con data/carta.js (ejecuta npm run noscript)`);
+}
+
+// Enlaces generados por app.js: href="x.html" literales en JS.
+for (const f of [...listar("js", [".js"]), ...listar("data", [".js"])]) {
+  const txt = fs.readFileSync(f, "utf8");
+  for (const m of txt.matchAll(/["']([a-z0-9-]+\.html)(?:#[a-z-]+)?["']/g)) {
+    if (!existe(m[1])) errores.push(`${rel(f)}: enlace a ${m[1]}, que no existe`);
+  }
+  for (const m of txt.matchAll(/["'](\/(?:img|css|js|data)\/[^"']*)["']/g)) errores.push(`${rel(f)}: ruta absoluta "${m[1]}"`);
+}
+for (const f of listar("css", [".css"])) {
+  const txt = fs.readFileSync(f, "utf8");
+  for (const m of txt.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
+    if (m[1].startsWith("/") && !m[1].startsWith("//")) errores.push(`${rel(f)}: url() absoluta "${m[1]}"`);
+  }
+  // Colores fuera de :root
+  const sinRoot = txt.replace(/:root\s*\{[^}]*\}/, "");
+  for (const m of sinRoot.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g)) errores.push(`${rel(f)}: color "${m[0]}" fuera de las variables de :root`);
+}
+
+if (!existe(".nojekyll")) errores.push("falta .nojekyll en la raíz");
+if (!existe("img/qr.svg")) avisos.push("falta img/qr.svg (ejecuta npm run qr)");
+if (String(CARTA.config.url).includes("TU_USUARIO")) avisos.push("config.url aún lleva TU_USUARIO: cambia el usuario y ejecuta npm run qr antes de imprimir el QR");
+if (pendientes.length) avisos.push(`${pendientes.length} precio(s) pendiente(s): ${pendientes.join(", ")}`);
+if (revisar.length) avisos.push(`${revisar.length} plato(s) con alérgenos por revisar: ${revisar.join(", ")}`);
+const faltan = fotosEsperadas(CARTA).filter((f) => !existe(f));
+if (faltan.length) avisos.push(`${faltan.length} foto(s) pendiente(s) (sh scripts/fotos-pendientes.sh para la lista)`);
+
+for (const a of avisos) console.log(`  aviso: ${a}`);
+if (errores.length) {
+  for (const e of errores) console.error(`✗ ${e}`);
+  console.error(`\ncheck: ${errores.length} error(es).`);
+  process.exit(1);
+}
+console.log(`✓ check OK · ${CARTA.secciones.length} secciones, ${idsPlato.size} platos, ${htmls.length} páginas`);
