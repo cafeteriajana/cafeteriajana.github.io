@@ -1,6 +1,6 @@
 # Cafetería Jana · carta digital
 
-Carta web estática para abrir desde el QR de la mesa. Se publica con GitHub Pages en `https://<usuario>.github.io/jana-carta/`.
+Carta web estática para abrir desde el QR de la mesa. Se publica con GitHub Pages en `https://kasrawiiibit.github.io/jana-carta/` (`config.url`, siempre en minúsculas).
 
 ## Arranque de sesión
 - Lee primero `SNAPSHOT.md` (estado actual) y el bloque `>RESUME HERE` de `BACKLOG.md`. No escanees el repo entero.
@@ -15,7 +15,7 @@ Carta web estática para abrir desde el QR de la mesa. Se publica con GitHub Pag
 - Fotos: `img/platos/<id-del-plato>.jpg` y `img/local/<nombre>.jpg`. Si falta, `onerror` la sustituye por el marcador de marca; nunca una imagen rota.
 - Precios con `pendiente: true` no muestran aviso al cliente; solo `console.warn` en index.html. Los actuales son orientativos aprobados por Adam (30/11); confirmar con Jana antes de imprimir QR.
 - Plato: `explica` (qué es, línea en cursiva) va aparte de `descripcion`; `bebida` es texto libre ("té o café" en el Ftor es a propósito).
-- `img/qr.svg` no se commitea hasta tener el usuario real de GitHub en `config.url`; sin él, qr.html muestra "QR pendiente".
+- `img/qr.svg` se regenera con `npm run qr` cada vez que cambie `config.url`. Si falta, o la URL lleva `TU_USUARIO`, qr.html muestra "QR pendiente" sin botón Imprimir.
 - Alérgenos dudosos llevan `revisar: true` en los datos.
 - Campos vacíos (`""`, `null`, `[]`) del local no se muestran.
 - Colores solo desde variables CSS en `:root` de `css/styles.css` (`--crema`, `--papel`, `--chocolate`, `--dorado`, `--tinta-suave` para texto secundario). `check.sh` falla si hay un color fuera de `:root`. Dorado nunca para texto (2,67:1).

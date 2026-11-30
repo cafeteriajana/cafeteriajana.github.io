@@ -10,7 +10,7 @@ Fecha: 2026-11-30 · Fase: **plan ejecutado (fases 1–6) + arreglos de la revis
 | `js/app.js` | Render: cabecera/barra lateral, ficha de plato, páginas inicio, sección (genérica por `data-page` = id de sección), alérgenos, local, qr. Fundido de fichas con IntersectionObserver. |
 | `css/styles.css` | Tokens en `:root`, móvil primero, `@media (min-width:960px)` barra lateral + rejilla, `@media print` y `@page qr` A6. |
 | `index.html` … `qr.html` (9) | Plantillas finas: `<head>` con título y descripción, `<body data-page>`, `#app`, `<noscript>` generado, 3 scripts. |
-| `img/qr.svg` | Generado por `npm run qr`. **No está en el repo** hasta que Adam dé su usuario de GitHub; sin él (o con `TU_USUARIO` en `config.url`) `qr.html` muestra "QR pendiente" y no ofrece Imprimir. |
+| `img/qr.svg` | Generado por `npm run qr` para `https://kasrawiiibit.github.io/jana-carta/`. Si falta (o `config.url` lleva `TU_USUARIO`), `qr.html` muestra "QR pendiente" y no ofrece Imprimir. |
 | `img/README.md` | Lista de fotos esperadas por plato y página. |
 | `scripts/cargar-carta.mjs` | Carga `carta.js`/`iconos.js` con `vm` (lo usan los demás scripts). |
 | `scripts/check.sh` → `check.mjs` | Validación (datos, enlaces, rutas absolutas, colores fuera de `:root`, `<noscript>` sincronizado, `.nojekyll`). `--fotos` lista fotos que faltan. |

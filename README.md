@@ -34,7 +34,7 @@ Necesitan Node.js. La primera vez: `npm install` y, para las capturas, `npx play
 
 ## Imprimir el QR
 
-1. En `data/carta.js`, cambia `TU_USUARIO` en `config.url` por tu usuario de GitHub.
+1. `config.url` en `data/carta.js` ya apunta a `https://kasrawiiibit.github.io/jana-carta/` y `img/qr.svg` está generado. Si cambia la dirección, edita `config.url` (en minúsculas).
 2. Ejecuta `npm run qr` y sube el cambio.
 3. Abre `qr.html`, pulsa **Imprimir** y elige papel A6 (105 × 148 mm) sin márgenes.
 

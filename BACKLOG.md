@@ -2,7 +2,8 @@
 
 ## >RESUME HERE
 Plan ejecutado entero (2026-11-30): fases 1–6 hechas y commiteadas, más los arreglos de la revisión del mismo día (hook anti-push, `:root` en check, capturas, `explica` en panes, QR pendiente). Pendiente de revisión y `git push` por Adam.
-Siguiente paso: Adam da su usuario de GitHub → cambiar `TU_USUARIO` en `config.url` → `npm run qr` → commitear `img/qr.svg` → push → activar GitHub Pages. Antes de imprimir los QR, confirmar precios con Jana. Después, rellenar stubs (abajo) según lleguen los datos.
+URL definitiva puesta (2026-11-30): `config.url = "https://kasrawiiibit.github.io/jana-carta/"` e `img/qr.svg` generado y commiteado.
+Siguiente paso: Adam revisa y hace push → activar GitHub Pages → escanear el QR con el móvil y comprobar que abre la carta. Antes de imprimir los QR, confirmar precios con Jana. Después, rellenar stubs (abajo) según lleguen los datos.
 
 ---
 
@@ -27,7 +28,7 @@ jana-carta/
 ├── js/iconos.js          SVG: arco, sello de precio, 14 alérgenos, ✓, iconos UI
 ├── img/
 │   ├── README.md         lista de fotos esperadas, tamaño, página
-│   ├── qr.svg            generado; fuera del repo hasta tener el usuario real (qr.html muestra "QR pendiente")
+│   ├── qr.svg            generado con npm run qr (si falta, qr.html muestra "QR pendiente")
 │   ├── platos/.gitkeep
 │   └── local/.gitkeep
 ├── scripts/
@@ -137,7 +138,7 @@ window.CARTA = {
 6. README.md, verificación con capturas, revisión del diff, actualizar memoria.
 
 ### 8. Decisiones del dueño (2026-11-30)
-- Usuario de GitHub: `TU_USUARIO` → `config.url = "https://TU_USUARIO.github.io/jana-carta/"`. Parece un marcador sin sustituir: confirmar con Adam antes de generar el QR definitivo. Mientras tanto `img/qr.svg` no está en el repo y `qr.html` muestra "QR pendiente" sin botón Imprimir (también si `config.url` lleva `TU_USUARIO`).
+- Usuario de GitHub: `kAsrAWiiibit` (dado por Adam el 30/11) → `config.url = "https://kasrawiiibit.github.io/jana-carta/"`, en minúsculas como lo sirve GitHub Pages. `img/qr.svg` generado con esa URL. Salvaguarda que se mantiene: si falta `img/qr.svg` o `config.url` lleva `TU_USUARIO`, `qr.html` muestra "QR pendiente" sin botón Imprimir.
 - Precios: precios orientativos aprobados por Adam el 30/11, a confirmar con Jana antes de imprimir los QR. Son los de `data/carta.js` y siguen con `pendiente: true`.
 - Horario: pendiente (lo confirma Adam el 2026-12-01). En datos: `horario` con los 7 días vacíos y `horarioPendiente: true`. Mientras esté pendiente no se muestra "Abierto hoy…" ni el horario semanal (campo vacío = no se muestra).
 - Té marroquí: dos fichas, `te-vaso` y `te-tetera`.
@@ -156,7 +157,6 @@ window.CARTA = {
 _(ninguno)_
 
 ## Stubs pendientes
-- `config.url` con `TU_USUARIO`: cuando Adam dé su usuario, cambiarlo, `npm run qr` y commitear `img/qr.svg`.
 - Horario: lo confirma Adam el 2026-12-01 → rellenar `horario` y `horarioPendiente: false`.
 - Precios de tostadas, panes, acompañar y bebidas (`pendiente: true`): orientativos aprobados por Adam el 30/11, a confirmar con Jana antes de imprimir los QR.
 - Alérgenos estimados por ingredientes en los 19 platos (`revisar: true`): confirmar con cocina. Dudas concretas: mantequilla en msemen/harcha, huevo en baghrir, soja/avellana en la crema de cacao, frutos de cáscara en la granola, sulfitos en el aliño de aceitunas.
