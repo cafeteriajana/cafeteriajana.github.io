@@ -1,0 +1,90 @@
+/* Cafetería Jana · iconos SVG (trazo con currentColor, viewBox 24×24) */
+(function () {
+  "use strict";
+
+  // Interior de cada icono de alérgeno; se envuelve en <svg> con svg().
+  var ALERGENOS = {
+    gluten:
+      '<path d="M12 21V8"/><path d="M12 8c-2.5 0-3.5-2-3.5-4 2.5 0 3.5 2 3.5 4zM12 8c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4z"/>' +
+      '<path d="M12 13c-2.5 0-3.5-2-3.5-4 2.5 0 3.5 2 3.5 4zM12 13c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4z"/>' +
+      '<path d="M12 18c-2.5 0-3.5-2-3.5-4 2.5 0 3.5 2 3.5 4zM12 18c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4z"/>',
+    crustaceos:
+      '<path d="M5 9c0 6 4 10 10 10 2 0 4-1 4-3 0-3-4-3-6-5s-2-5-5-5c-2 0-3 1-3 3z"/><path d="M8 5 6 2M10 6l1-3"/><path d="M11 12l-3 3M14 14l-2 3"/>',
+    huevo:
+      '<path d="M12 3c-3.6 0-6.5 5.4-6.5 10a6.5 6.5 0 0 0 13 0C18.5 8.4 15.6 3 12 3z"/>',
+    pescado:
+      '<path d="M3 12c3-5 9-6 13-2l5-3v10l-5-3c-4 4-10 3-13-2z"/><circle cx="8" cy="11" r="0.9" fill="currentColor"/>',
+    cacahuetes:
+      '<path d="M12 3c-2.8 0-4.5 2-4.5 4.4 0 1.8 1 2.6 1 4.6s-1.5 2.6-1.5 4.6C7 19 9.2 21 12 21s5-2 5-4.4c0-2-1.5-2.6-1.5-4.6s1-2.8 1-4.6C16.5 5 14.8 3 12 3z"/><path d="M10 7h.01M14 9h.01M10 16h.01M14 17h.01"/>',
+    soja:
+      '<path d="M4 18C6 9 12 5 20 5c-1 8-6 14-16 13z"/><circle cx="9" cy="14" r="1.6"/><circle cx="12.5" cy="10.5" r="1.6"/><circle cx="16" cy="7.5" r="1.4"/>',
+    lacteos:
+      '<path d="M9 3h6M9.5 3v3L7 9.5V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9.5L14.5 6V3"/><path d="M7 13h10"/>',
+    "frutos-cascara":
+      '<path d="M5 10c0-3 3-5 7-5s7 2 7 5z"/><path d="M12 5V3"/><path d="M6 10c0 6 3 10 6 11 3-1 6-5 6-11"/>',
+    apio:
+      '<path d="M9 21V10M12 21V8M15 21V10"/><path d="M9 10c-3 0-4-3-3-5 2 0 3 2 3 5zM15 10c3 0 4-3 3-5-2 0-3 2-3 5zM12 8c-1.5-2-1.5-4 0-5 1.5 1 1.5 3 0 5z"/>',
+    mostaza:
+      '<path d="M9 3h6v3H9z"/><path d="M8 6h8l1 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z"/><path d="M7 12h10"/>',
+    sesamo:
+      '<ellipse cx="8" cy="8" rx="1.6" ry="2.6" transform="rotate(-30 8 8)"/><ellipse cx="16" cy="8" rx="1.6" ry="2.6" transform="rotate(30 16 8)"/>' +
+      '<ellipse cx="12" cy="13" rx="1.6" ry="2.6"/><ellipse cx="7" cy="17" rx="1.6" ry="2.6" transform="rotate(30 7 17)"/><ellipse cx="17" cy="17" rx="1.6" ry="2.6" transform="rotate(-30 17 17)"/>',
+    sulfitos:
+      '<path d="M7 3h10l-.5 6a4.5 4.5 0 0 1-9 0z"/><path d="M12 13.5V20M8.5 21h7"/><path d="M7.4 7h9.2"/>',
+    altramuces:
+      '<circle cx="7.5" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><circle cx="12" cy="16" r="3"/>',
+    moluscos:
+      '<path d="M12 4 3.5 11c0 5 3.8 8 8.5 8s8.5-3 8.5-8z"/><path d="M12 4v15M12 4 7.5 18M12 4l4.5 14"/>'
+  };
+
+  var UI = {
+    check: '<path d="M5 12.5 10 17 19 7"/>',
+    flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    mapa: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    telefono: '<path d="M6 3h3l1.5 4.5-2 1.3a11 11 0 0 0 6.7 6.7l1.3-2L21 15v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/>',
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor"/>',
+    reloj: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    imprimir: '<path d="M7 9V3h10v6"/><rect x="3.5" y="9" width="17" height="8" rx="1.5"/><path d="M7 14h10v7H7z"/>'
+  };
+
+  function svg(interior, clase) {
+    return '<svg class="icono ' + (clase || "") + '" viewBox="0 0 24 24" width="24" height="24" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      interior + "</svg>";
+  }
+
+  // Sello de precio festoneado: círculo con n ondas.
+  function sello() {
+    var n = 18, cx = 50, cy = 50, r = 44, a = 3.2, pasos = 180, d = "";
+    for (var i = 0; i <= pasos; i++) {
+      var t = (i / pasos) * Math.PI * 2;
+      var rr = r + a * Math.cos(n * t);
+      d += (i ? "L" : "M") + (cx + rr * Math.cos(t)).toFixed(2) + " " + (cy + rr * Math.sin(t)).toFixed(2);
+    }
+    return '<svg class="sello-forma" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+      '<path d="' + d + 'Z" fill="var(--chocolate)"/>' +
+      '<circle cx="50" cy="50" r="37" fill="none" stroke="var(--dorado)" stroke-width="1.2"/></svg>';
+  }
+
+  // Arco de marca para fotos ausentes.
+  function arco() {
+    return '<svg class="arco" viewBox="0 0 200 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+      '<path d="M24 150V78a76 62 0 0 1 152 0v72" fill="none" stroke="var(--dorado)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>' +
+      '<path d="M36 150V80a64 52 0 0 1 128 0v70" fill="none" stroke="var(--dorado)" stroke-width="0.6" vector-effect="non-scaling-stroke"/></svg>';
+  }
+
+  // Separador: línea dorada con rombo central.
+  function separador() {
+    return '<div class="separador" aria-hidden="true"><span></span>' +
+      '<svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1 11 6 6 11 1 6z" fill="var(--dorado)"/></svg><span></span></div>';
+  }
+
+  window.ICONOS = {
+    alergeno: function (id, clase) { return ALERGENOS[id] ? svg(ALERGENOS[id], "icono-alergeno " + (clase || "")) : ""; },
+    ui: function (id, clase) { return svg(UI[id], clase); },
+    existe: function (id) { return Object.prototype.hasOwnProperty.call(ALERGENOS, id); },
+    sello: sello,
+    arco: arco,
+    separador: separador
+  };
+})();
