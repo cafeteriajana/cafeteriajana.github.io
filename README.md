@@ -2,7 +2,7 @@
 
 Carta web estática que se abre desde el QR de la mesa. HTML, CSS y JavaScript sin frameworks ni paso de build: los archivos se suben tal cual a GitHub Pages. También funciona abriendo `index.html` directamente desde el disco.
 
-Dirección prevista: `https://TU_USUARIO.github.io/jana-carta/`
+Dirección: `https://kasrawiiibit.github.io/jana-carta/`
 
 ## Cambiar la carta
 
