@@ -1,8 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
-Plan ejecutado entero (2026-11-30): fases 1–6 hechas y commiteadas. Pendiente de revisión y `git push` por Adam.
-Siguiente paso: Adam cambia `TU_USUARIO` en `config.url` → `npm run qr` → push → activar GitHub Pages. Después, rellenar stubs (abajo) según lleguen los datos.
+Plan ejecutado entero (2026-11-30): fases 1–6 hechas y commiteadas, más los arreglos de la revisión del mismo día (hook anti-push, `:root` en check, capturas, `explica` en panes, QR pendiente). Pendiente de revisión y `git push` por Adam.
+Siguiente paso: Adam da su usuario de GitHub → cambiar `TU_USUARIO` en `config.url` → `npm run qr` → commitear `img/qr.svg` → push → activar GitHub Pages. Antes de imprimir los QR, confirmar precios con Jana. Después, rellenar stubs (abajo) según lleguen los datos.
 
 ---
 
@@ -27,17 +27,25 @@ jana-carta/
 ├── js/iconos.js          SVG: arco, sello de precio, 14 alérgenos, ✓, iconos UI
 ├── img/
 │   ├── README.md         lista de fotos esperadas, tamaño, página
-│   ├── qr.svg            generado
+│   ├── qr.svg            generado; fuera del repo hasta tener el usuario real (qr.html muestra "QR pendiente")
 │   ├── platos/.gitkeep
 │   └── local/.gitkeep
 ├── scripts/
 │   ├── check.sh          validación (ver §6)
 │   ├── check.mjs         lógica del check en Node (carga carta.js con vm)
+│   ├── cargar-carta.mjs  carga carta.js/iconos.js con vm; lo usan los demás scripts
 │   ├── fotos-pendientes.sh
+│   ├── sincronizar-noscript.mjs  npm run noscript
+│   ├── capturas.mjs      npm run capturas: servidor propio + Playwright (sustituye a http.server, ver §6)
 │   └── generar-qr.mjs    lee CARTA.config.url → img/qr.svg
 ├── package.json          solo herramientas (qrcode, playwright); la web no lo usa
+├── package-lock.json     versiones exactas de esas herramientas
 ├── .claude/
-│   ├── settings.json     hooks PostToolUse + Stop
+│   ├── settings.json     hooks PreToolUse + PostToolUse + Stop
+│   ├── hooks/
+│   │   ├── bloquear-push.sh      PreToolUse (Bash): bloquea git push; fallo cerrado sin jq
+│   │   ├── check-tras-editar.sh  PostToolUse (Edit|Write): check.sh
+│   │   └── check-al-parar.sh     Stop: check.sh (guarda stop_hook_active)
 │   └── skills/verificar-carta/SKILL.md
 ├── README.md  CLAUDE.md  BACKLOG.md  SNAPSHOT.md
 ```
@@ -72,15 +80,16 @@ window.CARTA = {
     { id: "desayunos", pagina: "desayunos.html", titulo: "Desayuno", cursiva: "& brunch",
       intro: "…", platos: [
         { id: "ftor", nombre: "Ftor", precio: 5.95, descripcion: "…",
-          incluye: ["Huevos a la sartén", …], incluyeBebida: true,
+          incluye: ["Huevos a la sartén", …], bebida: "té o café",
           alergenos: ["gluten","huevo"], revisar: true }
       ] },
     …
   ]
 };
 ```
-- Precio con `pendiente: true` en secciones 3–6 (orientativos: tostadas 3,50; panes 2,00; acompañar 2,00–3,50; té vaso 1,80 / tetera 4,50; café 1,50; zumo 3,00).
-- Plato: `id` (kebab, = nombre de foto), `nombre`, `precio`, `alergenos` obligatorios; `descripcion`, `explica` (panes), `incluye`, `variantes` (té vaso/tetera como dos platos o como `variantes: [{nombre, precio}]` → elijo dos platos para que cada uno tenga su id y su foto), `pendiente`, `revisar` opcionales.
+- Precio con `pendiente: true` en secciones 3–6. Los valores de este plan (tostadas 3,50; panes 2,00; acompañar 2,00–3,50; té vaso 1,80 / tetera 4,50; café 1,50; zumo 3,00) los sustituyen los de `data/carta.js`, aprobados por Adam (ver §8).
+- `bebida` (texto libre) sustituye a `incluyeBebida: true`: la pastilla dice "Incluye " + `bebida`. El Ftor dice "té o café" a propósito, como en su cartel; los demás desayunos, "café o té marroquí".
+- Plato: `id` (kebab, = nombre de foto), `nombre`, `precio`, `alergenos` obligatorios; `descripcion`, `explica` (panes: qué es, línea aparte en Cormorant cursiva bajo el nombre), `incluye`, `variantes` (té vaso/tetera como dos platos o como `variantes: [{nombre, precio}]` → elijo dos platos para que cada uno tenga su id y su foto), `pendiente`, `revisar` opcionales.
 - Horario: hoy se calcula con `new Date().getDay()`; si cerrado, "Hoy cerrado · abrimos el <día> a las X".
 
 ### 3. Diseño común
@@ -116,8 +125,8 @@ window.CARTA = {
 - **QR**: `scripts/generar-qr.mjs` con npm `qrcode` (`npm install` una vez). Lee `CARTA.config.url` cargando `data/carta.js` con `vm`, escribe `img/qr.svg` (colores chocolate sobre papel). `npm run qr`.
 - **check.sh** → `node scripts/check.mjs`: (a) carta.js carga sin errores y define `window.CARTA`; (b) todos los `href`/`src` internos de los HTML y los `pagina` de los datos existen; (c) cada plato tiene `id` único, `nombre`, `precio` numérico y `alergenos` (array de ids válidos); (d) ningún `href`/`src`/`url()` empieza por `/` en HTML, CSS y JS. Exit ≠ 0 con mensaje claro. Avisos (no errores): precios pendientes, alérgenos a revisar, fotos que faltan.
 - **fotos-pendientes.sh**: recorre ids de platos + fotos del local y lista las que no existen en `img/`.
-- **Hooks** (`.claude/settings.json`): `PostToolUse` con matcher `Edit|Write` → `scripts/check.sh`, si falla exit 2 para que el error vuelva a Claude. `Stop` → `check.sh`; si falla exit 2 (con guarda `stop_hook_active` para no entrar en bucle).
-- **Skill verificar-carta**: check.sh → `python3 -m http.server` en segundo plano → Playwright (Node, `npx playwright`) captura cada página a 390×844, 375×667 y 1440×900 → comprueba `document.documentElement.scrollWidth <= innerWidth` y elementos que se salen → informe con rutas de capturas y salida literal del check.
+- **Hooks** (`.claude/settings.json` → `.claude/hooks/*.sh`): `PreToolUse` (Bash) bloquea `git push` analizando cada subcomando (salta `VAR=`, `-C <dir>`, `-c x=y`; ignora texto entre comillas y heredocs, así un mensaje de commit puede decir "git push"; `sh -c`/`bash -lc`/`eval` con push dentro sí se bloquea); sin `jq` o si falla, bloquea cualquier comando que contenga "push". `PostToolUse` con matcher `Edit|Write` → `scripts/check.sh`, si falla exit 2 para que el error vuelva a Claude. `Stop` → `check.sh`; si falla exit 2 (con guarda `stop_hook_active` para no entrar en bucle).
+- **Skill verificar-carta**: check.sh → `npm run capturas` (`scripts/capturas.mjs`, que sustituye a `python3 -m http.server` + `npx playwright`: levanta su propio servidor bajo `/jana-carta/` y saca la lista de páginas de `CARTA.secciones` + inicio/alérgenos/local/qr + cualquier otro `.html` de la raíz) → Playwright captura cada página a 390×844, 375×667 y 1440×900 → comprueba `document.documentElement.scrollWidth <= innerWidth` y elementos que se salen → informe con rutas de capturas y salida literal del check.
 
 ### 7. Fases de trabajo
 1. `.gitignore` + `data/carta.js` + `css/styles.css` + `js/iconos.js` + `js/app.js` (layout, ficha, inicio) + `index.html`.
@@ -128,7 +137,8 @@ window.CARTA = {
 6. README.md, verificación con capturas, revisión del diff, actualizar memoria.
 
 ### 8. Decisiones del dueño (2026-11-30)
-- Usuario de GitHub: `TU_USUARIO` → `config.url = "https://TU_USUARIO.github.io/jana-carta/"`. Parece un marcador sin sustituir: confirmar con Adam antes de generar el QR definitivo.
+- Usuario de GitHub: `TU_USUARIO` → `config.url = "https://TU_USUARIO.github.io/jana-carta/"`. Parece un marcador sin sustituir: confirmar con Adam antes de generar el QR definitivo. Mientras tanto `img/qr.svg` no está en el repo y `qr.html` muestra "QR pendiente" sin botón Imprimir (también si `config.url` lleva `TU_USUARIO`).
+- Precios: precios orientativos aprobados por Adam el 30/11, a confirmar con Jana antes de imprimir los QR. Son los de `data/carta.js` y siguen con `pendiente: true`.
 - Horario: pendiente (lo confirma Adam el 2026-12-01). En datos: `horario` con los 7 días vacíos y `horarioPendiente: true`. Mientras esté pendiente no se muestra "Abierto hoy…" ni el horario semanal (campo vacío = no se muestra).
 - Té marroquí: dos fichas, `te-vaso` y `te-tetera`.
 
@@ -146,9 +156,9 @@ window.CARTA = {
 _(ninguno)_
 
 ## Stubs pendientes
-- `config.url` con `TU_USUARIO`: cambiar y regenerar `img/qr.svg` (`npm run qr`) antes de imprimir.
+- `config.url` con `TU_USUARIO`: cuando Adam dé su usuario, cambiarlo, `npm run qr` y commitear `img/qr.svg`.
 - Horario: lo confirma Adam el 2026-12-01 → rellenar `horario` y `horarioPendiente: false`.
-- Precios de tostadas, panes, acompañar y bebidas (`pendiente: true`, orientativos de Adam).
+- Precios de tostadas, panes, acompañar y bebidas (`pendiente: true`): orientativos aprobados por Adam el 30/11, a confirmar con Jana antes de imprimir los QR.
 - Alérgenos estimados por ingredientes en los 19 platos (`revisar: true`): confirmar con cocina. Dudas concretas: mantequilla en msemen/harcha, huevo en baghrir, soja/avellana en la crema de cacao, frutos de cáscara en la granola, sulfitos en el aliño de aceitunas.
 - Texto "Nuestra historia" provisional.
 - Datos del local vacíos: dirección, Maps, teléfono, Instagram, wifi, terraza, horario.

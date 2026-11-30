@@ -13,7 +13,9 @@ Carta web estática para abrir desde el QR de la mesa. Se publica con GitHub Pag
 - Cada página HTML es una plantilla fina con `<body data-page="...">` que carga `data/carta.js`, `js/iconos.js` y `js/app.js`; `app.js` pinta el contenido.
 - Rutas siempre relativas (la web vive en `/jana-carta/`, no en la raíz). Ningún `href`/`src` empieza por `/`.
 - Fotos: `img/platos/<id-del-plato>.jpg` y `img/local/<nombre>.jpg`. Si falta, `onerror` la sustituye por el marcador de marca; nunca una imagen rota.
-- Precios con `pendiente: true` no muestran aviso al cliente; solo `console.warn` en index.html.
+- Precios con `pendiente: true` no muestran aviso al cliente; solo `console.warn` en index.html. Los actuales son orientativos aprobados por Adam (30/11); confirmar con Jana antes de imprimir QR.
+- Plato: `explica` (qué es, línea en cursiva) va aparte de `descripcion`; `bebida` es texto libre ("té o café" en el Ftor es a propósito).
+- `img/qr.svg` no se commitea hasta tener el usuario real de GitHub en `config.url`; sin él, qr.html muestra "QR pendiente".
 - Alérgenos dudosos llevan `revisar: true` en los datos.
 - Campos vacíos (`""`, `null`, `[]`) del local no se muestran.
 - Colores solo desde variables CSS en `:root` de `css/styles.css` (`--crema`, `--papel`, `--chocolate`, `--dorado`, `--tinta-suave` para texto secundario). `check.sh` falla si hay un color fuera de `:root`. Dorado nunca para texto (2,67:1).
@@ -21,5 +23,6 @@ Carta web estática para abrir desde el QR de la mesa. Se publica con GitHub Pag
 - Cada página tiene un `<noscript>` generado por `scripts/sincronizar-noscript.mjs`; no se edita a mano.
 - Git: commit al cerrar cada fase. Nunca `git push`: lo hace Adam tras revisar (hook PreToolUse lo bloquea).
 - Antes de dar algo por terminado: `scripts/check.sh` pasa, skill `verificar-carta` (capturas con `npm run capturas`) y se revisa el diff.
-- Hooks en `.claude/settings.json`: tras cada Edit/Write corre `check.sh`; al parar, también; `git push` bloqueado.
+- Hooks en `.claude/settings.json` → `.claude/hooks/`: tras cada Edit/Write corre `check.sh`; al parar, también; `git push` bloqueado (fallo cerrado sin `jq`; mensajes de commit que lo mencionan sí pasan).
 - Lógica compartida de scripts: `scripts/cargar-carta.mjs` carga `data/carta.js` con `vm`.
+- Capturas: `npm run capturas` (`scripts/capturas.mjs`, servidor propio; no `http.server`). Las páginas salen de `CARTA.secciones`; cualquier `.html` nuevo de la raíz también se captura.
