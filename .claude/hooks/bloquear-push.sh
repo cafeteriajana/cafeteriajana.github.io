@@ -31,7 +31,12 @@ resultado=$(printf '%s\n' "$limpio" | tr ';&|()`' '\n\n\n\n\n\n' | awk '
     # Saltar asignaciones VAR=valor y envoltorios habituales.
     while (i <= NF && ($i ~ /^[A-Za-z_][A-Za-z0-9_]*=/ || $i ~ /^(sudo|env|command|exec|time|nohup|\$)$/)) i++
     if (i > NF) next
-    if ($i ~ /^(.*\/)?(sh|bash|zsh|eval)$/) { shell = 1; next }
+    if ($i == "eval") { shell = 1; next }
+    if ($i ~ /^(.*\/)?(sh|bash|zsh)$/) {
+      # Solo cuenta si ejecuta texto: sh -c, bash -lc… (sh script.sh es un archivo, no texto).
+      for (j = i + 1; j <= NF && $j ~ /^-/; j++) if ($j ~ /^-[A-Za-z]*c/) shell = 1
+      next
+    }
     if ($i != "git" && $i !~ /\/git$/) next
     i++
     # Opciones globales de git; -C y -c (y las largas sin "=") llevan valor aparte.
