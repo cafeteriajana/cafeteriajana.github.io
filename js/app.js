@@ -202,6 +202,92 @@
     if (rev.length && window.console) console.warn("[Jana] Alérgenos por revisar con cocina (" + rev.length + "): " + rev.join(", "));
   }
 
+  PAGINAS.alergenos = function () {
+    var chips = C.alergenos.map(function (a) {
+      return '<li><button type="button" class="chip" aria-pressed="false" data-id="' + esc(a.id) + '">' +
+        I.alergeno(a.id) + "<span>" + esc(a.nombre) + "</span></button></li>";
+    }).join("");
+
+    var cabeza = '<tr><th scope="col" class="col-plato">Plato</th>' + C.alergenos.map(function (a) {
+      return '<th scope="col" class="col-alergeno" title="' + esc(a.nombre) + '">' + I.alergeno(a.id) +
+        '<span class="col-nombre">' + esc(a.nombre) + "</span></th>";
+    }).join("") + "</tr>";
+    var cuerpo = C.secciones.map(function (s) {
+      return '<tbody><tr class="fila-seccion"><th scope="colgroup" colspan="' + (C.alergenos.length + 1) + '">' + titulo(s) + "</th></tr>" +
+        s.platos.map(function (p) {
+          return '<tr data-alergenos="' + esc(p.alergenos.join(" ")) + '"><th scope="row">' + esc(p.nombre) +
+            '<span class="estado" aria-live="off"></span></th>' +
+            C.alergenos.map(function (a) {
+              var si = p.alergenos.indexOf(a.id) >= 0;
+              return si ? '<td class="si" data-id="' + esc(a.id) + '">' + I.alergeno(a.id) + '<span class="sr">Contiene ' + esc(a.nombre.toLowerCase()) + "</span></td>"
+                        : '<td><span class="sr">No</span></td>';
+            }).join("") + "</tr>";
+        }).join("") + "</tbody>";
+    }).join("");
+
+    var lista = C.secciones.map(function (s) {
+      return '<section class="grupo-alergenos"><h2>' + titulo(s) + "</h2><ul>" + s.platos.map(function (p) {
+        return '<li class="plato-alergenos" data-alergenos="' + esc(p.alergenos.join(" ")) + '"><div class="plato-alergenos-cab">' +
+          "<h3>" + esc(p.nombre) + '</h3><span class="estado"></span></div>' +
+          (vacio(p.alergenos) ? '<p class="sin-alergenos">Sin alérgenos declarados</p>' : iconosAlergenos(p.alergenos)) + "</li>";
+      }).join("") + "</ul></section>";
+    }).join("");
+
+    marco(
+      '<header class="titular"><h1>Tabla de <em>alérgenos</em></h1>' +
+      "<p>Marca lo que no puedes tomar y te indicamos qué platos son aptos para ti.</p></header>" +
+      '<section class="filtro" aria-labelledby="filtro-titulo"><h2 id="filtro-titulo">No puedo tomar…</h2>' +
+      '<ul class="chips">' + chips + "</ul>" +
+      '<div class="filtro-pie"><p class="resumen" role="status"></p>' +
+      '<button type="button" class="boton-borrar" hidden>Borrar selección</button></div></section>' +
+      '<div class="tabla-scroll"><table class="tabla-alergenos"><caption class="sr">Alérgenos de cada plato</caption>' +
+      "<thead>" + cabeza + "</thead>" + cuerpo + "</table></div>" +
+      '<div class="lista-alergenos">' + lista + "</div>" +
+      '<p class="aviso-alergenos">Si tienes alguna alergia o intolerancia, consulta a nuestro personal.</p>'
+    );
+
+    var seleccion = [];
+    var resumen = app.querySelector(".resumen");
+    var borrar = app.querySelector(".boton-borrar");
+    var total = todosLosPlatos().length;
+
+    function aplicar() {
+      var aptos = 0;
+      app.querySelectorAll("[data-alergenos]").forEach(function (el) {
+        var tiene = el.getAttribute("data-alergenos").split(" ").filter(function (id) { return id && seleccion.indexOf(id) >= 0; });
+        var estado = el.querySelector(".estado");
+        el.classList.toggle("no-apto", seleccion.length > 0 && tiene.length > 0);
+        el.classList.toggle("apto", seleccion.length > 0 && tiene.length === 0);
+        estado.textContent = !seleccion.length ? "" :
+          tiene.length ? "Contiene: " + tiene.map(function (id) { return alergeno(id).nombre.toLowerCase(); }).join(", ") : "Apto";
+        if (el.tagName === "LI" && !tiene.length) aptos++;
+      });
+      app.querySelectorAll(".tabla-alergenos td[data-id]").forEach(function (td) {
+        td.classList.toggle("marcado", seleccion.indexOf(td.getAttribute("data-id")) >= 0);
+      });
+      app.querySelectorAll(".col-alergeno").forEach(function (th, i) {
+        th.classList.toggle("marcado", seleccion.indexOf(C.alergenos[i].id) >= 0);
+      });
+      resumen.textContent = seleccion.length ? aptos + " de " + total + " platos aptos para ti." : "Puedes marcar varios.";
+      borrar.hidden = !seleccion.length;
+    }
+    app.querySelectorAll(".chip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-id"), i = seleccion.indexOf(id);
+        if (i >= 0) seleccion.splice(i, 1); else seleccion.push(id);
+        b.setAttribute("aria-pressed", i < 0 ? "true" : "false");
+        aplicar();
+      });
+    });
+    borrar.addEventListener("click", function () {
+      seleccion = [];
+      app.querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      aplicar();
+      app.querySelector(".chip").focus();
+    });
+    aplicar();
+  };
+
   function paginaSeccion(sec, i) {
     marco(
       '<header class="titular"><p class="titular-num" aria-hidden="true">' + num(i) + " —</p>" +

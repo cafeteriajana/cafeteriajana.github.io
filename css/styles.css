@@ -194,6 +194,69 @@ main { padding: 1.75rem var(--hueco) 3rem; }
 .destacado small { display: block; font-family: var(--f-texto); font-size: .85rem; color: var(--crema); }
 .destacado .icono { flex: none; color: var(--dorado); }
 
+/* ---------- Alérgenos ---------- */
+.filtro { background: var(--papel); border-radius: 6px; padding: 1.25rem; margin-bottom: 2rem; }
+.filtro h2 { font-size: 1.6rem; font-style: italic; margin-bottom: 1rem; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px;
+  padding: .35rem .9rem .35rem .6rem; cursor: pointer;
+  background: transparent; border: 1px solid var(--dorado); border-radius: 999px; font-size: .95rem;
+}
+.chip .icono { width: 1.3rem; height: 1.3rem; }
+.chip[aria-pressed="true"] { background: var(--chocolate); border-color: var(--chocolate); color: var(--papel); }
+.filtro-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: 1rem; }
+.resumen { color: var(--tinta-suave); }
+.boton-borrar {
+  min-height: 44px; padding: 0 .25rem; background: none; border: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.boton-borrar[hidden] { display: none; }
+
+.estado { display: block; font-family: var(--f-texto); font-size: .85rem; font-weight: 500; }
+.apto .estado::before { content: "✓ "; }
+.no-apto { opacity: .45; }
+
+.grupo-alergenos + .grupo-alergenos { margin-top: 2rem; }
+.grupo-alergenos h2 { font-size: 1.7rem; margin-bottom: .75rem; }
+.grupo-alergenos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.plato-alergenos { background: var(--papel); border-radius: 6px; padding: 1rem 1.1rem; }
+.plato-alergenos-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.plato-alergenos h3 { font-size: 1.3rem; }
+.plato-alergenos .ficha-alergenos { margin-top: .6rem; }
+.sin-alergenos { font-size: .9rem; color: var(--tinta-suave); margin-top: .4rem; }
+.aviso-alergenos { margin-top: 2rem; color: var(--tinta-suave); }
+
+.tabla-scroll { display: none; }
+.tabla-alergenos { width: 100%; border-collapse: collapse; background: var(--papel); font-size: .95rem; }
+.tabla-alergenos thead th {
+  position: sticky; top: 0; z-index: 1; background: var(--papel);
+  border-bottom: 1px solid var(--dorado); vertical-align: bottom; padding: .75rem .25rem;
+}
+.tabla-alergenos .col-plato { text-align: left; padding-left: 1rem; font-family: var(--f-texto); font-weight: 500; }
+.col-alergeno { width: 2.9rem; font-weight: 400; }
+.col-alergeno .icono { margin: 0 auto .4rem; }
+.col-nombre {
+  display: block; margin: 0 auto; writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: .78rem; color: var(--tinta-suave); white-space: nowrap; max-height: 8rem;
+}
+.col-alergeno.marcado .col-nombre { color: var(--chocolate); font-weight: 500; }
+.fila-seccion th {
+  text-align: left; padding: 1.25rem 1rem .5rem; font-family: var(--f-titulo); font-size: 1.35rem; font-weight: 500;
+  background: var(--crema);
+}
+.tabla-alergenos tbody th[scope="row"] { text-align: left; font-weight: 400; padding: .6rem 1rem; }
+.tabla-alergenos tbody tr:not(.fila-seccion) { border-bottom: 1px solid var(--crema); }
+.tabla-alergenos td { text-align: center; padding: .4rem .25rem; }
+.tabla-alergenos td .icono { margin: 0 auto; width: 1.25rem; height: 1.25rem; }
+.tabla-alergenos td.marcado { background: var(--chocolate); color: var(--papel); }
+
+@media (min-width: 960px) {
+  .tabla-scroll { display: block; }
+  .lista-alergenos { display: none; }
+  .filtro { padding: 1.5rem 1.75rem; }
+}
+
 /* ---------- Pie ---------- */
 .pie {
   padding: 2rem var(--hueco) 3rem; border-top: 1px solid var(--dorado);
