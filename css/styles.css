@@ -133,6 +133,7 @@ main { padding: 1.75rem var(--hueco) 3rem; }
 }
 .ficha-num::after { content: ""; flex: 0 0 2.5rem; height: 1px; background: var(--dorado); }
 .ficha h2 { font-size: 1.6rem; margin: .3rem 0 .4rem; padding-right: 4.5rem; }
+.ficha-explica { font: italic 500 1.15rem/1.3 var(--f-titulo); margin: 0 0 .3rem; }
 .ficha-desc { color: var(--tinta-suave); }
 
 .incluye { margin-top: 1rem; }

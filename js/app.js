@@ -159,6 +159,7 @@
       '<figcaption class="sello">' + I.sello() + '<span class="sello-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</span></figcaption></figure>" +
       '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" +
       "<h2>" + esc(p.nombre) + "</h2>" +
+      (vacio(p.explica) ? "" : '<p class="ficha-explica">' + esc(p.explica) + "</p>") +
       (vacio(p.descripcion) ? "" : '<p class="ficha-desc">' + esc(p.descripcion) + "</p>") +
       inc +
       (vacio(p.bebida) ? "" : '<p class="pastilla">Incluye ' + esc(p.bebida) + "</p>") +

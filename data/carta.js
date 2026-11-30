@@ -5,7 +5,8 @@
  *
  * - Plato: id (minúsculas-con-guiones, igual que su foto img/platos/<id>.jpg),
  *   nombre, precio (número, con punto: 5.95) y alergenos (lista de ids de abajo).
- *   Opcionales: descripcion, incluye (lista), bebida (texto), pendiente, revisar.
+ *   Opcionales: explica (qué es, en una línea; panes), descripcion, incluye (lista),
+ *   bebida (texto), pendiente, revisar.
  * - pendiente: true  → precio orientativo; al cliente se le muestra igual,
  *   solo sale un aviso en la consola del navegador en index.html.
  * - revisar: true    → alérgenos estimados por ingredientes; confirmar con cocina.
@@ -129,17 +130,20 @@ window.CARTA = {
       platos: [
         {
           id: "msemen", nombre: "Msemen", precio: 2.50, pendiente: true,
-          descripcion: "Pan hojaldrado de plancha, doblado en cuadrado.",
+          explica: "Torta hojaldrada a la plancha.",
+          descripcion: "Doblada en cuadrado.",
           alergenos: ["gluten", "lacteos"], revisar: true
         },
         {
           id: "harcha", nombre: "Harcha", precio: 2.50, pendiente: true,
-          descripcion: "Pan de sémola, tierno por dentro y tostado por fuera.",
+          explica: "Pan de sémola.",
+          descripcion: "Tierno por dentro y tostado por fuera.",
           alergenos: ["gluten", "lacteos"], revisar: true
         },
         {
           id: "baghrir", nombre: "Baghrir", precio: 2.50, pendiente: true,
-          descripcion: "Crepe esponjoso de sémola, lleno de agujeritos, para empapar en miel.",
+          explica: "Crepe de mil agujeros.",
+          descripcion: "Esponjoso, de sémola, para empapar en miel.",
           alergenos: ["gluten"], revisar: true
         }
       ]
