@@ -40,7 +40,8 @@ for (const vista of VISTAS) {
     const page = await ctx.newPage();
     const errores = [];
     page.on("pageerror", (e) => errores.push(String(e)));
-    page.on("console", (m) => { if (m.type() === "error") errores.push(m.text()); });
+    // Las fotos que faltan dan 404 a propósito (las sustituye el marcador): no cuentan como error.
+    page.on("console", (m) => { if (m.type() === "error" && !(m.location().url || "").includes("/img/")) errores.push(m.text()); });
     page.on("requestfailed", (r) => { if (!r.url().includes("/img/")) errores.push("Falló " + r.url()); });
     await page.goto(base + p + ".html", { waitUntil: "networkidle" });
     await page.evaluate(() => document.querySelectorAll(".ficha").forEach((f) => f.classList.add("visible")));

@@ -10,14 +10,16 @@ Carta web estática para abrir desde el QR de la mesa. Se publica con GitHub Pag
 - Sin frameworks ni paso de build: HTML + CSS + JS puro, subido tal cual. Existe `.nojekyll` en la raíz.
 - Todo el contenido de la carta vive en `data/carta.js` (`window.CARTA = {...}`); las páginas HTML no llevan texto de platos escrito a mano.
 - No se hace `fetch` de datos: la web funciona también abriendo el archivo en local (`file://`).
-- Cada página HTML es una plantilla fina con `<body data-page="...">` que carga `data/carta.js` y `js/app.js`; `app.js` pinta el contenido.
+- Cada página HTML es una plantilla fina con `<body data-page="...">` que carga `data/carta.js`, `js/iconos.js` y `js/app.js`; `app.js` pinta el contenido.
 - Rutas siempre relativas (la web vive en `/jana-carta/`, no en la raíz). Ningún `href`/`src` empieza por `/`.
 - Fotos: `img/platos/<id-del-plato>.jpg` y `img/local/<nombre>.jpg`. Si falta, `onerror` la sustituye por el marcador de marca; nunca una imagen rota.
 - Precios con `pendiente: true` no muestran aviso al cliente; solo `console.warn` en index.html.
 - Alérgenos dudosos llevan `revisar: true` en los datos.
 - Campos vacíos (`""`, `null`, `[]`) del local no se muestran.
-- Colores solo desde variables CSS en `css/styles.css` (`--crema`, `--papel`, `--chocolate`, `--dorado`).
+- Colores solo desde variables CSS en `:root` de `css/styles.css` (`--crema`, `--papel`, `--chocolate`, `--dorado`, `--tinta-suave` para texto secundario). `check.sh` falla si hay un color fuera de `:root`. Dorado nunca para texto (2,67:1).
 - Una sola animación (fundido de fichas al entrar en pantalla) y desactivada con `prefers-reduced-motion`.
 - Cada página tiene un `<noscript>` generado por `scripts/sincronizar-noscript.mjs`; no se edita a mano.
 - Git: commit al cerrar cada fase. Nunca `git push`: lo hace Adam tras revisar (hook PreToolUse lo bloquea).
-- Antes de dar algo por terminado: `scripts/check.sh` pasa y se revisa el diff.
+- Antes de dar algo por terminado: `scripts/check.sh` pasa, skill `verificar-carta` (capturas con `npm run capturas`) y se revisa el diff.
+- Hooks en `.claude/settings.json`: tras cada Edit/Write corre `check.sh`; al parar, también; `git push` bloqueado.
+- Lógica compartida de scripts: `scripts/cargar-carta.mjs` carga `data/carta.js` con `vm`.

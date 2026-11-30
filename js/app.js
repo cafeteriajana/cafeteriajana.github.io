@@ -45,7 +45,7 @@
     extra = extra || {};
     return '<img class="foto ' + (extra.clase || "") + '" src="' + esc(src) + '" alt="' + esc(alt) + '"' +
       ' width="1200" height="900" loading="' + (extra.ansioso ? "eager" : "lazy") + '" decoding="async"' +
-      ' data-marcador="' + esc(extra.marcador || alt) + '"' +
+       ' data-marcador="' + esc(extra.marcador != null ? extra.marcador : alt) + '"' +
       (extra.fallback ? ' data-fallback="' + esc(extra.fallback) + '"' : "") +
       ' onerror="JANA.sinFoto(this)">';
   }
@@ -60,7 +60,8 @@
     } else {
       div.setAttribute("aria-hidden", "true");
     }
-    div.innerHTML = I.arco() + '<span aria-hidden="true">' + esc(img.getAttribute("data-marcador") || C.local.nombre) + "</span>";
+    var marcador = img.getAttribute("data-marcador");
+    div.innerHTML = I.arco() + (marcador ? '<span aria-hidden="true">' + esc(marcador) + "</span>" : "");
     img.onerror = null;
     if (img.parentNode) img.parentNode.replaceChild(div, img);
   }
@@ -113,7 +114,7 @@
   }
   function pie() {
     return '<footer class="pie"><p>Si tienes alguna alergia o intolerancia, consulta a nuestro personal.</p>' +
-      '<p><a href="alergenos.html">Ver tabla de alérgenos</a></p></footer>';
+      (pagina === "alergenos" ? "" : '<p><a href="alergenos.html">Ver tabla de alérgenos</a></p>') + "</footer>";
   }
   function marco(contenido) {
     app.innerHTML = '<div class="marco">' + cabecera() +
@@ -179,7 +180,7 @@
     }).join("");
     marco(
       '<section class="hero">' +
-        foto("img/local/fachada.jpg", "Cafetería " + C.local.nombre, { fallback: "img/local/interior-1.jpg", marcador: C.local.nombre, ansioso: true }) +
+        foto("img/local/fachada.jpg", "Cafetería " + C.local.nombre, { fallback: "img/local/interior-1.jpg", marcador: "", ansioso: true }) +
         '<div class="hero-texto"><h1>' + esc(C.local.nombre) + '</h1><p class="hero-lema">' + esc(C.local.lema) + "</p>" +
         (hoy ? '<p class="pastilla">' + I.ui("reloj") + esc(hoy) + "</p>" : "") + "</div>" +
       "</section>" +
@@ -242,8 +243,7 @@
       '<button type="button" class="boton-borrar" hidden>Borrar selección</button></div></section>' +
       '<div class="tabla-scroll"><table class="tabla-alergenos"><caption class="sr">Alérgenos de cada plato</caption>' +
       "<thead>" + cabeza + "</thead>" + cuerpo + "</table></div>" +
-      '<div class="lista-alergenos">' + lista + "</div>" +
-      '<p class="aviso-alergenos">Si tienes alguna alergia o intolerancia, consulta a nuestro personal.</p>'
+      '<div class="lista-alergenos">' + lista + "</div>"
     );
 
     var seleccion = [];

@@ -1,10 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
-Ejecutando el plan (2026-11-30). Contenido real de la carta recibido de Adam y volcado en `data/carta.js`.
-- [x] Fase 1: datos + CSS base + iconos + app.js + index.html + .gitignore.
-- [ ] Fase 2: las 5 páginas de carta.
-Siguiente paso: Fase 2.
+Plan ejecutado entero (2026-11-30): fases 1–6 hechas y commiteadas. Pendiente de revisión y `git push` por Adam.
+Siguiente paso: Adam cambia `TU_USUARIO` en `config.url` → `npm run qr` → push → activar GitHub Pages. Después, rellenar stubs (abajo) según lleguen los datos.
 
 ---
 
@@ -148,11 +146,13 @@ window.CARTA = {
 _(ninguno)_
 
 ## Stubs pendientes
-- Precios de tostadas, panes, acompañar y bebidas (`pendiente: true`).
-- Alérgenos estimados (`revisar: true`): confirmar con cocina.
+- `config.url` con `TU_USUARIO`: cambiar y regenerar `img/qr.svg` (`npm run qr`) antes de imprimir.
+- Horario: lo confirma Adam el 2026-12-01 → rellenar `horario` y `horarioPendiente: false`.
+- Precios de tostadas, panes, acompañar y bebidas (`pendiente: true`, orientativos de Adam).
+- Alérgenos estimados por ingredientes en los 19 platos (`revisar: true`): confirmar con cocina. Dudas concretas: mantequilla en msemen/harcha, huevo en baghrir, soja/avellana en la crema de cacao, frutos de cáscara en la granola, sulfitos en el aliño de aceitunas.
 - Texto "Nuestra historia" provisional.
 - Datos del local vacíos: dirección, Maps, teléfono, Instagram, wifi, terraza, horario.
-- Fotos: todas pendientes.
+- Fotos: las 23 pendientes (`sh scripts/fotos-pendientes.sh`, tamaños en `img/README.md`).
 
 ## Ideas futuras
 - Versión en catalán e inglés.
