@@ -130,8 +130,8 @@ for (const f of listar("css", [".css"])) {
   for (const m of txt.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
     if (m[1].startsWith("/") && !m[1].startsWith("//")) errores.push(`${rel(f)}: url() absoluta "${m[1]}"`);
   }
-  // Colores fuera de :root
-  const sinRoot = txt.replace(/:root\s*\{[^}]*\}/, "");
+  // Colores fuera de :root (todos los bloques :root, también los de @media)
+  const sinRoot = txt.replace(/:root\s*\{[^}]*\}/g, "");
   for (const m of sinRoot.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g)) errores.push(`${rel(f)}: color "${m[0]}" fuera de las variables de :root`);
 }
 
