@@ -257,6 +257,45 @@ main { padding: 1.75rem var(--hueco) 3rem; }
   .filtro { padding: 1.5rem 1.75rem; }
 }
 
+/* ---------- El local ---------- */
+.galeria { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+.galeria .foto, .galeria .foto-vacia { aspect-ratio: 3 / 4; }
+.galeria .foto-vacia span { font-size: 1.15rem; }
+.bloque-local h2 { font-size: 2rem; margin-bottom: 1rem; }
+.horario { margin: 0; max-width: 28rem; }
+.horario div { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem .75rem; border-bottom: 1px solid var(--dorado); }
+.horario dt { text-transform: capitalize; }
+.horario dd { margin: 0; text-align: right; color: var(--tinta-suave); }
+.horario .hoy { background: var(--chocolate); color: var(--papel); border-radius: 4px; border-bottom-color: transparent; }
+.horario .hoy dd { color: var(--papel); }
+.contacto { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.contacto .dato { flex-basis: 100%; display: flex; gap: .5rem; align-items: flex-start; }
+.pastillas { list-style: none; margin: 0; padding: 0; display: flex; gap: .5rem; flex-basis: 100%; }
+.pastillas .pastilla { margin: 0; }
+.boton {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.25rem;
+  background: var(--chocolate); color: var(--papel); border: 1px solid var(--chocolate); border-radius: 999px;
+  text-decoration: none; cursor: pointer; font-size: 1rem;
+}
+.boton .icono { width: 1.2rem; height: 1.2rem; }
+.boton-claro { background: transparent; color: var(--chocolate); }
+
+/* ---------- Hoja QR (A6) ---------- */
+.qr-pagina { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 2rem 1rem; }
+.qr-hoja {
+  width: 105mm; max-width: 100%; aspect-ratio: 105 / 148;
+  background: var(--papel); border: 1px solid var(--dorado);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 8mm 9mm; text-align: center;
+}
+.qr-logo { font-family: var(--f-logo); font-size: 4.2rem; line-height: 1; }
+.qr-lema { font-family: var(--f-titulo); font-style: italic; color: var(--tinta-suave); font-size: 1.05rem; }
+.qr-hoja .separador { width: 70%; margin: .9rem 0 1.1rem; }
+.qr-codigo { width: 58%; height: auto; }
+.qr-texto { font-size: 1.55rem; margin-top: 1rem; }
+.qr-ig { margin-top: .5rem; font-size: .95rem; }
+.qr-acciones { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+
 /* ---------- Pie ---------- */
 .pie {
   padding: 2rem var(--hueco) 3rem; border-top: 1px solid var(--dorado);
@@ -299,9 +338,17 @@ main { padding: 1.75rem var(--hueco) 3rem; }
   .hero-texto { margin-top: 0; }
   .secciones { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5rem; }
   .destacados { grid-template-columns: 1fr 1fr; }
+  .galeria { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 }
 
+@page { margin: 12mm; }
 @media print {
-  .cabecera, .skip, .pie { display: none; }
+  .cabecera, .skip, .pie, .qr-acciones, .filtro { display: none; }
   body { background: none; }
+  .anima .ficha { opacity: 1; transform: none; }
+  body[data-page="qr"] { margin: 0; }
+  .qr-pagina { min-height: 0; padding: 0; display: block; }
+  .qr-hoja { width: 105mm; height: 148mm; border: 0; }
 }
+@page qr { size: A6; margin: 0; }
+body[data-page="qr"] { page: qr; }

@@ -288,6 +288,77 @@
     aplicar();
   };
 
+  function instagram() {
+    var h = String(C.local.instagram || "").trim().replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/^@/, "").replace(/\/.*$/, "");
+    return h ? { usuario: "@" + h, url: "https://www.instagram.com/" + encodeURIComponent(h) + "/" } : null;
+  }
+  function nombreFoto(n) {
+    var t = n.replace(/-\d+$/, "").replace(/-/g, " ");
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
+  PAGINAS.local = function () {
+    var L = C.local, partes = [];
+    var hist = L.historia && L.historia.texto;
+    partes.push('<header class="titular"><h1>Nuestra <em>historia</em></h1>' + (vacio(hist) ? "" : "<p>" + esc(hist) + "</p>") + "</header>");
+
+    if (!vacio(L.fotos)) {
+      partes.push('<section aria-label="Fotos del local"><ul class="galeria">' + L.fotos.map(function (f) {
+        return "<li>" + foto("img/local/" + f + ".jpg", nombreFoto(f) + " de " + L.nombre, { marcador: nombreFoto(f) }) + "</li>";
+      }).join("") + "</ul></section>");
+    }
+
+    if (hayHorario()) {
+      var hoy = DIAS[new Date().getDay()];
+      partes.push(I.separador() + '<section id="horario" class="bloque-local"><h2>Horario</h2><dl class="horario">' +
+        DIAS_ORDEN.map(function (d) {
+          var t = L.horario[d];
+          return '<div class="' + (d === hoy ? "hoy" : "") + '"><dt>' + esc(DIAS_NOMBRE[d]) + (d === hoy ? ' <span class="sr">(hoy)</span>' : "") +
+            "</dt><dd>" + (vacio(t) ? "Cerrado" : esc("de " + tramosTexto(t))) + "</dd></div>";
+        }).join("") + "</dl></section>");
+    }
+
+    var contacto = [];
+    if (!vacio(L.direccion)) {
+      contacto.push('<p class="dato">' + I.ui("mapa") + "<span>" + esc(L.direccion) + "</span></p>");
+    }
+    if (!vacio(L.mapsUrl)) {
+      contacto.push('<a class="boton" href="' + esc(L.mapsUrl) + '" target="_blank" rel="noopener">' + I.ui("mapa") + "Cómo llegar</a>");
+    }
+    if (!vacio(L.telefono)) {
+      contacto.push('<a class="boton boton-claro" href="tel:' + esc(String(L.telefono).replace(/[^\d+]/g, "")) + '">' + I.ui("telefono") + esc(L.telefono) + "</a>");
+    }
+    var ig = instagram();
+    if (ig) {
+      contacto.push('<a class="boton boton-claro" href="' + esc(ig.url) + '" target="_blank" rel="noopener">' + I.ui("instagram") + esc(ig.usuario) + "</a>");
+    }
+    var pastillas = [];
+    if (L.wifi === true) pastillas.push("Wifi"); else if (L.wifi === false) pastillas.push("Sin wifi");
+    if (L.terraza === true) pastillas.push("Terraza"); else if (L.terraza === false) pastillas.push("Sin terraza");
+    if (pastillas.length) {
+      contacto.push('<ul class="pastillas">' + pastillas.map(function (p) { return '<li class="pastilla pastilla-clara">' + esc(p) + "</li>"; }).join("") + "</ul>");
+    }
+    if (contacto.length) {
+      partes.push(I.separador() + '<section class="bloque-local"><h2>Dónde <em>estamos</em></h2><div class="contacto">' + contacto.join("") + "</div></section>");
+    }
+    marco(partes.join(""));
+  };
+
+  PAGINAS.qr = function () {
+    var ig = instagram();
+    app.innerHTML = '<main id="contenido" class="qr-pagina" tabindex="-1"><div class="qr-hoja">' +
+      '<p class="qr-logo">' + esc(C.local.nombre) + "</p>" +
+      '<p class="qr-lema">' + esc(C.local.lema) + "</p>" +
+      I.separador() +
+      '<img class="qr-codigo" src="img/qr.svg" alt="Código QR de la carta digital" width="300" height="300">' +
+      '<h1 class="qr-texto">Escanea y mira <em>nuestra carta</em></h1>' +
+      (ig ? '<p class="qr-ig">' + esc(ig.usuario) + "</p>" : "") +
+      "</div>" +
+      '<div class="qr-acciones"><button type="button" class="boton" id="imprimir">' + I.ui("imprimir") + "Imprimir</button>" +
+      '<a class="boton boton-claro" href="index.html">Volver a la carta</a></div></main>';
+    document.getElementById("imprimir").addEventListener("click", function () { window.print(); });
+  };
+
   function paginaSeccion(sec, i) {
     marco(
       '<header class="titular"><p class="titular-num" aria-hidden="true">' + num(i) + " —</p>" +
