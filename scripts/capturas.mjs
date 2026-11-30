@@ -4,12 +4,19 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { cargar, raiz } from "./cargar-carta.mjs";
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const salida = path.join(raiz, "capturas");
-const PAGINAS = ["index", "desayunos", "tostadas", "panes", "acompanar", "bebidas", "alergenos", "local", "qr"];
+// Páginas: inicio, una por sección de data/carta.js, las que pinta app.js sin sección
+// y cualquier otro .html de la raíz, para que una página nueva no se quede sin capturar.
+const { CARTA } = cargar();
+const PAGINAS = [...new Set([
+  "index",
+  ...CARTA.secciones.map((s) => s.pagina.replace(/\.html$/, "")),
+  "alergenos", "local", "qr",
+  ...fs.readdirSync(raiz).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5)).sort()
+])].filter((p) => fs.existsSync(path.join(raiz, p + ".html")));
 const VISTAS = [
   { width: 390, height: 844 },
   { width: 375, height: 667 },
@@ -19,10 +26,12 @@ const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
 
 // Servidor estático mínimo bajo /jana-carta/ para imitar GitHub Pages.
 const servidor = http.createServer((req, res) => {
-  const url = decodeURIComponent(req.url.split("?")[0]);
+  let url;
+  try { url = decodeURIComponent(req.url.split(/[?#]/)[0]); } catch { res.writeHead(400); return res.end(); }
   if (!url.startsWith("/jana-carta/")) { res.writeHead(404); return res.end(); }
-  let f = path.join(raiz, url.slice("/jana-carta/".length) || "index.html");
-  if (!f.startsWith(raiz) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  const f = path.join(raiz, url.slice("/jana-carta/".length) || "index.html");
+  // Con separador: /jana-carta/../jana-carta-x/ no debe llegar a una carpeta hermana.
+  if (!f.startsWith(raiz + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { "content-type": TIPOS[path.extname(f)] || "application/octet-stream" });
   fs.createReadStream(f).pipe(res);
 });
