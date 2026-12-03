@@ -145,12 +145,21 @@
     var reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducir || !("IntersectionObserver" in window)) return;
     document.documentElement.classList.add("anima");
+    // Las fichas que entran a la vez se escalonan 70 ms (máx. 3 pasos) para que no salten en bloque.
+    // Si un scroll rápido salta fichas, al mostrar una se muestran también las anteriores.
+    var fichas = [].slice.call(app.querySelectorAll(".ficha"));
     var io = new IntersectionObserver(function (entradas) {
+      var n = 0;
       entradas.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+        if (!e.isIntersecting) return;
+        for (var k = fichas.indexOf(e.target); k >= 0 && !fichas[k].classList.contains("visible"); k--) {
+          fichas[k].style.setProperty("--retraso", Math.min(n++, 3) * 70 + "ms");
+          fichas[k].classList.add("visible");
+          io.unobserve(fichas[k]);
+        }
       });
     }, { rootMargin: "0px 0px -5% 0px" });
-    app.querySelectorAll(".ficha").forEach(function (f) { io.observe(f); });
+    fichas.forEach(function (f) { io.observe(f); });
   }
 
   /* ---------- ficha de plato ---------- */
@@ -166,7 +175,7 @@
       '<div class="incluye"><h3>Incluye</h3><ul>' + p.incluye.map(function (x) {
         return "<li>" + I.ui("check") + "<span>" + esc(x) + "</span></li>";
       }).join("") + "</ul></div>";
-    return '<article class="ficha" id="' + esc(p.id) + '" style="--i:' + i + '">' +
+    return '<article class="ficha" id="' + esc(p.id) + '">' +
       '<figure class="ficha-foto">' + foto("img/platos/" + p.id + ".jpg", p.nombre) +
       '<figcaption class="sello">' + I.sello() + '<span class="sello-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</span></figcaption></figure>" +
       '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" +

@@ -19,7 +19,7 @@ Carta web estática para abrir desde el QR de la mesa. Se publica con GitHub Pag
 - Alérgenos dudosos llevan `revisar: true` en los datos.
 - Campos vacíos (`""`, `null`, `[]`) del local no se muestran.
 - Colores solo desde variables CSS en `:root` de `css/styles.css` (`--crema`, `--papel`, `--chocolate`, `--dorado`, `--tinta-suave` para texto secundario). `check.sh` falla si hay un color fuera de `:root`. Dorado nunca para texto (2,67:1).
-- Una sola animación (fundido de fichas al entrar en pantalla) y desactivada con `prefers-reduced-motion`.
+- Movimiento, solo tres piezas y todas apagadas con `prefers-reduced-motion`: fundido escalonado de fichas al entrar (JS pone `--retraso`; si se salta una con scroll rápido se muestran también las anteriores), View Transitions entre páginas (fundido corto; en ordenador la barra lateral queda quieta) y escala 0,97 al pulsar. Hover solo dentro de `(hover: hover) and (pointer: fine)`. Curvas `--ease-out`/`--ease-in-out` en `:root`.
 - Cada página tiene un `<noscript>` generado por `scripts/sincronizar-noscript.mjs`; no se edita a mano.
 - Git: commit al cerrar cada fase. Nunca `git push`: lo hace Adam tras revisar (hook PreToolUse lo bloquea).
 - Antes de dar algo por terminado: `scripts/check.sh` pasa, skill `verificar-carta` (capturas con `npm run capturas`) y se revisa el diff.
