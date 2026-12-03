@@ -1,9 +1,9 @@
 # BACKLOG
 
 ## >RESUME HERE
-Plan ejecutado entero (2026-11-30): fases 1–6 hechas y commiteadas, más los arreglos de la revisión del mismo día (hook anti-push, `:root` en check, capturas, `explica` en panes, QR pendiente). Pendiente de revisión y `git push` por Adam.
-URL definitiva puesta (2026-11-30): `config.url = "https://kasrawiiibit.github.io/jana-carta/"` e `img/qr.svg` generado y commiteado.
-Siguiente paso: Adam revisa y hace push → activar GitHub Pages → escanear el QR con el móvil y comprobar que abre la carta. Antes de imprimir los QR, confirmar precios con Jana. Después, rellenar stubs (abajo) según lleguen los datos.
+Rediseño visual hecho (2026-12-03), sin push: ordenador con barra lateral a sangre, portada a pantalla completa y fichas horizontales; móvil con pestañas fijas y tacto nativo; microinteracciones; pulido; arreglos de la segunda opinión. `check.sh` pasa y `npm run capturas -- --salida capturas/despues --todas` da 45/45 sin problemas. Antes/después en `capturas/antes/` y `capturas/despues/` (no se suben).
+Siguiente paso: Adam revisa en el navegador (sobre todo la transición entre páginas, que solo se ve servida por http, no en `file://`) y hace push. Luego, lo de siempre: activar GitHub Pages, probar el QR, confirmar precios y alérgenos con Jana, y pedir fotos reales de fachada, interior y barra.
+Antes (2026-11-30): plan de las fases 1–6 ejecutado; URL definitiva y `img/qr.svg` generados.
 
 ---
 
@@ -162,6 +162,16 @@ window.CARTA = {
 - Impeccable trae un lanzador que descarga y ejecuta un binario (`scripts/impeccable`). No se ejecuta: sus guías (`audit.md`, `critique.md`, `craft-floor.md`, `polish.md`) se siguen a mano y la comprobación en navegador la hace `scripts/capturas.mjs` con Playwright. La crítica no usa los dos subagentes que pide la skill (se hizo en un solo contexto); la segunda opinión independiente la da el subagente del paso final.
 - Conflictos entre skills y marca, gana la marca (CLAUDE.md): se mantienen los números de sección y de plato (Impeccable los desaconseja, pero son parte de la identidad aprobada y marcan el orden de la carta) y el fundido de fichas al entrar (Taste lo desaconseja; CLAUDE.md y el brief lo piden).
 - `capturas.mjs` acepta `--salida <carpeta>` y `--todas` (añade 768×1024 y 1920×1080) para comparar `capturas/antes/` con `capturas/despues/`.
+
+- Portada: sin logo repetido en la cabecera móvil (el h1 es el logo) y sin lema repetido en la barra lateral; en ordenador el logo de la barra se queda como ancla de navegación.
+- El subtítulo de "El local" en la portada se construye con los datos que existen (ahora "Nuestra historia y fotos"); antes prometía horario y contacto, que están vacíos.
+- Las fichas de plato no se pueden pulsar (no llevan a ningún sitio), así que no tienen estado de pulsado: dárselo daría a entender una acción que no existe. Las "fichas" pulsables son las de sección de la portada, Alérgenos, El local, las pestañas, los chips y los botones; todas llevan `:active`.
+- La pastilla "Incluye café o té" pasa de chocolate a crema con un icono de taza, para que no parezca un botón.
+- Secciones con 3 platos (Panes): 3 columnas verticales a ≥ 1280 px; en tableta la tercera ficha ocupa la fila en horizontal.
+
+### Segunda opinión (subagente sin contexto, 2026-12-03)
+Arreglado: textos del índice de portada desalineados (flex centrado); "El local" prometía horario y contacto; fotos de ficha en tiras verticales en ordenador (ahora 4:4,6 sin estirarse, el texto empieza arriba); la carta no asomaba en la primera pantalla; Baghrir huérfana a 768; iconos de la tabla de alérgenos a distintas alturas; la pastilla de bebida parecía un botón; arco de portada aplastado a 768; logo y lema repetidos en la portada; guion "—" más raya doble en el titular; hueco de 340 px en la barra lateral; marcadores de foto ausente demasiado pesados (vuelven a ser solo línea, ya del ancho de la foto).
+Pendiente (necesita datos, no diseño): la única foto del local (`interior-1`) es la misma que la de la portada; con fotos reales de fachada, interior y barra se resuelve.
 
 ### Auditoría (Impeccable audit + critique sobre capturas/antes, 390×844 y 1440×900)
 Puntuación técnica (audit): Accesibilidad 3 · Rendimiento 3 · Tokens 4 · Responsive 2 · Integridad 2 → **14/20 (Bien)**.

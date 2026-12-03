@@ -1,15 +1,15 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-11-30 · Fase: **plan ejecutado (fases 1–6) + arreglos de la revisión**, pendiente de revisión y push de Adam.
+Fecha: 2026-12-03 · Fase: **rediseño visual (móvil y ordenador) + microinteracciones**, pendiente de revisión y push de Adam.
 
 ## Archivos
 | Archivo | Qué hace |
 |---|---|
 | `data/carta.js` | Todo el contenido: `config`, `local`, 14 `alergenos`, 5 `secciones` con 19 platos. Único archivo a editar. |
-| `js/iconos.js` | `window.ICONOS`: SVG de los 14 alérgenos, iconos UI, sello de precio festoneado, arco de marcador, separador. |
-| `js/app.js` | Render: cabecera/barra lateral, ficha de plato, páginas inicio, sección (genérica por `data-page` = id de sección), alérgenos, local, qr. Fundido de fichas con IntersectionObserver. |
-| `css/styles.css` | Tokens en `:root`, móvil primero, `@media (min-width:960px)` barra lateral + rejilla, `@media print` y `@page qr` A6. |
-| `index.html` … `qr.html` (9) | Plantillas finas: `<head>` con título y descripción, `<body data-page>`, `#app`, `<noscript>` generado, 3 scripts. |
+| `js/iconos.js` | `window.ICONOS`: SVG de los 14 alérgenos, iconos UI (incl. `taza` para la pastilla de bebida), sello de precio festoneado, arco de marcador (ocupa todo el ancho de la foto), separador. |
+| `js/app.js` | Render: cabecera/barra lateral, ficha de plato, páginas inicio (portada + índice "Nuestra carta" con nº de platos + accesos), sección (genérica por `data-page` = id de sección; `.rejilla-3` si los platos son múltiplo de 3), alérgenos, local, qr. Fundido de fichas con IntersectionObserver (escalonado con `--retraso`; muestra también las anteriores si se saltan). `resumenLocal()` arma el subtítulo de "El local" con los datos que existan. |
+| `css/styles.css` | Tokens en `:root` (colores, sombras, curvas `--ease-out`, `--lateral`, `--ancho-max`, `--radio-ficha`), móvil primero; 600–959 px tableta (2 columnas); ≥ 960 px barra lateral a sangre (fondo pintado en `.marco`), contenido de 1240 px máx., fichas horizontales (1 columna hasta 1279, 2 desde 1280; `.rejilla-3` = 3 verticales); bloque "Movimiento" (fundido, View Transitions, `:active`, hover con ratón); `@media print` y `@page qr` A6. |
+| `index.html` … `qr.html` (9) | `viewport-fit=cover` (safe areas). Plantillas finas: `<head>` con título y descripción, `<body data-page>`, `#app`, `<noscript>` generado, 3 scripts. |
 | `img/qr.svg` | Generado por `npm run qr` para `https://kasrawiiibit.github.io/jana-carta/`. Si falta (o `config.url` lleva `TU_USUARIO`), `qr.html` muestra "QR pendiente" y no ofrece Imprimir. |
 | `img/README.md` | Lista de fotos esperadas por plato y página. |
 | `scripts/cargar-carta.mjs` | Carga `carta.js`/`iconos.js` con `vm` (lo usan los demás scripts). |
@@ -17,16 +17,18 @@ Fecha: 2026-11-30 · Fase: **plan ejecutado (fases 1–6) + arreglos de la revis
 | `scripts/fotos-pendientes.sh` | Lista fotos que faltan. |
 | `scripts/sincronizar-noscript.mjs` | `npm run noscript`: reescribe el bloque entre `<!-- noscript:inicio/fin -->`. |
 | `scripts/generar-qr.mjs` | `npm run qr`: `config.url` → `img/qr.svg`, colores leídos de `styles.css`. |
-| `scripts/capturas.mjs` | `npm run capturas` (sustituye a `python3 -m http.server` del plan): servidor propio bajo `/jana-carta/` (400 si la URL está mal codificada, no sale de la carpeta), páginas sacadas de `CARTA.secciones` + inicio/alérgenos/local/qr + otros `.html` de la raíz, Playwright a 390×844, 375×667, 1440×900, comprueba desbordamiento, imágenes rotas, objetivos < 44 px, errores de consola. Salida en `capturas/` (ignorada). |
+| `scripts/capturas.mjs` | `--salida <carpeta>` y `--todas` (añade 768×1024 y 1920×1080); fuerza la carga de fotos `lazy` antes de capturar. `npm run capturas` (sustituye a `python3 -m http.server` del plan): servidor propio bajo `/jana-carta/` (400 si la URL está mal codificada, no sale de la carpeta), páginas sacadas de `CARTA.secciones` + inicio/alérgenos/local/qr + otros `.html` de la raíz, Playwright a 390×844, 375×667, 1440×900, comprueba desbordamiento, imágenes rotas, objetivos < 44 px, errores de consola. Salida en `capturas/` (ignorada). |
 | `.claude/settings.json` + `.claude/hooks/` | `bloquear-push.sh` (PreToolUse, Bash): bloquea `git push` también con `git -C <dir> push` y dentro de `sh -c`/`eval`; no bloquea mensajes de commit que digan "git push"; sin `jq` bloquea todo lo que contenga "push". `check-tras-editar.sh` (PostToolUse Edit/Write) y `check-al-parar.sh` (Stop) corren `check.sh`. |
 | `.claude/skills/verificar-carta/` | Skill de verificación con capturas. |
+| `.claude/skills/{design-taste-frontend,impeccable,emil-design-eng,mobile-native}` + `skills-lock.json` | Skills de diseño de terceros (versiones fijadas en el lock). Se siguen sus guías; no se ejecutan sus binarios/scripts. |
 | `package.json` + `package-lock.json` | Solo herramientas: `qrcode`, `playwright` (versiones fijadas en el lock). |
 
 ## Cómo se renderiza una página
 1. El HTML carga `data/carta.js` (`window.CARTA`), `js/iconos.js` (`window.ICONOS`) y `js/app.js`.
 2. `app.js` lee `body[data-page]`: si coincide con un `id` de sección, pinta esa sección; si no, busca `PAGINAS[data-page]` (`inicio`, `alergenos`, `local`, `qr`).
-3. `marco()` monta cabecera (logo, lema, nav con `aria-current`, horario de hoy si existe) + `<main id="contenido">` + pie; centra la pestaña activa y activa el fundido.
-4. Las fotos son `<img onerror="JANA.sinFoto(this)">`: prueban `data-fallback` y si no, se sustituyen por el arco de marca.
+3. Al navegar, el CSS pide View Transitions entre documentos (fundido de 140/260 ms; en ordenador la barra lateral, `view-transition-name: lateral`, no se mueve). Solo funciona servido por http(s).
+4. `marco()` monta cabecera (logo, lema, nav con `aria-current`, horario de hoy si existe) + `<main id="contenido">` + pie; centra la pestaña activa y activa el fundido.
+5. Las fotos son `<img onerror="JANA.sinFoto(this)">`: prueban `data-fallback` y si no, se sustituyen por el arco de marca.
 
 ## Modelo de plato
 - Obligatorios: `id`, `nombre`, `precio`, `alergenos`. Opcionales: `explica` (panes: qué es, línea en cursiva bajo el nombre), `descripcion`, `incluye`, `bebida`, `pendiente`, `revisar`.
