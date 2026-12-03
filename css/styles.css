@@ -184,7 +184,8 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   .ficha h2 { font-size: 1.45rem; }
   .secciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .destacados { grid-template-columns: 1fr 1fr; }
-  .hero .foto, .hero .foto-vacia { aspect-ratio: 16 / 10; }
+  .hero .hero-foto .foto, .hero .hero-foto .foto-vacia { aspect-ratio: 16 / 11; }
+  .secciones > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* ---------- Movimiento (emil-design-eng) ----------
@@ -243,7 +244,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 .hero .foto, .hero .foto-vacia { aspect-ratio: 4 / 4.4; }
 .hero-texto { text-align: center; }
 .hero h1 { font-family: var(--f-logo); font-weight: 400; font-size: clamp(5rem, 26vw, 9rem); line-height: .9; padding-top: .1em; }
-.hero-lema { font-family: var(--f-titulo); font-style: italic; font-size: 1.4rem; color: var(--tinta-suave); margin-top: .75rem; }
+.hero-lema { font-family: var(--f-titulo); font-style: italic; font-size: 1.4rem; color: var(--tinta-suave); margin-top: 1.25rem; }
 .hero .pastilla { margin-top: 1.25rem; }
 .hero-acciones { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 1.75rem; }
 .hero-foto { margin-top: 2rem; }
@@ -468,7 +469,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   }
   .hero-texto { text-align: left; }
   .hero h1 { font-size: clamp(8rem, 12vw, 15rem); margin-left: -.06em; }
-  .hero-lema { font-size: clamp(1.5rem, 1.8vw, 2rem); margin-top: 1rem; }
+  .hero-lema { font-size: clamp(1.5rem, 1.8vw, 2rem); margin-top: 1.75rem; }
   .hero-acciones { justify-content: flex-start; margin-top: 2.5rem; }
   .hero-foto { margin: 0; justify-self: end; width: 100%; max-width: 44rem; }
   .hero .foto, .hero .foto-vacia { aspect-ratio: 3 / 4; max-height: calc(100vh - 7rem); width: 100%; object-fit: cover; }

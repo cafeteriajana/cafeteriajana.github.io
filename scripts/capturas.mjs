@@ -59,6 +59,9 @@ for (const vista of VISTAS) {
     page.on("console", (m) => { if (m.type() === "error" && !(m.location().url || "").includes("/img/")) errores.push(m.text()); });
     page.on("requestfailed", (r) => { if (!r.url().includes("/img/")) errores.push("Falló " + r.url()); });
     await page.goto(base + p + ".html", { waitUntil: "networkidle" });
+    // Página completa: que las fotos diferidas (loading="lazy") también salgan en la captura.
+    await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = "eager"; }));
+    await page.waitForLoadState("networkidle");
     await page.evaluate(() => document.querySelectorAll(".ficha").forEach((f) => f.classList.add("visible")));
     await page.waitForTimeout(300);
     const r = await page.evaluate(() => {
