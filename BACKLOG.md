@@ -153,6 +153,39 @@ window.CARTA = {
 
 ---
 
+## Rediseño visual (2026-12-03)
+
+### Decisiones
+- Skills de Emil instaladas (máx. 2): **emil-design-eng** (estados al pulsar, curvas y duraciones, transiciones: justo lo que pide el paso 4) y **mobile-native** (la carta se abre desde el QR en el móvil: tap highlight, hover pegado, `touch-action`, safe areas).
+- Descartadas, una línea cada una: animate (lo cubre emil-design-eng para 3 animaciones pequeñas); animate-expo (React Native); review-animations / improve-animations (revisan animaciones que aún no existen); find-animation-opportunities (el brief ya dice qué animar); remove-animations (no hay animaciones de sobra); choreograph (no hay coreografías de varios elementos); animation-performance (solo opacidad y transform); animation-vocabulary (es para pedir animaciones a una IA); apple-design (genérica, solapa con emil-design-eng); gestures (sin arrastres: nada de carruseles); pick-ui-library (sin librerías ni build); prototype (no hay tiempo para variantes antes de la reunión); break-ui (los datos son fijos y pocos); fix-layout-shift (útil, pero las fotos ya llevan width/height); learn-taste (es para cerrar sesiones con correcciones del usuario); ask-emil y ask-sonner (orientación y una librería de toasts que no se usa).
+- **Scroll Craft no se instala**: la carta es multipágina y no lleva scroll narrativo.
+- Impeccable trae un lanzador que descarga y ejecuta un binario (`scripts/impeccable`). No se ejecuta: sus guías (`audit.md`, `critique.md`, `craft-floor.md`, `polish.md`) se siguen a mano y la comprobación en navegador la hace `scripts/capturas.mjs` con Playwright. La crítica no usa los dos subagentes que pide la skill (se hizo en un solo contexto); la segunda opinión independiente la da el subagente del paso final.
+- Conflictos entre skills y marca, gana la marca (CLAUDE.md): se mantienen los números de sección y de plato (Impeccable los desaconseja, pero son parte de la identidad aprobada y marcan el orden de la carta) y el fundido de fichas al entrar (Taste lo desaconseja; CLAUDE.md y el brief lo piden).
+- `capturas.mjs` acepta `--salida <carpeta>` y `--todas` (añade 768×1024 y 1920×1080) para comparar `capturas/antes/` con `capturas/despues/`.
+
+### Auditoría (Impeccable audit + critique sobre capturas/antes, 390×844 y 1440×900)
+Puntuación técnica (audit): Accesibilidad 3 · Rendimiento 3 · Tokens 4 · Responsive 2 · Integridad 2 → **14/20 (Bien)**.
+Veredicto de integridad: la identidad (arcos, sello, tipografías, crema/chocolate) es propia de Jana, pero el ordenador es el móvil ensanchado y varias piezas parecen sin terminar.
+
+Prioridad (P1 = antes de la reunión, P2 = este pase, P3 = si da tiempo):
+1. **[P1] Ordenador: marco de 1280 px centrado.** A 1920 la carta flota en medio con dos franjas vacías; la raya de la barra lateral y la del pie no coinciden. → barra lateral pegada al borde y contenido con su propio ancho máximo.
+2. **[P1] Ordenador: fichas = móvil estirado.** A 1440 solo caben 2 fotos 4:3 gigantes por pantalla; ritmo nulo. Las fotos son casi cuadradas o verticales y el 4:3 las recorta. → fichas horizontales (foto en arco 4:5 + texto) en 2 columnas; 3 columnas verticales cuando la sección tiene 3 platos.
+3. **[P1] Portada de ordenador no impresiona.** Foto y logo pequeños, la portada no llena la primera pantalla, las 5 tarjetas de sección tienen media tarjeta vacía. → portada a pantalla completa (arco alto con la foto vertical del local, logo grande, botón "Ver la carta") y debajo índice de secciones con arcos verticales sin caja.
+4. **[P1] Móvil portada: el logo "Jana" se monta sobre la foto** (margen negativo) y queda cortado; la 5.ª tarjeta queda huérfana en 2 columnas. → texto bajo la foto sin solaparse; índice de secciones en filas (miniatura + título + flecha), cómodas con el pulgar.
+5. **[P1] Alérgenos móvil: las pastillas de alérgeno ocupan todo el ancho** (la regla `.grupo-alergenos ul { display:grid }` alcanza a la lista interior). Bug de CSS.
+6. **[P1] 768 px (tableta): una columna de fotos enormes** (una ficha por pantalla). → 2 columnas desde 600 px.
+7. **[P2] Doble arco desfasado en las fichas**: la ficha (papel) tiene su propio arco detrás del arco de la foto y se ve como una sombra torcida. → ficha rectangular (radio 14 px) con la foto en arco dentro.
+8. **[P2] El local: los marcadores de fotos ausentes son solo un contorno** sobre el fondo, de distinto tamaño que la foto real; parece un boceto. → marcador con fondo papel y la misma caja que la foto.
+9. **[P2] Pestañas móviles sin pista de que hay más**: "04 Para a…" se corta en seco. → degradado en los bordes y pestaña activa rellena (chocolate), más visible que el subrayado.
+10. **[P2] Barra lateral plana**: lista de enlaces sin jerarquía, gran vacío debajo, marca activa = barra a un lado (Impeccable lo desaconseja). → pastilla tintada para la activa, Alérgenos y El local agrupados abajo, fondo papel para separar del contenido.
+11. **[P2] Titular de sección**: título grande y la intro debajo en una línea suelta. → en ordenador, título e intro en dos columnas sobre una raya dorada.
+12. **[P2] Desayunos: fichas de alturas distintas** con mucho hueco bajo los alérgenos. → fichas horizontales; la foto se estira a la altura del texto.
+13. **[P3] Tacto móvil**: destello gris al tocar, hover sin `(hover: hover)`, sin estado `:active`, sin `touch-action: manipulation`, sin safe areas. (mobile-native)
+14. **[P3] Superficies del navegador**: selección de texto y barra de desplazamiento por defecto. → `::selection` con la paleta.
+15. **[P3] Sin transición entre páginas**: cada clic es un salto en blanco. → View Transitions entre documentos (fundido corto, la barra lateral quieta).
+
+Lo que ya está bien: tokens de color en `:root` y comprobados por `check.sh`; contraste AA de `--tinta-suave`; foco visible; `aria-current`; skip link; objetivos de 44 px; fotos con `width/height` y `loading="lazy"`; tabla de alérgenos con cabecera fija y nombres girados.
+
 ## Bugs
 _(ninguno)_
 
