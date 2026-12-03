@@ -183,7 +183,7 @@
       (vacio(p.explica) ? "" : '<p class="ficha-explica">' + esc(p.explica) + "</p>") +
       (vacio(p.descripcion) ? "" : '<p class="ficha-desc">' + esc(p.descripcion) + "</p>") +
       inc +
-      (vacio(p.bebida) ? "" : '<p class="pastilla">Incluye ' + esc(p.bebida) + "</p>") +
+      (vacio(p.bebida) ? "" : '<p class="pastilla">' + I.ui("taza") + "Incluye " + esc(p.bebida) + "</p>") +
       iconosAlergenos(p.alergenos) +
       "</div></article>";
   }
@@ -219,11 +219,20 @@
       '<ul class="secciones">' + botones + "</ul></section>" +
       '<div class="destacados">' +
         '<a class="destacado" href="alergenos.html"><span>Alérgenos<small>Filtra lo que no puedes tomar</small></span>' + I.ui("flecha") + "</a>" +
-        '<a class="destacado" href="local.html"><span>El local<small>Nuestra historia, horario y contacto</small></span>' + I.ui("flecha") + "</a>" +
+        '<a class="destacado" href="local.html"><span>El local<small>' + esc(resumenLocal()) + "</small></span>" + I.ui("flecha") + "</a>" +
       "</div>"
     );
     avisosConsola();
   };
+
+  // Subtítulo de "El local" según los datos que existan (no promete horario ni contacto vacíos).
+  function resumenLocal() {
+    var L = C.local, partes = ["Nuestra historia"];
+    if (!vacio(L.fotos)) partes.push("fotos");
+    if (hayHorario()) partes.push("horario");
+    if (!vacio(L.direccion) || !vacio(L.telefono) || !vacio(L.mapsUrl) || instagram()) partes.push("contacto");
+    return partes.length === 1 ? partes[0] : partes.slice(0, -1).join(", ") + " y " + partes[partes.length - 1];
+  }
 
   function avisosConsola() {
     var pend = [], rev = [];
@@ -242,8 +251,8 @@
     }).join("");
 
     var cabeza = '<tr><th scope="col" class="col-plato">Plato</th>' + C.alergenos.map(function (a) {
-      return '<th scope="col" class="col-alergeno" title="' + esc(a.nombre) + '">' + I.alergeno(a.id) +
-        '<span class="col-nombre">' + esc(a.nombre) + "</span></th>";
+      return '<th scope="col" class="col-alergeno" title="' + esc(a.nombre) + '">' +
+        '<span class="col-nombre">' + esc(a.nombre) + "</span>" + I.alergeno(a.id) + "</th>";
     }).join("") + "</tr>";
     var cuerpo = C.secciones.map(function (s) {
       return '<tbody><tr class="fila-seccion"><th scope="colgroup" colspan="' + (C.alergenos.length + 1) + '">' + titulo(s) + "</th></tr>" +
@@ -395,10 +404,9 @@
 
   function paginaSeccion(sec, i) {
     marco(
-      '<header class="titular titular-seccion"><p class="titular-num" aria-hidden="true">' + num(i) + " —</p>" +
+      '<header class="titular titular-seccion"><p class="titular-num" aria-hidden="true">' + num(i) + "</p>" +
       "<h1>" + titulo(sec) + "</h1>" + (vacio(sec.intro) ? "" : '<p class="titular-intro">' + esc(sec.intro) + "</p>") + "</header>" +
-      '<div class="rejilla' + (sec.platos.some(function (p) { return !vacio(p.incluye); }) ? " rejilla-larga" : "") +
-      (sec.platos.length % 3 === 0 ? " rejilla-3" : "") + '">' +
+      '<div class="rejilla' + (sec.platos.length % 3 === 0 ? " rejilla-3" : "") + '">' +
       sec.platos.map(ficha).join("") + "</div>"
     );
   }

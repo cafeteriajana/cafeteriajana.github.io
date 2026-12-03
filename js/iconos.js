@@ -44,6 +44,7 @@
     telefono: '<path d="M6 3h3l1.5 4.5-2 1.3a11 11 0 0 0 6.7 6.7l1.3-2L21 15v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/>',
     instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor"/>',
     reloj: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    taza: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/>',
     imprimir: '<path d="M7 9V3h10v6"/><rect x="3.5" y="9" width="17" height="8" rx="1.5"/><path d="M7 14h10v7H7z"/>'
   };
 
@@ -69,8 +70,8 @@
   // Arco de marca para fotos ausentes.
   function arco() {
     return '<svg class="arco" viewBox="0 0 200 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-      '<path d="M24 150V78a76 62 0 0 1 152 0v72" fill="none" stroke="var(--dorado)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>' +
-      '<path d="M36 150V80a64 52 0 0 1 128 0v70" fill="none" stroke="var(--dorado)" stroke-width="0.6" vector-effect="non-scaling-stroke"/></svg>';
+      '<path d="M1 150V62a99 61 0 0 1 198 0v88" fill="none" stroke="var(--dorado)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>' +
+      '<path d="M12 150V66a88 52 0 0 1 176 0v84" fill="none" stroke="var(--dorado)" stroke-width="0.6" vector-effect="non-scaling-stroke"/></svg>';
   }
 
   // Separador: línea dorada con rombo central.
