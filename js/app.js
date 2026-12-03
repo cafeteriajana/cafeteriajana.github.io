@@ -166,7 +166,7 @@
       '<div class="incluye"><h3>Incluye</h3><ul>' + p.incluye.map(function (x) {
         return "<li>" + I.ui("check") + "<span>" + esc(x) + "</span></li>";
       }).join("") + "</ul></div>";
-    return '<article class="ficha" id="' + esc(p.id) + '">' +
+    return '<article class="ficha" id="' + esc(p.id) + '" style="--i:' + i + '">' +
       '<figure class="ficha-foto">' + foto("img/platos/" + p.id + ".jpg", p.nombre) +
       '<figcaption class="sello">' + I.sello() + '<span class="sello-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</span></figcaption></figure>" +
       '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" +
@@ -184,20 +184,30 @@
 
   PAGINAS.inicio = function () {
     var hoy = horarioHoy();
+    var primera = C.secciones[0];
     var botones = C.secciones.map(function (s, i) {
-      var p = s.platos[0];
+      var p = s.platos[0], n = s.platos.length;
       return '<li><a class="boton-seccion" href="' + s.pagina + '">' +
-        (p ? foto("img/platos/" + p.id + ".jpg", "", { marcador: p.nombre }) : "") +
+        '<span class="boton-seccion-foto">' + (p ? foto("img/platos/" + p.id + ".jpg", "", { marcador: p.nombre }) : "") + "</span>" +
         '<span class="boton-seccion-texto"><span class="boton-seccion-num" aria-hidden="true">' + num(i) + "</span>" +
-        '<span class="boton-seccion-titulo">' + titulo(s) + "</span></span></a></li>";
+        '<span class="boton-seccion-titulo">' + titulo(s) + "</span>" +
+        '<span class="boton-seccion-cuenta">' + n + (n === 1 ? " plato" : " platos") + "</span></span>" +
+        I.ui("flecha", "boton-seccion-flecha") + "</a></li>";
     }).join("");
     marco(
       '<section class="hero">' +
-        foto("img/local/fachada.jpg", "Cafetería " + C.local.nombre, { fallback: "img/local/interior-1.jpg", marcador: "", ansioso: true }) +
         '<div class="hero-texto"><h1>' + esc(C.local.nombre) + '</h1><p class="hero-lema">' + esc(C.local.lema) + "</p>" +
-        (hoy ? '<p class="pastilla">' + I.ui("reloj") + esc(hoy) + "</p>" : "") + "</div>" +
+        (hoy ? '<p class="pastilla">' + I.ui("reloj") + esc(hoy) + "</p>" : "") +
+        '<div class="hero-acciones">' +
+          (primera ? '<a class="boton" href="' + primera.pagina + '">Ver la carta' + I.ui("flecha") + "</a>" : "") +
+          '<a class="boton boton-claro" href="alergenos.html">Alérgenos</a>' +
+        "</div></div>" +
+        '<div class="hero-foto">' +
+          foto("img/local/fachada.jpg", "Cafetería " + C.local.nombre, { fallback: "img/local/interior-1.jpg", marcador: "", ansioso: true }) +
+        "</div>" +
       "</section>" +
-      '<h2 class="sr">Nuestra carta</h2><ul class="secciones">' + botones + "</ul>" +
+      '<section class="indice" aria-labelledby="indice-titulo"><h2 id="indice-titulo" class="indice-titulo">Nuestra <em>carta</em></h2>' +
+      '<ul class="secciones">' + botones + "</ul></section>" +
       '<div class="destacados">' +
         '<a class="destacado" href="alergenos.html"><span>Alérgenos<small>Filtra lo que no puedes tomar</small></span>' + I.ui("flecha") + "</a>" +
         '<a class="destacado" href="local.html"><span>El local<small>Nuestra historia, horario y contacto</small></span>' + I.ui("flecha") + "</a>" +
@@ -376,9 +386,10 @@
 
   function paginaSeccion(sec, i) {
     marco(
-      '<header class="titular"><p class="titular-num" aria-hidden="true">' + num(i) + " —</p>" +
-      "<h1>" + titulo(sec) + "</h1>" + (vacio(sec.intro) ? "" : "<p>" + esc(sec.intro) + "</p>") + "</header>" +
-      '<div class="rejilla' + (sec.platos.some(function (p) { return !vacio(p.incluye); }) ? " rejilla-larga" : "") + '">' +
+      '<header class="titular titular-seccion"><p class="titular-num" aria-hidden="true">' + num(i) + " —</p>" +
+      "<h1>" + titulo(sec) + "</h1>" + (vacio(sec.intro) ? "" : '<p class="titular-intro">' + esc(sec.intro) + "</p>") + "</header>" +
+      '<div class="rejilla' + (sec.platos.some(function (p) { return !vacio(p.incluye); }) ? " rejilla-larga" : "") +
+      (sec.platos.length % 3 === 0 ? " rejilla-3" : "") + '">' +
       sec.platos.map(ficha).join("") + "</div>"
     );
   }
