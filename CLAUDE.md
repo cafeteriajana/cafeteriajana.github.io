@@ -26,3 +26,5 @@ Carta web estática para abrir desde el QR de la mesa. Se publica con GitHub Pag
 - Hooks en `.claude/settings.json` → `.claude/hooks/`: tras cada Edit/Write corre `check.sh`; al parar, también; `git push` bloqueado (fallo cerrado sin `jq`; mensajes de commit que lo mencionan sí pasan).
 - Lógica compartida de scripts: `scripts/cargar-carta.mjs` carga `data/carta.js` con `vm`.
 - Capturas: `npm run capturas` (`scripts/capturas.mjs`, servidor propio; no `http.server`). Las páginas salen de `CARTA.secciones`; cualquier `.html` nuevo de la raíz también se captura.
+- Skills de diseño en `.claude/skills/` (versiones en `skills-lock.json`): `design-taste-frontend` (Taste: composición de ordenador), `impeccable` (auditoría, crítica, pulido; sus guías se siguen a mano, no se ejecuta su binario descargable), `emil-design-eng` y `mobile-native` (Emil Kowalski: microinteracciones y tacto en móvil). Scroll Craft no se usa (la carta es multipágina). Las reglas de marca de este archivo mandan sobre las de las skills.
+- Capturas en los 5 tamaños: `npm run capturas -- --salida capturas/despues --todas` (390×844, 375×667, 768×1024, 1440×900, 1920×1080).

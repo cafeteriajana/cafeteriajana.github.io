@@ -1,13 +1,16 @@
 // Capturas de todas las páginas en móvil y ordenador + comprobaciones de desbordamiento.
 // Uso: npm run capturas  (requiere `npm install` y `npx playwright install chromium` una vez)
-// Escribe capturas/<pagina>-<ancho>x<alto>.png y capturas/informe.json. Exit 1 si hay problemas.
+//      npm run capturas -- --salida capturas/despues --todas   (5 tamaños: 390, 375, 768, 1440, 1920)
+// Escribe <salida>/<pagina>-<ancho>x<alto>.png y <salida>/informe.json. Exit 1 si hay problemas.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 import { cargar, raiz } from "./cargar-carta.mjs";
 
-const salida = path.join(raiz, "capturas");
+const args = process.argv.slice(2);
+const iSalida = args.indexOf("--salida");
+const salida = path.resolve(raiz, iSalida >= 0 ? args[iSalida + 1] : "capturas");
 // Páginas: inicio, una por sección de data/carta.js, las que pinta app.js sin sección
 // y cualquier otro .html de la raíz, para que una página nueva no se quede sin capturar.
 const { CARTA } = cargar();
@@ -20,7 +23,9 @@ const PAGINAS = [...new Set([
 const VISTAS = [
   { width: 390, height: 844 },
   { width: 375, height: 667 },
-  { width: 1440, height: 900 }
+  ...(args.includes("--todas") ? [{ width: 768, height: 1024 }] : []),
+  { width: 1440, height: 900 },
+  ...(args.includes("--todas") ? [{ width: 1920, height: 1080 }] : [])
 ];
 const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png" };
 
@@ -41,6 +46,7 @@ const base = `http://127.0.0.1:${servidor.address().port}/jana-carta/`;
 fs.mkdirSync(salida, { recursive: true });
 const navegador = await chromium.launch();
 const informe = [];
+const rel = (f) => path.relative(raiz, f);
 let fallos = 0;
 
 for (const vista of VISTAS) {
@@ -91,5 +97,5 @@ for (const vista of VISTAS) {
 await navegador.close();
 servidor.close();
 fs.writeFileSync(path.join(salida, "informe.json"), JSON.stringify(informe, null, 2));
-console.log(fallos ? `\n${fallos} problema(s). Informe: capturas/informe.json` : "\nSin problemas. Capturas en capturas/");
+console.log(fallos ? `\n${fallos} problema(s). Informe: ${rel(path.join(salida, "informe.json"))}` : `\nSin problemas. Capturas en ${rel(salida)}/`);
 process.exit(fallos ? 1 : 0);
