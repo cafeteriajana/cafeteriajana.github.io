@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-09 · Fase: **fotos v1** en `main`; **prueba de estilos de foto** en la rama `prueba-estilos`, esperando a que Adam elija estilo. Sesión de fotos incompleta: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-09 · Fase: **fotos v1** en `main`; en la rama `prueba-estilos`, **prueba de mezcla** (platos D + bebidas A cálida) esperando el OK de Adam antes de aplicarla a la carta. Sesión de fotos incompleta: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |
@@ -19,6 +19,7 @@ Fecha: 2026-12-09 · Fase: **fotos v1** en `main`; **prueba de estilos de foto**
 | `scripts/servidor.mjs` | Servidor estático bajo `/jana-carta/` (sin carpetas privadas). Lo usan `capturas.mjs` y `servir.mjs`. |
 | `scripts/servir.mjs` | `npm run servir [-- --puerto 8080] [-- --estilos]`: sirve en `0.0.0.0` e imprime la URL para el móvil; `--estilos` añade `capturas/estilos/` en `/estilos/`. |
 | `scripts/prueba-estilos.py` | Prueba de estilos de foto (Python de `.venv/`: Pillow, numpy, rembg). Toma 4 fotos con el recorte de `fotos-seleccion.json`, genera original + A (limpia) / B (cálida) / C (fondo crema) / D (madera común) y la máscara en `capturas/estilos/img/`, y la página `capturas/estilos/index.html`. Modelo de rembg elegido por foto. |
+| `scripts/prueba-mezcla.py` | Prueba de mezcla: platos sólidos con D mejorado (modelo de rembg y retoque de máscara por foto, madera igualada a las originales, sombra de contacto) y bebidas con A cálida, con el mismo tono. Escribe `capturas/estilos/mezcla/` y una copia de la carta en `capturas/estilos/carta/` con esas fotos en WebP. |
 | `.venv/` | Entorno de Python 3.12 para rembg (ignorado en git). |
 | `scripts/cargar-carta.mjs` | Carga `carta.js`/`iconos.js` con `vm` (lo usan los demás scripts). Exporta `INTERNAS` (`["fotos.html"]`): `.html` de la raíz que no son páginas de la carta. |
 | `scripts/check.sh` → `check.mjs` | Validación (datos, enlaces, rutas absolutas, colores fuera de `:root`, `<noscript>` sincronizado, `.nojekyll`; `INTERNAS` con `noindex` y sin enlaces desde la carta). `--fotos` lista fotos que faltan. |

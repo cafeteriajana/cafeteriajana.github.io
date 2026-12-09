@@ -1,7 +1,9 @@
 # BACKLOG
 
 ## >RESUME HERE
-**Prueba de estilos de foto (2026-12-09), rama `prueba-estilos`, sin merge: esperar a que Adam elija A, B, C o D.** No tocar la carta hasta entonces. Página: `capturas/estilos/index.html` (no se sube); verla con `npm run servir -- --estilos` → `/estilos/`. Regenerar: `.venv/bin/python scripts/prueba-estilos.py`. Detalle en § "Prueba de estilos de foto".
+**Prueba de MEZCLA (2026-12-09), rama `prueba-estilos`, sin merge ni push: Adam eligió D para platos y A (cálida) para bebidas; esperar su OK a la mezcla antes de aplicarla a toda la carta.** Página: `/estilos/mezcla/` y vista de ficha en `/estilos/carta/desayunos.html` (copia de la carta solo en `capturas/`). Regenerar: `.venv/bin/python scripts/prueba-mezcla.py`. Detalle en § "Prueba de mezcla".
+
+**Prueba de estilos de foto (2026-12-09): hecha; Adam eligió D para platos, A para bebidas.** No tocar la carta hasta entonces. Página: `capturas/estilos/index.html` (no se sube); verla con `npm run servir -- --estilos` → `/estilos/`. Regenerar: `.venv/bin/python scripts/prueba-estilos.py`. Detalle en § "Prueba de estilos de foto".
 
 **Fotos v1 lista para publicar (2026-12-09).** Rama `fotos-v1` fusionada en `main`; push lo lanza Adam. Sesión de fotos INCOMPLETA: 17 platos con WebP nuevo (más el de Bowl Jana preparado, sin usar). Revisión de las 51 fotos en `fotos-originales/revision.md` (no se sube). `check.sh` pasa; capturas 390/1280 y 390/375/1440 sin problemas.
 **Después del push**, cuando Adam confirme que todo se ve bien: borrar los `.jpg` antiguos de `img/platos/` que ya tienen WebP (`ftor`, `desayuno-beldi`, `brunch-jana`, `te-vaso`, `zumo-naranja`).
@@ -221,6 +223,16 @@ Prioridad (P1 = antes de la reunión, P2 = este pase, P3 = si da tiempo):
 15. **[P3] Sin transición entre páginas**: cada clic es un salto en blanco. → View Transitions entre documentos (fundido corto, la barra lateral quieta).
 
 Lo que ya está bien: tokens de color en `:root` y comprobados por `check.sh`; contraste AA de `--tinta-suave`; foco visible; `aria-current`; skip link; objetivos de 44 px; fotos con `width/height` y `loading="lazy"`; tabla de alérgenos con cabecera fija y nombres girados.
+
+## Prueba de mezcla (2026-12-09)
+Platos y dulces con D mejorado, bebidas de cristal con A cálida, un solo tono para todas (`scripts/prueba-mezcla.py`):
+- Tono común: neutraliza los blancos de cada foto (del plato en D, de toda la foto en bebidas) y aplica la misma curva, el mismo calor (×1,035 / 1 / 0,94) y la misma saturación.
+- Madera de D: la mesa real, ajustada para que tras el tono tenga el color medio de la mesa en las originales (RGB ≈ 195/156/116).
+- Sombra: contacto oscura y pegada + media + ambiente amplia, con luz de arriba a la izquierda.
+- Máscaras revisadas una a una (modelo por foto en `PLATOS_D`): casco convexo por pieza en platos redondos (arregla la mella del bowl) y máscara propia de "plato blanco" en mini pizzas y bocadillo, porque ningún modelo ve el plato blanco sobre la mesa clara. Bizcocho y magdalenas integrales salen sin tabla ni bandeja.
+- Sirven para D: Ftor, Brunch Jana, Bowl Jana, Mini pizzas, Bocadillo, Bizcocho, Magdalenas integrales.
+- **No sirven para D (plato cortado en la foto), repetir**: Beldi (tabla y cazo salen por la izquierda y arriba), Magdalenas (bandeja más larga que la foto), Roll (plato cuadrado sale por los dos lados), Bikini (plato negro sale por derecha y abajo), Pastela y brewat (plato sale por la izquierda; faltan los brewat).
+- **Bebidas, para repetir y que encajen con D**: desde arriba o a 45° como mucho (no de frente), sobre la misma mesa clara, sin tapete ni bandeja plateada (té), sin pared detrás, luz de ventana desde arriba a la izquierda, vaso entero con aire alrededor. Mantener el plato oscuro solo si se repite con todo en cenital.
 
 ## Prueba de estilos de foto (2026-12-09)
 4 fotos (Brunch Jana, Bowl Jana, Té marroquí, Bizcocho de chocolate) × original + 4 estilos, mismo encuadre que la carta:

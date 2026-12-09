@@ -204,6 +204,7 @@ figcaption{{font-size:.9rem;margin-top:.3rem}}
 </style></head><body><main>
 <h1>Prueba de estilos de foto</h1>
 <p>Misma foto y mismo encuadre que la carta. En el móvil, desliza cada fila a los lados; toca una foto para verla grande.</p>
+<p><a href="mezcla/">→ Prueba de mezcla (platos D + bebidas A cálida)</a></p>
 <ul>{leyenda}</ul>
 {''.join(filas)}
 </main></body></html>

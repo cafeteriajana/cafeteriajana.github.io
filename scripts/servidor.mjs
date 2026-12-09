@@ -15,7 +15,7 @@ export function crearServidor({ estilos = false } = {}) {
     let url;
     try { url = decodeURIComponent(req.url.split(/[?#]/)[0]); } catch { res.writeHead(400); return res.end(); }
     if (estilos && (url === "/estilos" || url.startsWith("/estilos/"))) {
-      const f = path.join(dirEstilos, url.slice("/estilos/".length) || "index.html");
+      const f = path.join(dirEstilos, url.slice("/estilos/".length).replace(/(^|\/)$/, "$1index.html"));
       if (!f.startsWith(dirEstilos + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
       res.writeHead(200, { "content-type": TIPOS[path.extname(f)] || "application/octet-stream" });
       return fs.createReadStream(f).pipe(res);
