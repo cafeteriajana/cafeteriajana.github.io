@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-09 · Fase: **fotos v1** en `main`; en la rama `prueba-estilos`, **prueba de mezcla** (platos D + bebidas A cálida) esperando el OK de Adam antes de aplicarla a la carta. Sesión de fotos incompleta: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-09 · Fase: **fotos v1** en `main`; en la rama `prueba-estilos`, **revisión de fotos**: herramienta en `/estilos/revision/` lista; esperando el `seleccion.json` de Adam para generar la carta de prueba. Sesión de fotos incompleta: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |
@@ -15,8 +15,11 @@ Fecha: 2026-12-09 · Fase: **fotos v1** en `main`; en la rama `prueba-estilos`, 
 | `img/platos/` | `<id>-600.webp` + `<id>-1200.webp` (cuadradas, sin metadatos) de los 17 platos con foto nueva (y `bowl-jana`, preparada pero sin usar hasta confirmar); `<id>.jpg` antiguos (siguen los de los platos sin foto nueva; los de platos ya en WebP se borran cuando Adam dé el OK). |
 | `img/README.md` | Fotos esperadas y cómo se generan. |
 | `scripts/fotos-seleccion.json` | Por plato (`id`): `origen` (archivo de `fotos-originales/`), `giro`, `enderezar`, `cx`/`cy`/`lado` del recorte cuadrado. |
-| `scripts/procesar-fotos.mjs` | `npm run procesar-fotos [-- --solo id,id] [-- --previa <carpeta>]`: EXIF → giro → recorte 1:1 → corrección igual para todas (`COLOR`) → WebP q80 1200/600 (< 200 KB; plan B: calidad menor y mediana 3 px). |
-| `scripts/servidor.mjs` | Servidor estático bajo `/jana-carta/` (sin carpetas privadas). Lo usan `capturas.mjs` y `servir.mjs`. |
+| `scripts/procesar-fotos.mjs` | `npm run procesar-fotos [-- --solo id,id] [-- --previa <carpeta>] [-- --estilo mezcla --destino <carpeta>]`: foto y recorte de `fotos-originales/seleccion.json` → `centrado-auto.json` → `fotos-seleccion.json`; EXIF → giro → recorte 1:1 → corrección igual para todas (`COLOR`) → WebP q80 1200/600 (< 200 KB; plan B: calidad menor y mediana 3 px). |
+| `scripts/servidor.mjs` | Servidor estático bajo `/jana-carta/` (sin carpetas privadas). Lo usan `capturas.mjs` y `servir.mjs`. Con `estilos`: `/estilos/` → `capturas/estilos/` y `POST /estilos/guardar-seleccion` (valida y escribe solo `fotos-originales/seleccion.json`). |
+| `scripts/preparar-revision.py` | `npm run revision-fotos`: todas las candidatas con el estilo de la mezcla, centrado automático y la herramienta de revisión en `capturas/estilos/revision/`. |
+| `scripts/revision/` | Fuentes de la herramienta de revisión (`index.tpl`, `revision.js`, `revision.css`). No es página de la carta. |
+| `scripts/carta-prueba.mjs` | `npm run carta-prueba`: copia de la carta en `capturas/estilos/carta-prueba/` con las fotos de la revisión. |
 | `scripts/servir.mjs` | `npm run servir [-- --puerto 8080] [-- --estilos]`: sirve en `0.0.0.0` e imprime la URL para el móvil; `--estilos` añade `capturas/estilos/` en `/estilos/`. |
 | `scripts/prueba-estilos.py` | Prueba de estilos de foto (Python de `.venv/`: Pillow, numpy, rembg). Toma 4 fotos con el recorte de `fotos-seleccion.json`, genera original + A (limpia) / B (cálida) / C (fondo crema) / D (madera común) y la máscara en `capturas/estilos/img/`, y la página `capturas/estilos/index.html`. Modelo de rembg elegido por foto. |
 | `scripts/prueba-mezcla.py` | Prueba de mezcla: platos sólidos con D mejorado (modelo de rembg y retoque de máscara por foto, madera igualada a las originales, sombra de contacto) y bebidas con A cálida, con el mismo tono. Escribe `capturas/estilos/mezcla/` y una copia de la carta en `capturas/estilos/carta/` con esas fotos en WebP. |

@@ -1,6 +1,11 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Revisión de fotos (2026-12-09), rama `prueba-estilos`, sin merge ni push: esperar a que Adam elija en la herramienta y pase `seleccion.json`.**
+1. `npm run revision-fotos` (ya hecho; repetir si cambian las fotos): estiliza todas las candidatas (D platos, A cálida bebidas) y calcula el centrado automático.
+2. Adam en el móvil: `npm run servir -- --estilos` → `/estilos/revision/`. Elige foto principal, ajusta el recorte, marca OK / Repetir foto con nota y pulsa Guardar (se descarga y, servida así, se guarda directamente en `fotos-originales/seleccion.json`).
+3. Cuando llegue `seleccion.json`: `npm run revision-fotos` (para que la herramienta la recoja), `npm run carta-prueba`, `sh scripts/check.sh`, Playwright/capturas de `/estilos/carta-prueba/` y enseñársela. Apuntar en este archivo las marcadas "Repetir foto" con su nota. La carta real (`img/platos/`) no se toca hasta su OK.
+
 **Prueba de MEZCLA (2026-12-09), rama `prueba-estilos`, sin merge ni push: Adam eligió D para platos y A (cálida) para bebidas; esperar su OK a la mezcla antes de aplicarla a toda la carta.** Página: `/estilos/mezcla/` y vista de ficha en `/estilos/carta/desayunos.html` (copia de la carta solo en `capturas/`). Regenerar: `.venv/bin/python scripts/prueba-mezcla.py`. Detalle en § "Prueba de mezcla".
 
 **Prueba de estilos de foto (2026-12-09): hecha; Adam eligió D para platos, A para bebidas.** No tocar la carta hasta entonces. Página: `capturas/estilos/index.html` (no se sube); verla con `npm run servir -- --estilos` → `/estilos/`. Regenerar: `.venv/bin/python scripts/prueba-estilos.py`. Detalle en § "Prueba de estilos de foto".
