@@ -13,7 +13,7 @@ const existe = (r) => fs.existsSync(path.join(raiz, r));
 function listar(dir, ext) {
   const out = [];
   for (const e of fs.readdirSync(path.join(raiz, dir), { withFileTypes: true })) {
-    if (["node_modules", ".git", "capturas", ".claude"].includes(e.name)) continue;
+    if (["node_modules", ".git", "capturas", ".claude", ".venv", "fotos-originales"].includes(e.name)) continue;
     const r = path.join(dir, e.name);
     if (e.isDirectory()) out.push(...listar(r, ext));
     else if (ext.includes(path.extname(e.name))) out.push(path.join(raiz, r));

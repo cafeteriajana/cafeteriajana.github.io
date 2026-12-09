@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Prueba de estilos de foto (2026-12-09), rama `prueba-estilos`, sin merge: esperar a que Adam elija A, B, C o D.** No tocar la carta hasta entonces. Página: `capturas/estilos/index.html` (no se sube); verla con `npm run servir -- --estilos` → `/estilos/`. Regenerar: `.venv/bin/python scripts/prueba-estilos.py`. Detalle en § "Prueba de estilos de foto".
+
 **Fotos v1 lista para publicar (2026-12-09).** Rama `fotos-v1` fusionada en `main`; push lo lanza Adam. Sesión de fotos INCOMPLETA: 17 platos con WebP nuevo (más el de Bowl Jana preparado, sin usar). Revisión de las 51 fotos en `fotos-originales/revision.md` (no se sube). `check.sh` pasa; capturas 390/1280 y 390/375/1440 sin problemas.
 **Después del push**, cuando Adam confirme que todo se ve bien: borrar los `.jpg` antiguos de `img/platos/` que ya tienen WebP (`ftor`, `desayuno-beldi`, `brunch-jana`, `te-vaso`, `zumo-naranja`).
 
@@ -219,6 +221,22 @@ Prioridad (P1 = antes de la reunión, P2 = este pase, P3 = si da tiempo):
 15. **[P3] Sin transición entre páginas**: cada clic es un salto en blanco. → View Transitions entre documentos (fundido corto, la barra lateral quieta).
 
 Lo que ya está bien: tokens de color en `:root` y comprobados por `check.sh`; contraste AA de `--tinta-suave`; foco visible; `aria-current`; skip link; objetivos de 44 px; fotos con `width/height` y `loading="lazy"`; tabla de alérgenos con cabecera fija y nombres girados.
+
+## Prueba de estilos de foto (2026-12-09)
+4 fotos (Brunch Jana, Bowl Jana, Té marroquí, Bizcocho de chocolate) × original + 4 estilos, mismo encuadre que la carta:
+- **A · Limpia y luminosa**: balance de blancos (gray world a medias sobre los claros), más luz, sombras abiertas, saturación +10 %, enfoque.
+- **B · Cálida de cafetería**: tono cálido, contraste suave, viñeta; fondo desenfocado y oscurecido con la máscara de rembg (sin halo).
+- **C · Fondo uniforme**: rembg + crema de la carta (`--crema`) + sombra suave; sujeto al 86 % del lienzo.
+- **D · Madera común**: rembg + la mesa real de la cafetería (franja limpia de `roll-de-nutella-o-pistacho_cenital_2.jpg`, estirada en el sentido de la veta) + sombra de contacto.
+Modelo de rembg por foto (cada uno falla en algo): isnet para el brunch, u2net para el bowl (birefnet pierde el plato), birefnet para el bizcocho (isnet/u2net mezclan la tabla con la mesa; birefnet deja solo las porciones, sin tabla).
+
+Resultado:
+- A y B valen para todas las fotos.
+- C y D **no valen para vasos ni tazas de cristal** (té, zumo, batidos, zah zah, café con leche): a través del cristal se sigue viendo la pared y el tapete originales y queda pegado. Para C/D habría que repetirlas sobre el fondo final.
+- C y D tampoco valen para fotos con el plato o la bandeja cortados por el borde (Beldi, Bikini, Ftor con el mango, café con leche): el recorte deja un plato "mordido".
+- Bowl Jana: la máscara tiene una mella pequeña en el borde del plato, junto al zumo.
+
+Si se elige un estilo: llevar su receta a `scripts/procesar-fotos.mjs` (o pasar el procesado a Python) para que salga igual en todas, y para C/D decidir antes qué se repite.
 
 ## Fotos v1: diferencias con productos.json (2026-12-09)
 Emparejado por nombre. Alérgenos: no se publican estimados (ver `>RESUME HERE`); los dudosos los decidió Adam (té → vaso; café con leche aparte y el café de la carta es el solo; Bowl Jana sustituye a Yogur con granola; "Tostadas saladas" es el grupo de las tres saladas). Campos vacíos en `productos.json` no borran lo que ya había. Ortografía corregida al pasar a la carta (tildes, "traducional", punto final).

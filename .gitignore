@@ -2,3 +2,5 @@ node_modules/
 capturas/
 .DS_Store
 fotos-originales/
+.venv/
+__pycache__/

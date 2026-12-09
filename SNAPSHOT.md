@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-09 · Fase: **fotos v1** fusionada en `main`, pendiente del push de Adam. Sesión de fotos incompleta: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-09 · Fase: **fotos v1** en `main`; **prueba de estilos de foto** en la rama `prueba-estilos`, esperando a que Adam elija estilo. Sesión de fotos incompleta: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |
@@ -17,7 +17,9 @@ Fecha: 2026-12-09 · Fase: **fotos v1** fusionada en `main`, pendiente del push 
 | `scripts/fotos-seleccion.json` | Por plato (`id`): `origen` (archivo de `fotos-originales/`), `giro`, `enderezar`, `cx`/`cy`/`lado` del recorte cuadrado. |
 | `scripts/procesar-fotos.mjs` | `npm run procesar-fotos [-- --solo id,id] [-- --previa <carpeta>]`: EXIF → giro → recorte 1:1 → corrección igual para todas (`COLOR`) → WebP q80 1200/600 (< 200 KB; plan B: calidad menor y mediana 3 px). |
 | `scripts/servidor.mjs` | Servidor estático bajo `/jana-carta/` (sin carpetas privadas). Lo usan `capturas.mjs` y `servir.mjs`. |
-| `scripts/servir.mjs` | `npm run servir [-- --puerto 8080]`: sirve en `0.0.0.0` e imprime la URL para el móvil. |
+| `scripts/servir.mjs` | `npm run servir [-- --puerto 8080] [-- --estilos]`: sirve en `0.0.0.0` e imprime la URL para el móvil; `--estilos` añade `capturas/estilos/` en `/estilos/`. |
+| `scripts/prueba-estilos.py` | Prueba de estilos de foto (Python de `.venv/`: Pillow, numpy, rembg). Toma 4 fotos con el recorte de `fotos-seleccion.json`, genera original + A (limpia) / B (cálida) / C (fondo crema) / D (madera común) y la máscara en `capturas/estilos/img/`, y la página `capturas/estilos/index.html`. Modelo de rembg elegido por foto. |
+| `.venv/` | Entorno de Python 3.12 para rembg (ignorado en git). |
 | `scripts/cargar-carta.mjs` | Carga `carta.js`/`iconos.js` con `vm` (lo usan los demás scripts). Exporta `INTERNAS` (`["fotos.html"]`): `.html` de la raíz que no son páginas de la carta. |
 | `scripts/check.sh` → `check.mjs` | Validación (datos, enlaces, rutas absolutas, colores fuera de `:root`, `<noscript>` sincronizado, `.nojekyll`; `INTERNAS` con `noindex` y sin enlaces desde la carta). `--fotos` lista fotos que faltan. |
 | `scripts/fotos-pendientes.sh` | Lista fotos que faltan. |
