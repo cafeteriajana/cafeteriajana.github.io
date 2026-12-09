@@ -1,11 +1,19 @@
 # BACKLOG
 
 ## >RESUME HERE
-**Fotos v1 hecha (2026-12-09) en la rama `fotos-v1`, sin merge ni push: esperar el OK de Adam.** Primera versión con una sesión de fotos INCOMPLETA (`fotos-originales/`, copia de `~/Downloads/carta-jana`). 18 platos con WebP nuevo; revisión y puntuación de las 51 fotos en `fotos-originales/revision.md`. `check.sh` pasa; capturas 390/1280 (22/22) y 390/375/1440 (33/33) sin problemas. Ver en el móvil: `npm run servir`.
+**Fotos v1 lista para publicar (2026-12-09).** Rama `fotos-v1` fusionada en `main`; push lo lanza Adam. Sesión de fotos INCOMPLETA: 17 platos con WebP nuevo (más el de Bowl Jana preparado, sin usar). Revisión de las 51 fotos en `fotos-originales/revision.md` (no se sube). `check.sh` pasa; capturas 390/1280 y 390/375/1440 sin problemas.
+**Después del push**, cuando Adam confirme que todo se ve bien: borrar los `.jpg` antiguos de `img/platos/` que ya tienen WebP (`ftor`, `desayuno-beldi`, `brunch-jana`, `te-vaso`, `zumo-naranja`).
 
-**Productos que faltan en la sesión** (están en la carta pero no en `productos.json`; siguen como estaban, con su foto antigua o sin ella): Mini Brunch Jana, tostada de chocolate y plátano, Msemen, Harcha, Baghrir, Huevos a la sartén, Miel/mermelada/queso crema, Aceitunas, Té marroquí (tetera), Café solo. Y el **Taco francés** está en `productos.json` pero sin foto.
+**Alérgenos pendientes** (sin publicar; la web dice "Consulta los alérgenos al personal", `alergenosPendientes: true`; confirmar con cocina y poner la lista real): Bocadillo, Bikini, Taco francés, Mini-pizzas, Pastela y brewat, Magdalenas, Magdalenas integrales, Roll de Nutella o pistacho, Bizcocho de chocolate, Zah zah, Café con leche, Batido de fruta del dragón, Batido de proteínas de chocolate. (Los platos que ya estaban en la carta mantienen los suyos, con `revisar: true`.)
 
-**Fotos que hay que repetir o hacer**:
+**Precios por confirmar** (no cambiar hasta que Adam lo diga; mientras, lo que había):
+- Zumo de naranja: `productos.json` dice 4,80 €; la carta sigue a 3,00 € (`pendiente: true`).
+- Bowl Jana (9,00 €) en lugar de Yogur con granola (4,00 €): la carta sigue con Yogur con granola y su foto antigua. Bowl Jana está preparado: WebP en `img/platos/bowl-jana-*.webp`, entrada en `scripts/fotos-seleccion.json`; descripción en § "Fotos v1: diferencias".
+- Además siguen orientativos (`pendiente: true`, aprobados el 30/11): tostada de chocolate y plátano, msemen, harcha, baghrir, huevos a la sartén, yogur con granola, miel/mermelada/queso, aceitunas, té en tetera, café solo.
+
+**Pendiente de confirmar con la dueña**: las secciones nuevas Salados y Dulces (OK de Adam para esta versión).
+
+**Fotos por repetir o hacer**:
 - Magdalenas: la bandeja es tan larga que en la ficha se cortan las de los lados (mejor 5–6 en un plato).
 - Roll de Nutella o pistacho: solo sale el de pistacho; falta el de Nutella.
 - Pastela y brewat: parece que solo salen pastelas; faltan los brewat.
@@ -13,12 +21,9 @@
 - Taco francés: no hay foto.
 - Mejorables, no urgentes: Beldi (bandeja muy larga) y café con leche (taza muy cerca).
 
-**Pendiente de decisión de Adam**:
-- Diferencias de datos (lista en § "Fotos v1: diferencias con productos.json").
-- Alérgenos: `productos.json` los trae todos vacíos. No se han usado como "sin alérgenos": se mantienen los de la carta y los platos nuevos llevan alérgenos estimados con `revisar: true`. Confirmar con cocina.
-- Secciones nuevas `salados` y `dulces` (inventadas para colocar los productos nuevos; `productos.json` casi no trae sección).
-- Borrar los `.jpg` antiguos de los platos que ya tienen WebP (ftor, desayuno-beldi, brunch-jana, te-vaso, zumo-naranja) y `yogur-granola.jpg` (plato sustituido por Bowl Jana) cuando dé el OK.
-- Copiar `productos.json`/`productos.md` a `docs/` (encargo original): `docs/` se publicaría en GitHub Pages y el JSON lleva el campo `notas` (internas). Hoy están vacías, pero decidir antes de subirlo.
+**Productos que faltan en la sesión** (en la carta, no en `productos.json`; siguen como estaban, con su foto antigua): Mini Brunch Jana, tostada de chocolate y plátano, Msemen, Harcha, Baghrir, Huevos a la sartén, Yogur con granola, Miel/mermelada/queso crema, Aceitunas, Té marroquí (tetera), Café solo.
+
+**Decidido**: `productos.json`/`productos.md` NO se copian a `docs/` (se publicaría y lleva notas internas).
 
 Antes (2026-12-03): rediseño visual hecho (2026-12-03), sin push: ordenador con barra lateral a sangre, portada a pantalla completa y fichas horizontales; móvil con pestañas fijas y tacto nativo; microinteracciones; pulido; arreglos de la segunda opinión. `check.sh` pasa y `npm run capturas -- --salida capturas/despues --todas` da 45/45 sin problemas. Antes/después en `capturas/antes/` y `capturas/despues/` (no se suben).
 Siguiente paso: Adam revisa en el navegador (sobre todo la transición entre páginas, que solo se ve servida por http, no en `file://`) y hace push. Luego, lo de siempre: activar GitHub Pages, probar el QR, confirmar precios y alérgenos con Jana, y pedir fotos reales de fachada, interior y barra.
@@ -216,18 +221,18 @@ Prioridad (P1 = antes de la reunión, P2 = este pase, P3 = si da tiempo):
 Lo que ya está bien: tokens de color en `:root` y comprobados por `check.sh`; contraste AA de `--tinta-suave`; foco visible; `aria-current`; skip link; objetivos de 44 px; fotos con `width/height` y `loading="lazy"`; tabla de alérgenos con cabecera fija y nombres girados.
 
 ## Fotos v1: diferencias con productos.json (2026-12-09)
-Emparejado por nombre; los dudosos los decidió Adam (té → vaso; café con leche aparte y el café de la carta es el solo; Bowl Jana sustituye a Yogur con granola; "Tostadas saladas" es el grupo de las tres saladas). Campos vacíos en `productos.json` no borran lo que ya había. Ortografía corregida al pasar a la carta (tildes, "traducional", punto final).
+Emparejado por nombre. Alérgenos: no se publican estimados (ver `>RESUME HERE`); los dudosos los decidió Adam (té → vaso; café con leche aparte y el café de la carta es el solo; Bowl Jana sustituye a Yogur con granola; "Tostadas saladas" es el grupo de las tres saladas). Campos vacíos en `productos.json` no borran lo que ya había. Ortografía corregida al pasar a la carta (tildes, "traducional", punto final).
 
 | Producto (productos.json) | En la carta | Cambios |
 |---|---|---|
 | Ftor (Desayuno marroqui) 5,95 € | `ftor` | Nombre "Ftor (desayuno marroquí)"; descripción "Desayuno tradicional marroquí."; bebida "café o té de la casa" (estaba en la descripción). Precio igual. |
 | Beldi 9,50 € | `desayuno-beldi` | Nombre "Desayuno Beldi" → "Beldi"; precio 8,00 → 9,50. |
 | Brunch Jana 15,00 € | `brunch-jana` | Sin cambios de datos; foto nueva. |
-| Bowl Jana 9,00 € | `bowl-jana` (sustituye a `yogur-granola`, en Para acompañar) | Nuevo nombre, precio 4,00 → 9,00, descripción nueva. En la foto sale además una crep con plátano y chocolate que la descripción no menciona. |
+| Bowl Jana 9,00 € | **por confirmar**: sustituiría a `yogur-granola` | No aplicado (decisión de Adam): la carta sigue con Yogur con granola. Descripción en productos.json: "Bowl de yogurt con avena fermentada, chia, muesli, frutos rojos y platano. Acompañado de un mini zumo de naranja." En la foto sale además una crep con plátano y chocolate. |
 | Tostadas saladas 6,95 € | `tostada-tomate-huevo`, `tostada-salmon-aguacate`, `tostada-atun` | Precio 4,50 / 6,50 / 5,50 → 6,95 las tres. Siguen con su foto antigua. Chocolate y plátano no cambia (4,50, pendiente). |
 | Té marroqui 2,50 € | `te-vaso` | Nombre "Té marroquí (vaso)" → "Té marroquí"; precio 2,00 → 2,50. La tetera sigue igual. |
 | Cafe con leche 1,90 € | nuevo `cafe-con-leche` | Nuevo. "Café" pasa a llamarse "Café solo" (1,60, pendiente). |
-| Zumo de naranja 4,80 € | `zumo-naranja` | Nombre "Zumo de naranja natural" → "Zumo de naranja"; precio 3,00 → 4,80 (subida grande: confirmar). |
+| Zumo de naranja 4,80 € | `zumo-naranja` | Nombre "Zumo de naranja natural" → "Zumo de naranja"; foto nueva. Precio **por confirmar**: sigue a 3,00 (`pendiente: true`). |
 | Batido de fruta del dragón. 5,00 € | nuevo `batido-fruta-dragon` (Bebidas) | Nuevo (sin el punto final). |
 | Batido de proteinas de chocolate 6,80 € | nuevo `batido-proteinas-chocolate` (Bebidas) | Nuevo ("proteínas" con tilde). |
 | Magdalenas 1,65 € · Magdalenas integrales 1,95 € · Roll de nutella o pistacho 4,80 € · Bizcocho de chocolate 4,80 € · Zah zah 7,95 € | nuevos en sección nueva `dulces` | Nuevos. "Nutella" con mayúscula (marca). |
@@ -275,7 +280,7 @@ _(ninguno)_
 - Alérgenos estimados por ingredientes en los 19 platos (`revisar: true`): confirmar con cocina. Dudas concretas: mantequilla en msemen/harcha, huevo en baghrir, soja/avellana en la crema de cacao, frutos de cáscara en la granola, sulfitos en el aliño de aceitunas.
 - Texto "Nuestra historia" provisional.
 - Datos del local vacíos: dirección, Maps, teléfono, Instagram, wifi, terraza, horario.
-- Fotos de platos: 18 hechas en v1; faltan o hay que repetir las del `>RESUME HERE`. Taco francés sin foto (sale el marcador). Del local faltan `fachada`, `interior-2` y `barra` (`sh scripts/fotos-pendientes.sh`).
+- Fotos de platos: 17 en uso en v1 (+ Bowl Jana preparada); faltan o hay que repetir las del `>RESUME HERE`. Taco francés sin foto (sale el marcador). Del local faltan `fachada`, `interior-2` y `barra` (`sh scripts/fotos-pendientes.sh`).
 
 ## Ideas futuras
 - Versión en catalán e inglés.

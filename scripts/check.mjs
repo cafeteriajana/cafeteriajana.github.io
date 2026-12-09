@@ -67,6 +67,7 @@ const idsPlato = new Set();
 const idsSeccion = new Set();
 const pendientes = [];
 const revisar = [];
+const sinConfirmar = [];
 for (const s of CARTA.secciones) {
   if (!s.id || !s.pagina || !s.titulo) errores.push(`sección sin id, pagina o titulo: ${s.id || JSON.stringify(s).slice(0, 60)}`);
   if (idsSeccion.has(s.id)) errores.push(`sección repetida: ${s.id}`);
@@ -85,6 +86,11 @@ for (const s of CARTA.secciones) {
     if (p.webp && (typeof p.alt !== "string" || p.alt.trim().length < 10)) errores.push(`${donde}: con webp: true necesita un alt descriptivo`);
     if (p.pendiente) pendientes.push(p.id);
     if (p.revisar) revisar.push(p.id);
+    // Alérgenos sin confirmar: no se publican estimaciones; la web dice "Consulta los alérgenos al personal".
+    if (p.alergenosPendientes) {
+      sinConfirmar.push(p.id);
+      if (Array.isArray(p.alergenos) && p.alergenos.length) errores.push(`${donde}: alergenosPendientes con alérgenos puestos (no se publican estimados; deja alergenos: [])`);
+    }
   }
 }
 const h = CARTA.local && CARTA.local.horario;
@@ -153,6 +159,7 @@ if (!existe(".nojekyll")) errores.push("falta .nojekyll en la raíz");
 if (!existe("img/qr.svg")) avisos.push("falta img/qr.svg (ejecuta npm run qr)");
 if (String(CARTA.config.url).includes("TU_USUARIO")) avisos.push("config.url aún lleva TU_USUARIO: cambia el usuario y ejecuta npm run qr antes de imprimir el QR");
 if (pendientes.length) avisos.push(`${pendientes.length} precio(s) pendiente(s): ${pendientes.join(", ")}`);
+if (sinConfirmar.length) avisos.push(`${sinConfirmar.length} plato(s) con alérgenos sin confirmar ("Consulta los alérgenos al personal"): ${sinConfirmar.join(", ")}`);
 if (revisar.length) avisos.push(`${revisar.length} plato(s) con alérgenos por revisar: ${revisar.join(", ")}`);
 const faltan = fotosEsperadas(CARTA).filter((f) => !existe(f));
 if (faltan.length) avisos.push(`${faltan.length} foto(s) pendiente(s) (sh scripts/fotos-pendientes.sh para la lista)`);

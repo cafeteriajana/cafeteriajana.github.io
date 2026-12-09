@@ -6,7 +6,9 @@
  * - Plato: id (minúsculas-con-guiones, igual que su foto), nombre, precio
  *   (número, con punto: 5.95) y alergenos (lista de ids de abajo).
  *   Opcionales: explica (qué es, en una línea; panes), descripcion, incluye (lista),
- *   bebida (texto), pendiente, revisar, webp, alt.
+ *   bebida (texto), pendiente, revisar, alergenosPendientes, webp, alt.
+ * - alergenosPendientes: true → alérgenos sin confirmar: alergenos va vacío y la web
+ *   muestra "Consulta los alérgenos al personal" (nunca alérgenos estimados).
  * - webp: true → foto nueva img/platos/<id>-600.webp y <id>-1200.webp (npm run procesar-fotos);
  *   sin webp, img/platos/<id>.jpg. alt: descripción de la foto (si falta, el nombre).
  * - pendiente: true  → precio orientativo; al cliente se le muestra igual,
@@ -160,27 +162,27 @@ window.CARTA = {
       platos: [
         {
           id: "bocadillo", nombre: "Bocadillo", precio: 6.50,
-          alergenos: ["gluten", "huevo"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Bocadillo envuelto en papel, cortado por la mitad, con ensalada de remolacha, pepino, tomate cherry, naranja y dos salsas"
         },
         {
           id: "bikini", nombre: "Bikini", precio: 4.80,
-          alergenos: ["gluten", "lacteos", "huevo"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Bikini cubierto de tortilla con un rollito de jamón, junto a rúcula, pepino y tomate cherry en un plato negro"
         },
         {
           id: "taco-frances", nombre: "Taco francés", precio: 7.95,
-          alergenos: ["gluten", "lacteos"], revisar: true
+          alergenos: [], alergenosPendientes: true
         },
         {
           id: "mini-pizzas", nombre: "Mini-pizzas", precio: 2.00,
           descripcion: "Mini-pizzas artesanales hechas a mano.",
-          alergenos: ["gluten", "lacteos"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Mini-pizza de verduras asadas con queso fundido en un plato blanco cuadrado"
         },
         {
           id: "pastela-brewat", nombre: "Pastela y brewat", precio: 3.50,
-          alergenos: ["gluten", "huevo", "frutos-cascara"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Tres pastelas de hojaldre con almendra laminada en un plato negro"
         }
       ]
@@ -192,28 +194,28 @@ window.CARTA = {
       platos: [
         {
           id: "magdalenas", nombre: "Magdalenas", precio: 1.65,
-          alergenos: ["gluten", "huevo", "lacteos"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Magdalenas caseras en cápsulas doradas sobre una tabla de madera, vistas desde arriba"
         },
         {
           id: "magdalenas-integrales", nombre: "Magdalenas integrales", precio: 1.95,
-          alergenos: ["gluten", "huevo", "lacteos", "sesamo"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Cuatro magdalenas integrales con semillas de sésamo, girasol y calabaza en una tabla de madera"
         },
         {
           id: "roll-nutella-pistacho", nombre: "Roll de Nutella o pistacho", precio: 4.80,
           descripcion: "Roll especial de la casa, relleno de Nutella o de pistacho.",
-          alergenos: ["gluten", "lacteos", "huevo", "frutos-cascara", "soja"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Roll de hojaldre cubierto de crema y trocitos de pistacho en un plato blanco"
         },
         {
           id: "bizcocho-chocolate", nombre: "Bizcocho de chocolate", precio: 4.80,
-          alergenos: ["gluten", "huevo", "lacteos", "frutos-cascara"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Tres porciones de bizcocho de chocolate con hilos de chocolate y media nuez, en una bandeja de madera"
         },
         {
           id: "zah-zah", nombre: "Zah zah", precio: 7.95,
-          alergenos: ["lacteos", "frutos-cascara", "gluten", "soja"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Zah zah en jarra de cristal con hilos de chocolate, nata, fresa, mango, frutos secos y una barrita de chocolate"
         }
       ]
@@ -229,10 +231,9 @@ window.CARTA = {
           alergenos: ["huevo"], revisar: true
         },
         {
-          id: "bowl-jana", nombre: "Bowl Jana", precio: 9.00,
-          descripcion: "Bowl de yogur con avena fermentada, chía, muesli, frutos rojos y plátano. Acompañado de un mini zumo de naranja.",
-          alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true,
-          webp: true, alt: "Bowl Jana visto desde arriba: yogur con muesli, plátano, frambuesas y arándanos, con un vasito de zumo de naranja"
+          id: "yogur-granola", nombre: "Yogur con granola", precio: 4.00, pendiente: true,
+          descripcion: "Yogur, granola y frutos rojos.",
+          alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true
         },
         {
           id: "miel-mermelada-queso", nombre: "Miel, mermelada y queso crema", precio: 2.50, pendiente: true,
@@ -268,22 +269,22 @@ window.CARTA = {
         },
         {
           id: "cafe-con-leche", nombre: "Café con leche", precio: 1.90,
-          alergenos: ["lacteos"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Café con leche espolvoreado con cacao en una taza de cristal sobre un plato negro"
         },
         {
-          id: "zumo-naranja", nombre: "Zumo de naranja", precio: 4.80,
+          id: "zumo-naranja", nombre: "Zumo de naranja", precio: 3.00, pendiente: true,
           alergenos: [], revisar: true,
           webp: true, alt: "Zumo de naranja natural en copa alta con pajita y una rodaja de naranja"
         },
         {
           id: "batido-fruta-dragon", nombre: "Batido de fruta del dragón", precio: 5.00,
-          alergenos: ["lacteos"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Batido de fruta del dragón, de color fucsia, en copa alta con pajita"
         },
         {
           id: "batido-proteinas-chocolate", nombre: "Batido de proteínas de chocolate", precio: 6.80,
-          alergenos: ["lacteos"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Batido de proteínas de chocolate en copa alta con pajita"
         }
       ]

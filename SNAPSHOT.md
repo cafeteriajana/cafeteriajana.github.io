@@ -1,18 +1,18 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-09 · Fase: **fotos v1** en la rama `fotos-v1` (sin merge ni push; espera el OK de Adam). Sesión de fotos incompleta: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-09 · Fase: **fotos v1** fusionada en `main`, pendiente del push de Adam. Sesión de fotos incompleta: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |
 |---|---|
-| `data/carta.js` | Todo el contenido: `config`, `local`, 14 `alergenos`, 7 `secciones` (desayunos, tostadas, panes, salados, dulces, acompanar, bebidas) con 32 platos; 18 con `webp: true` + `alt`. |
+| `data/carta.js` | Todo el contenido: `config`, `local`, 14 `alergenos`, 7 `secciones` (desayunos, tostadas, panes, salados, dulces, acompanar, bebidas) con 32 platos; 17 con `webp: true` + `alt`; 13 con `alergenosPendientes: true`. |
 | `js/iconos.js` | `window.ICONOS`: SVG de los 14 alérgenos, iconos UI (incl. `taza` para la pastilla de bebida), sello de precio festoneado, arco de marcador (ocupa todo el ancho de la foto), separador. |
 | `js/app.js` | Render: cabecera/barra lateral, ficha de plato, páginas inicio (portada + índice "Nuestra carta" con nº de platos + accesos), sección (genérica por `data-page` = id de sección; `.rejilla-3` si los platos son múltiplo de 3), alérgenos, local, qr. Fundido de fichas con IntersectionObserver (escalonado con `--retraso`; muestra también las anteriores si se saltan). `resumenLocal()` arma el subtítulo de "El local" con los datos que existan. |
 | `css/styles.css` | Tokens en `:root` (colores, sombras, curvas `--ease-out`, `--lateral`, `--ancho-max`, `--radio-ficha`), móvil primero; 600–959 px tableta (2 columnas); ≥ 960 px barra lateral a sangre (fondo pintado en `.marco`), contenido de 1240 px máx., fichas horizontales (1 columna hasta 1279, 2 desde 1280; `.rejilla-3` = 3 verticales); bloque "Movimiento" (fundido, View Transitions, `:active`, hover con ratón); `@media print` y `@page qr` A6. |
 | `index.html` … `qr.html` (11, con `salados.html` y `dulces.html`) | `viewport-fit=cover` (safe areas). Plantillas finas: `<head>` con título y descripción, `<body data-page>`, `#app`, `<noscript>` generado, 3 scripts. |
 | `fotos.html` | Herramienta interna para la sesión de fotos (no es página de la carta): `noindex`, no enlazada, no se modifica. Ficha por producto (nombre, precio, sección, tipo de servicio, descripción, variantes, alérgenos, notas internas), guía de tomas por ángulo, fotos en IndexedDB del móvil y descarga en ZIP (`producto_angulo_n.jpg` + `productos.json` + `productos.md`) para descomprimir en `fotos-originales/`. Carga Manrope de Google Fonts y JSZip 3.10.1 de cdnjs (con `integrity` SHA-384). |
 | `img/qr.svg` | Generado por `npm run qr` para `https://kasrawiiibit.github.io/jana-carta/`. Si falta (o `config.url` lleva `TU_USUARIO`), `qr.html` muestra "QR pendiente" y no ofrece Imprimir. |
-| `img/platos/` | `<id>-600.webp` + `<id>-1200.webp` (cuadradas, sin metadatos) de los 18 platos con foto nueva; `<id>.jpg` antiguos (siguen los de los platos sin foto nueva; los de platos ya en WebP se borran cuando Adam dé el OK). |
+| `img/platos/` | `<id>-600.webp` + `<id>-1200.webp` (cuadradas, sin metadatos) de los 17 platos con foto nueva (y `bowl-jana`, preparada pero sin usar hasta confirmar); `<id>.jpg` antiguos (siguen los de los platos sin foto nueva; los de platos ya en WebP se borran cuando Adam dé el OK). |
 | `img/README.md` | Fotos esperadas y cómo se generan. |
 | `scripts/fotos-seleccion.json` | Por plato (`id`): `origen` (archivo de `fotos-originales/`), `giro`, `enderezar`, `cx`/`cy`/`lado` del recorte cuadrado. |
 | `scripts/procesar-fotos.mjs` | `npm run procesar-fotos [-- --solo id,id] [-- --previa <carpeta>]`: EXIF → giro → recorte 1:1 → corrección igual para todas (`COLOR`) → WebP q80 1200/600 (< 200 KB; plan B: calidad menor y mediana 3 px). |
@@ -37,7 +37,7 @@ Fecha: 2026-12-09 · Fase: **fotos v1** en la rama `fotos-v1` (sin merge ni push
 5. Las fotos de plato salen de `fotoPlato()` (WebP con `srcset` 600/1200 y `sizes` si `webp: true`; si no, el JPG). Todas son `<img onerror="JANA.sinFoto(this)">`: prueban `data-fallback` y si no, se sustituyen por el arco de marca.
 
 ## Modelo de plato
-- Obligatorios: `id`, `nombre`, `precio`, `alergenos`. Opcionales: `explica` (panes: qué es, línea en cursiva bajo el nombre), `descripcion`, `incluye`, `bebida`, `pendiente`, `revisar`, `webp` (tiene foto nueva) y `alt` (obligatorio con `webp`; `check.sh` lo exige).
+- Obligatorios: `id`, `nombre`, `precio`, `alergenos`. Opcionales: `explica` (panes: qué es, línea en cursiva bajo el nombre), `descripcion`, `incluye`, `bebida`, `pendiente`, `revisar`, `alergenosPendientes` (sin alérgenos confirmados: `alergenos: []` y la web dice "Consulta los alérgenos al personal"; en el filtro nunca es apto), `webp` (tiene foto nueva) y `alt` (obligatorio con `webp`; `check.sh` lo exige).
 - `bebida` es texto libre (antes `incluyeBebida: true`): la pastilla dice "Incluye " + `bebida`. El Ftor dice "té o café" a propósito, como en su cartel.
 - Precios: los que vienen de `fotos-originales/productos.json` (sesión de fotos, 2026-12-09) no llevan `pendiente`; el resto son orientativos aprobados por Adam el 30/11 con `pendiente: true` hasta confirmarlos con Jana antes de imprimir los QR.
 

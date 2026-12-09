@@ -176,6 +176,11 @@
   }
 
   /* ---------- ficha de plato ---------- */
+  var CONSULTA = "Consulta los alérgenos al personal";
+  // Alérgenos de la ficha: iconos, o el aviso si aún no están confirmados (nunca estimados).
+  function alergenosFicha(p) {
+    return p.alergenosPendientes ? '<p class="alergenos-consulta">' + esc(CONSULTA) + "</p>" : iconosAlergenos(p.alergenos);
+  }
   function iconosAlergenos(ids) {
     if (vacio(ids)) return "";
     return '<ul class="ficha-alergenos" aria-label="Alérgenos">' + ids.map(function (id) {
@@ -197,7 +202,7 @@
       (vacio(p.descripcion) ? "" : '<p class="ficha-desc">' + esc(p.descripcion) + "</p>") +
       inc +
       (vacio(p.bebida) ? "" : '<p class="pastilla">' + I.ui("taza") + "Incluye " + esc(p.bebida) + "</p>") +
-      iconosAlergenos(p.alergenos) +
+      alergenosFicha(p) +
       "</div></article>";
   }
 
@@ -270,8 +275,10 @@
     var cuerpo = C.secciones.map(function (s) {
       return '<tbody><tr class="fila-seccion"><th scope="colgroup" colspan="' + (C.alergenos.length + 1) + '">' + titulo(s) + "</th></tr>" +
         s.platos.map(function (p) {
-          return '<tr data-alergenos="' + esc(p.alergenos.join(" ")) + '"><th scope="row">' + esc(p.nombre) +
-            '<span class="estado" aria-live="off"></span></th>' +
+          var fila = '<tr data-alergenos="' + esc(p.alergenos.join(" ")) + '"' + (p.alergenosPendientes ? ' data-consultar=""' : "") +
+            '><th scope="row">' + esc(p.nombre) + '<span class="estado" aria-live="off"></span></th>';
+          if (p.alergenosPendientes) return fila + '<td class="consultar" colspan="' + C.alergenos.length + '">' + esc(CONSULTA) + "</td></tr>";
+          return fila +
             C.alergenos.map(function (a) {
               var si = p.alergenos.indexOf(a.id) >= 0;
               return si ? '<td class="si" data-id="' + esc(a.id) + '">' + I.alergeno(a.id) + '<span class="sr">Contiene ' + esc(a.nombre.toLowerCase()) + "</span></td>"
@@ -282,9 +289,10 @@
 
     var lista = C.secciones.map(function (s) {
       return '<section class="grupo-alergenos"><h2>' + titulo(s) + "</h2><ul>" + s.platos.map(function (p) {
-        return '<li class="plato-alergenos" data-alergenos="' + esc(p.alergenos.join(" ")) + '"><div class="plato-alergenos-cab">' +
-          "<h3>" + esc(p.nombre) + '</h3><span class="estado"></span></div>' +
-          (vacio(p.alergenos) ? '<p class="sin-alergenos">Sin alérgenos declarados</p>' : iconosAlergenos(p.alergenos)) + "</li>";
+        return '<li class="plato-alergenos" data-alergenos="' + esc(p.alergenos.join(" ")) + '"' + (p.alergenosPendientes ? ' data-consultar=""' : "") +
+          '><div class="plato-alergenos-cab"><h3>' + esc(p.nombre) + '</h3><span class="estado"></span></div>' +
+          (p.alergenosPendientes ? alergenosFicha(p) :
+            vacio(p.alergenos) ? '<p class="sin-alergenos">Sin alérgenos declarados</p>' : iconosAlergenos(p.alergenos)) + "</li>";
       }).join("") + "</ul></section>";
     }).join("");
 
@@ -310,6 +318,13 @@
       app.querySelectorAll("[data-alergenos]").forEach(function (el) {
         var tiene = el.getAttribute("data-alergenos").split(" ").filter(function (id) { return id && seleccion.indexOf(id) >= 0; });
         var estado = el.querySelector(".estado");
+        // Alérgenos sin confirmar: nunca "apto"; se remite al personal.
+        if (el.hasAttribute("data-consultar")) {
+          el.classList.toggle("no-apto", seleccion.length > 0);
+          el.classList.remove("apto");
+          estado.textContent = seleccion.length ? "Consulta al personal" : "";
+          return;
+        }
         el.classList.toggle("no-apto", seleccion.length > 0 && tiene.length > 0);
         el.classList.toggle("apto", seleccion.length > 0 && tiene.length === 0);
         estado.textContent = !seleccion.length ? "" :
