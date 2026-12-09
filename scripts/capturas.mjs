@@ -6,19 +6,20 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
-import { cargar, raiz } from "./cargar-carta.mjs";
+import { cargar, raiz, INTERNAS } from "./cargar-carta.mjs";
 
 const args = process.argv.slice(2);
 const iSalida = args.indexOf("--salida");
 const salida = path.resolve(raiz, iSalida >= 0 ? args[iSalida + 1] : "capturas");
 // Páginas: inicio, una por sección de data/carta.js, las que pinta app.js sin sección
-// y cualquier otro .html de la raíz, para que una página nueva no se quede sin capturar.
+// y cualquier otro .html de la raíz, para que una página nueva no se quede sin capturar
+// (salvo las herramientas internas de INTERNAS).
 const { CARTA } = cargar();
 const PAGINAS = [...new Set([
   "index",
   ...CARTA.secciones.map((s) => s.pagina.replace(/\.html$/, "")),
   "alergenos", "local", "qr",
-  ...fs.readdirSync(raiz).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5)).sort()
+  ...fs.readdirSync(raiz).filter((f) => f.endsWith(".html") && !INTERNAS.includes(f)).map((f) => f.slice(0, -5)).sort()
 ])].filter((p) => fs.existsSync(path.join(raiz, p + ".html")));
 const VISTAS = [
   { width: 390, height: 844 },

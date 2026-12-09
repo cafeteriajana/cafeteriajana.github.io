@@ -2,7 +2,7 @@
 // Errores → exit 1. Avisos (precios pendientes, alérgenos a revisar, fotos que faltan) no fallan.
 import fs from "node:fs";
 import path from "node:path";
-import { cargar, raiz } from "./cargar-carta.mjs";
+import { cargar, raiz, INTERNAS } from "./cargar-carta.mjs";
 import { bloqueNoscript, extraerNoscript } from "./sincronizar-noscript.mjs";
 
 const errores = [];
@@ -91,7 +91,7 @@ if (h) for (const [dia, tramos] of Object.entries(h)) {
 }
 
 // (b) enlaces internos y (d) rutas absolutas.
-const htmls = listar(".", [".html"]);
+const htmls = listar(".", [".html"]).filter((f) => !INTERNAS.includes(rel(f)));
 const paginasHtml = new Set(htmls.map(rel));
 for (const s of CARTA.secciones) if (!paginasHtml.has(s.pagina)) errores.push(`sección "${s.id}": la página ${s.pagina} no existe`);
 for (const s of CARTA.secciones) {
@@ -115,6 +115,15 @@ for (const f of htmls) {
   const actual = extraerNoscript(txt);
   if (actual === null) errores.push(`${rel(f)}: faltan los marcadores <!-- noscript:inicio --> / <!-- noscript:fin -->`);
   else if (actual !== bloqueNoscript(CARTA)) errores.push(`${rel(f)}: <noscript> desfasado con data/carta.js (ejecuta npm run noscript)`);
+}
+
+// Herramientas internas: con noindex y sin enlaces desde la carta.
+for (const h of INTERNAS) {
+  if (!existe(h)) continue;
+  if (!/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(fs.readFileSync(path.join(raiz, h), "utf8"))) errores.push(`${h}: herramienta interna sin <meta name="robots" content="noindex">`);
+  for (const f of [...htmls, ...listar("js", [".js"]), ...listar("data", [".js"])]) {
+    if (fs.readFileSync(f, "utf8").includes(h)) errores.push(`${rel(f)}: enlaza a ${h}, que es interna`);
+  }
 }
 
 // Enlaces generados por app.js: href="x.html" literales en JS.

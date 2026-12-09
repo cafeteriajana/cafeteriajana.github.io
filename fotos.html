@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Carta: productos y fotos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de trabajo, clara, para usar con una mano en la cafetería
+   IDEA: ficha de producto + hoja de rodaje que se va tachando
+   PICTURE: esquema del ángulo del móvil sobre el plato en cada toma
+   COLOUR+TYPE: verde té a la menta, blanco, acento azafrán; Manrope
+   LAYOUT: una columna, botones grandes abajo al alcance del pulgar */
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f4,#0d1a16);--card:light-dark(#fff,#13241f);--ink:light-dark(#14201c,#eef3f0);--mute:light-dark(#5b6b65,#9db0a8);--g:#0f5b45;--g2:light-dark(#e3efe9,#1b3a30);--acc:#f2a900;--line:light-dark(#dfe6e2,#24403a);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 120px}
+h1{font-size:28px;line-height:1.1;margin:8px 0 4px;font-weight:800}
+h2{font-size:21px;line-height:1.2;margin:0 0 6px;font-weight:800}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 18px;cursor:pointer;background:var(--g2);color:var(--ink)}
+button.pri,.btn.pri{background:var(--g);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.bar{height:10px;background:var(--g2);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs button[aria-pressed=true]{background:var(--g);color:#fff}
+</style>
+<h1>Carta · productos y fotos</h1>
+<p class="mute" id="sum">Cargando…</p>
+<div class="bar"><i id="prog"></i></div>
+<div class="tabs">
+  <button id="tList" aria-pressed="true">1. Productos</button>
+  <button id="tShoot" aria-pressed="false">2. Fotos</button>
+  <button id="tTips" aria-pressed="false">Cómo hacer las fotos</button>
+  <button id="tEnd" aria-pressed="false">Descargar</button>
+</div>
+
+<section id="vList">
+<style>
+form{display:grid;gap:14px}
+.f label.t{display:block;font-weight:700;margin-bottom:4px}
+.f input[type=text],.f textarea,.f select{width:100%;font:16px/1.4 inherit;font-family:inherit;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.f textarea{min-height:80px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;background:var(--g2);cursor:pointer;min-height:40px;font-size:15px}
+.chips input{width:18px;height:18px;accent-color:#0f5b45}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.types label{display:grid;gap:2px;padding:10px;border-radius:12px;background:var(--g2);cursor:pointer;border:2px solid transparent;font-size:14px}
+.types label:has(input:checked){border-color:var(--g)}
+.types input{position:absolute;opacity:0}
+.types b{font-size:15px}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:1em;margin:0}
+.prod{display:grid;gap:4px;padding:12px;border-radius:12px;background:var(--g2);margin-top:8px}
+.prod .top{display:flex;justify-content:space-between;gap:8px}
+.prod .top span{white-space:nowrap;font-weight:800}
+.prod .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.prod .act button{min-height:40px;padding:0 12px;background:var(--card)}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="card f">
+  <h2 id="fTitle">Nuevo producto</h2>
+  <p class="mute">Rellena un producto, guárdalo y hazle las fotos. Solo son obligatorios el nombre, el precio y el tipo.</p>
+  <form id="form" novalidate>
+    <div><label class="t" for="fName">Nombre del producto *</label><input type="text" id="fName" autocomplete="off" placeholder="Ej.: Msemen con miel"></div>
+    <div class="two">
+      <div><label class="t" for="fPrice">Precio *</label><input type="text" id="fPrice" inputmode="decimal" placeholder="3,50"></div>
+      <div><label class="t" for="fSec">Sección de la carta</label><input type="text" id="fSec" list="secs" placeholder="Ej.: Desayunos"><datalist id="secs"></datalist></div>
+    </div>
+    <div><span class="t" style="font-weight:700">¿Cómo se sirve? * <span class="mute">(decide qué fotos hacer)</span></span>
+      <div class="types" id="types"></div></div>
+    <div><label class="t" for="fDesc">Descripción para la carta</label><textarea id="fDesc" placeholder="Ej.: Crep marroquí hojaldrada con miel y mantequilla"></textarea></div>
+    <div><label class="t" for="fVar">Tamaños, extras o variantes</label><input type="text" id="fVar" placeholder="Ej.: Con queso +1 €; leche vegetal +0,50 €"></div>
+    <div><span class="t" style="font-weight:700">Alérgenos</span><p class="mute" style="margin:0 0 6px">Pregúntaselo a la dueña. Si no lo sabe, déjalo vacío y apúntalo en notas.</p><div class="chips" id="alg"></div></div>
+    <div><label class="t" for="fNote">Notas internas <span class="mute">(no salen en la carta)</span></label><input type="text" id="fNote" placeholder="Ej.: Plato nuevo, confirmar precio"></div>
+    <p class="err" id="fErr"></p>
+    <div class="tabs" style="margin:0">
+      <button class="pri" type="submit" data-go="1">Guardar y hacer fotos</button>
+      <button type="submit" data-go="0">Guardar</button>
+      <button type="button" id="fCancel" hidden>Cancelar edición</button>
+    </div>
+  </form>
+</div>
+<div class="card"><h2>Productos apuntados</h2><div id="plist"></div></div>
+</section>
+
+<section id="vTips" hidden>
+<style>.tips li{margin:6px 0}.tips b{color:var(--g)}:root[data-theme=dark] .tips b{color:#7fd3b4}.tips table{width:100%;border-collapse:collapse;font-size:15px}.tips td,.tips th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}</style>
+<div class="card tips">
+  <h2>Cuántas fotos</h2>
+  <p class="mute">Entre 3 y 4 por producto. La página te las va pidiendo una a una. Al final Claude Code elige la mejor de cada producto.</p>
+  <table><thead><tr><th>Tipo</th><th>Fotos</th><th>Cuáles</th></tr></thead><tbody id="tipTable"></tbody></table>
+  <h2 style="margin-top:16px">Montaje (5 minutos, una sola vez)</h2>
+  <ol>
+    <li><b>Mesa junto a una ventana.</b> La luz tiene que entrar de lado, no por detrás del plato ni por detrás de ti.</li>
+    <li><b>Apaga las luces del techo</b> si se puede: mezclar luces pone las fotos amarillas.</li>
+    <li><b>El mismo fondo para todo.</b> Usa la misma mesa o el mismo mantel en todas las fotos.</li>
+    <li><b>Un folio blanco</b> en el lado contrario a la ventana sirve para suavizar las sombras.</li>
+    <li><b>Limpia la lente</b> del móvil con la camiseta.</li>
+  </ol>
+  <h2>En cada foto</h2>
+  <ul>
+    <li>Nada de flash. Usa el zoom <b>1x o 2x</b>, nunca 0,5x, porque deforma el plato.</li>
+    <li>Toca el plato en la pantalla para enfocar y baja un poco el brillo (el sol ☀︎ junto al enfoque).</li>
+    <li>Borde del plato limpio, sin gotas ni migas, y la comida recién hecha.</li>
+    <li>Deja un poco de margen alrededor: Claude Code lo recorta después.</li>
+    <li>Si una foto sale movida o quemada, pulsa <b>Repetir</b>.</li>
+  </ul>
+  <h2>Orden para ir rápido</h2>
+  <ol>
+    <li>Primero las bebidas frías y los platos fríos: aguantan.</li>
+    <li>Los platos calientes y el té, justo al salir de cocina (el vapor queda muy bien).</li>
+    <li>Mientras preparan el siguiente, rellena su ficha en "Productos".</li>
+  </ol>
+</div>
+</section>
+
+<section id="vShoot" hidden>
+<style>
+.shot{display:grid;gap:12px}
+.fig{background:var(--g2);border-radius:14px;aspect-ratio:16/10;display:grid;place-items:center}
+.fig svg{width:100%;height:100%}
+.pname{font-size:24px;font-weight:800;line-height:1.15;margin:0}
+.ang{display:inline-block;background:var(--acc);color:#1b1400;font-weight:800;border-radius:8px;padding:2px 10px;font-size:14px}
+.thumbs img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:2px solid var(--g)}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.dock .in{max-width:640px;margin:0 auto;display:flex;gap:8px}
+.dock .pri{flex:1;font-size:18px;min-height:56px;display:flex;align-items:center;justify-content:center}
+.list{display:grid;gap:6px;margin-top:8px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--g2);cursor:pointer;border:0;font:inherit;color:var(--ink);text-align:left;min-height:44px}
+.row.cur{outline:2px solid var(--g)}
+.row span:last-child{white-space:nowrap;font-weight:700}
+</style>
+<div class="card shot" id="shot"></div>
+<div class="card"><h2>Todas las tomas</h2><div class="list" id="all"></div></div>
+<div class="dock" id="dock"><div class="in">
+  <button id="prev" aria-label="Toma anterior">‹</button>
+  <label class="btn pri" for="cam">📷 Hacer foto</label>
+  <button id="next" aria-label="Siguiente toma">›</button>
+</div></div>
+</section>
+
+<section id="vEnd" hidden>
+<div class="card">
+  <h2>Descargar</h2>
+  <p class="mute">El ZIP lleva todas las fotos ya nombradas (<b>producto_angulo_n.jpg</b>), <b>productos.md</b> (tabla para leer) y <b>productos.json</b> (los mismos datos para Claude Code). En iPhone se guarda en <b>Archivos → Descargas</b>. Pásalo al ordenador y descomprímelo en la carpeta <b>fotos-originales</b> del proyecto.</p>
+  <div class="tabs"><button class="pri" id="zip">Descargar ZIP</button><button id="md">Solo productos.md</button><button id="one">Fotos una a una</button></div>
+  <p class="mute" id="zmsg"></p>
+  <div class="tabs"><button id="wipe">Borrar todo de este móvil</button></div>
+  <p class="mute" id="wmsg"></p>
+</div>
+</section>
+
+</div>
+<input id="cam" type="file" accept="image/*" capture="environment" hidden>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const TYPES={
+  plano:{label:'Plato llano',ej:'tostadas, msemen, crepes',plan:[['cenital',2,'Desde arriba (90°)','Móvil paralelo a la mesa, justo encima del plato. El plato centrado, con algo de margen.'],['45',1,'A 45°','Como lo ve alguien sentado a la mesa. Móvil inclinado, a un palmo del borde del plato.'],['detalle',1,'Detalle de cerca','La parte más apetecible (la miel cayendo, la textura). Usa 2x, no te acerques demasiado.']]},
+  cuenco:{label:'Cuenco',ej:'harira, bowls, yogur',plan:[['45',2,'A 45°','Que se vea el borde del cuenco y lo de dentro. Gira el cuenco hasta que la parte más bonita mire a la cámara.'],['cenital',1,'Desde arriba (90°)','Justo encima, móvil paralelo a la mesa.'],['detalle',1,'Detalle de cerca','Textura o topping, con 2x.']]},
+  taza:{label:'Taza',ej:'café, cacao',plan:[['45',2,'A 45°','Que se vea la espuma o el dibujo, con el asa a la derecha.'],['frontal',1,'De frente','Móvil a la altura de la taza.']]},
+  vaso:{label:'Vaso',ej:'té moruno, zumos, batidos',plan:[['frontal',2,'De frente, a la altura del vaso','Baja el móvil hasta la altura del vaso para que se vean el color y el cristal. Con el té, justo recién servido, para que salga el vapor.'],['45',1,'A 45°','Un poco desde arriba para que se vea la superficie (menta, espuma, hielo).']]},
+  bandeja:{label:'Bandeja',ej:'brunch, combos',plan:[['cenital',2,'Desde arriba (90°)','La bandeja entera dentro de la foto, recta. Es la foto principal de los combinados.'],['45',1,'A 45°','Desde el lado más bonito, para que se vea el volumen.'],['detalle',1,'Detalle','El elemento estrella de la bandeja, con 2x.']]}
+};
+const ALG=['Gluten','Lácteos','Huevo','Frutos secos','Cacahuete','Sésamo','Soja','Pescado','Crustáceos','Moluscos','Apio','Mostaza','Sulfitos','Altramuces'];
+const SECS=['Desayunos','Brunch','Dulces','Salados','Bebidas calientes','Bebidas frías','Zumos y batidos'];
+const $=id=>document.getElementById(id);
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'producto';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const price=p=>{const n=parseFloat(String(p).replace(/[€\s]/g,'').replace(',','.'));return isNaN(n)?'':n.toFixed(2).replace('.',',')+' €'};
+let prods=[],shots=[],idx=0,editing=null;const photos={};
+try{prods=JSON.parse(localStorage.getItem('fj2_prods')||'[]');idx=+localStorage.getItem('fj2_idx')||0}catch(e){prods=[]}
+const saveProds=()=>{try{localStorage.setItem('fj2_prods',JSON.stringify(prods))}catch(e){}};
+
+/* Fotos en IndexedDB para no perderlas si se recarga la página */
+let db=null;
+const idb=new Promise(res=>{try{const r=indexedDB.open('fotos-jana-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res()}catch(e){res()}});
+const put=(k,v)=>{try{if(db)db.transaction('p','readwrite').objectStore('p').put(v,k)}catch(e){}};
+const del=k=>{try{if(db)db.transaction('p','readwrite').objectStore('p').delete(k)}catch(e){}};
+const loadAll=()=>new Promise(res=>{try{if(!db)return res();const rq=db.transaction('p').objectStore('p').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){photos[c.key]=c.value;c.continue()}else res()};rq.onerror=()=>res()}catch(e){res()}});
+
+/* Formulario */
+$('types').innerHTML=Object.entries(TYPES).map(([k,t])=>`<label><input type="radio" name="tipo" value="${k}"><b>${t.label}</b><span class="mute">${t.ej}</span><span class="mute">${t.plan.reduce((a,p)=>a+p[1],0)} fotos</span></label>`).join('');
+$('alg').innerHTML=ALG.map(a=>`<label><input type="checkbox" value="${a}">${a}</label>`).join('');
+$('tipTable').innerHTML=Object.values(TYPES).map(t=>`<tr><td>${t.label}</td><td>${t.plan.reduce((a,p)=>a+p[1],0)}</td><td>${t.plan.map(p=>`${p[1]}× ${p[2].split(' (')[0].toLowerCase()}`).join(', ')}</td></tr>`).join('');
+const fillSecs=()=>{const s=[...new Set([...SECS,...prods.map(p=>p.seccion).filter(Boolean)])];$('secs').innerHTML=s.map(x=>`<option value="${esc(x)}">`).join('')};
+function clearForm(){$('form').reset();editing=null;$('fTitle').textContent='Nuevo producto';$('fCancel').hidden=true;$('fErr').textContent=''}
+function loadForm(p){editing=p.id;$('fName').value=p.nombre;$('fPrice').value=p.precio;$('fSec').value=p.seccion||'';$('fDesc').value=p.descripcion||'';$('fVar').value=p.variantes||'';$('fNote').value=p.notas||'';
+  document.querySelectorAll('[name=tipo]').forEach(r=>r.checked=r.value===p.tipo);
+  document.querySelectorAll('#alg input').forEach(c=>c.checked=(p.alergenos||[]).includes(c.value));
+  $('fTitle').textContent='Editar: '+p.nombre;$('fCancel').hidden=false;window.scrollTo({top:0})}
+let goAfter=false;
+document.querySelectorAll('#form [type=submit]').forEach(b=>b.addEventListener('click',()=>{goAfter=b.dataset.go==='1'}));
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nombre=$('fName').value.trim(),pr=price($('fPrice').value),tipo=(document.querySelector('[name=tipo]:checked')||{}).value;
+  if(!nombre||!pr||!tipo){$('fErr').textContent='Falta: '+[!nombre&&'nombre',!pr&&'precio (ej. 3,50)',!tipo&&'cómo se sirve'].filter(Boolean).join(', ');return}
+  const data={nombre,precio:pr,tipo,seccion:$('fSec').value.trim(),descripcion:$('fDesc').value.trim(),variantes:$('fVar').value.trim(),alergenos:[...document.querySelectorAll('#alg input:checked')].map(c=>c.value),notas:$('fNote').value.trim()};
+  let id=editing;
+  if(editing){Object.assign(prods.find(p=>p.id===editing),data)}else{id=Date.now().toString(36);prods.push({id,...data})}
+  saveProds();clearForm();fillSecs();build();
+  if(goAfter){const i=shots.findIndex(s=>s.pid===id&&!photos[s.key]);idx=i>-1?i:shots.findIndex(s=>s.pid===id);tab('Shoot')}
+  render();
+});
+$('fCancel').onclick=clearForm;
+let delArm=null;
+$('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=prods.find(x=>x.id===b.dataset.id);if(!p)return;
+  if(b.dataset.a==='edit')loadForm(p);
+  if(b.dataset.a==='shoot'){build();const i=shots.findIndex(s=>s.pid===p.id&&!photos[s.key]);idx=i>-1?i:shots.findIndex(s=>s.pid===p.id);tab('Shoot');render()}
+  if(b.dataset.a==='del'){if(delArm!==p.id){delArm=p.id;b.textContent='¿Seguro? Pulsa otra vez';return}
+    shots.filter(s=>s.pid===p.id).forEach(s=>{delete photos[s.key];del(s.key)});prods=prods.filter(x=>x.id!==p.id);delArm=null;saveProds();build();render()}};
+
+/* Tomas */
+function build(){
+  shots=[];
+  prods.forEach(p=>TYPES[p.tipo].plan.forEach(([a,count,title,how])=>{for(let k=1;k<=count;k++)shots.push({pid:p.id,name:p.nombre,a,title,how,k,count,key:`${p.id}|${a}|${k}`})}));
+  if(idx>=shots.length||idx<0)idx=0;
+}
+const fileName=s=>`${slug(s.name)}_${s.a}_${s.k}.jpg`;
+function svg(a){
+  const plate='<ellipse cx="160" cy="150" rx="70" ry="22" fill="#fff" stroke="#0f5b45" stroke-width="3"/><ellipse cx="160" cy="146" rx="38" ry="11" fill="#f2a900"/><line x1="40" y1="172" x2="280" y2="172" stroke="#0f5b45" stroke-width="3"/>';
+  const phone=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-26" y="-8" width="52" height="16" rx="5" fill="#14201c"/><circle cx="0" cy="8" r="3" fill="#f2a900"/></g>`;
+  const ray=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f2a900" stroke-width="2" stroke-dasharray="6 5"/>`;
+  const t=(x,y,s)=>`<text x="${x}" y="${y}" font-size="16" font-weight="800" fill="#0f5b45">${s}</text>`;
+  let g;
+  if(a==='cenital')g=ray(160,46,160,130)+phone(160,36,0)+t(190,70,'90°');
+  else if(a==='45')g=ray(236,66,180,132)+phone(248,56,-45)+t(262,110,'45°');
+  else if(a==='frontal')g=ray(262,140,232,146)+phone(280,138,-90)+t(214,112,'a la altura');
+  else g=ray(214,92,180,136)+phone(224,82,-40)+t(236,70,'2x');
+  return `<svg viewBox="0 0 320 200" role="img" aria-label="Posición del móvil">${plate}${g}</svg>`;
+}
+function render(){
+  const done=shots.filter(s=>photos[s.key]).length;
+  $('sum').textContent=prods.length?`${prods.length} productos · ${shots.length} fotos en total · ${done} hechas`:'Empieza apuntando el primer producto.';
+  $('prog').style.width=(shots.length?done/shots.length*100:0)+'%';
+  $('plist').innerHTML=prods.length?prods.map(p=>{const ss=shots.filter(s=>s.pid===p.id),d=ss.filter(s=>photos[s.key]).length;
+    return `<div class="prod"><div class="top"><b>${esc(p.nombre)}</b><span>${esc(p.precio)}</span></div>
+    <span class="mute">${esc(p.seccion||'Sin sección')} · ${esc(TYPES[p.tipo].label)} · fotos ${d}/${ss.length}${p.alergenos.length?' · '+esc(p.alergenos.join(', ')):''}</span>
+    ${p.descripcion?`<span>${esc(p.descripcion)}</span>`:''}
+    <div class="act"><button data-a="shoot" data-id="${p.id}">📷 Fotos</button><button data-a="edit" data-id="${p.id}">Editar</button><button data-a="del" data-id="${p.id}">Borrar</button></div></div>`}).join(''):'<p class="mute">Todavía no hay productos.</p>';
+  const s=shots[idx];
+  if(!s){$('shot').innerHTML='<p>Primero apunta un producto en "1. Productos".</p>';$('all').innerHTML='';return}
+  const names=[...new Set(shots.map(x=>x.pid))],pi=names.indexOf(s.pid)+1,ph=photos[s.key];
+  $('shot').innerHTML=`<p class="mute" style="margin:0">Producto ${pi} de ${names.length} · toma ${idx+1} de ${shots.length}</p>
+  <p class="pname">${esc(s.name)}</p>
+  <div><span class="ang">${esc(s.title)}${s.count>1?` · ${s.k}/${s.count}`:''}</span></div>
+  <div class="fig">${svg(s.a)}</div>
+  <p style="margin:0">${esc(s.how)}</p>
+  ${s.k>1?'<p class="mute" style="margin:0">Hazla un poco distinta a la anterior: gira el plato o muévete un poco.</p>':''}
+  ${ph?`<div class="thumbs"><img alt="Foto hecha" src="${URL.createObjectURL(ph)}"></div><div class="tabs"><button id="redo">Repetir esta foto</button></div>`:''}`;
+  if(ph)$('redo').onclick=()=>$('cam').click();
+  let last='';
+  $('all').innerHTML=shots.map((x,i)=>{const h=x.pid!==last?`<p style="margin:10px 0 0;font-weight:800">${esc(x.name)}</p>`:'';last=x.pid;
+    return h+`<button class="row${i===idx?' cur':''}" data-i="${i}"><span>${esc(x.title)}${x.count>1?' '+x.k:''}</span><span>${photos[x.key]?'✓ hecha':'pendiente'}</span></button>`}).join('');
+}
+function go(i){idx=Math.max(0,Math.min(shots.length-1,i));try{localStorage.setItem('fj2_idx',idx)}catch(e){}render();window.scrollTo({top:0})}
+function tab(v){['List','Shoot','Tips','End'].forEach(n=>{$('v'+n).hidden=n!==v;$('t'+n).setAttribute('aria-pressed',n===v)})}
+$('tList').onclick=()=>tab('List');$('tShoot').onclick=()=>tab('Shoot');$('tTips').onclick=()=>tab('Tips');$('tEnd').onclick=()=>tab('End');
+$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
+$('all').onclick=e=>{const b=e.target.closest('.row');if(b)go(+b.dataset.i)};
+$('cam').onchange=e=>{const f=e.target.files[0];if(!f)return;const s=shots[idx];if(!s)return;photos[s.key]=f;put(s.key,f);e.target.value='';
+  const nx=shots.findIndex((x,i)=>i>idx&&x.pid===s.pid&&!photos[x.key]);
+  if(nx>-1)go(nx);else{render();$('shot').insertAdjacentHTML('afterbegin','<p style="margin:0;font-weight:800;color:var(--g)">✓ Fotos de este producto hechas. Apunta el siguiente en "1. Productos".</p>')}};
+
+/* Exportar */
+function mdList(){
+  const r=prods.map(p=>`| ${p.nombre} | ${p.precio} | ${p.seccion} | ${p.descripcion} | ${p.variantes} | ${p.alergenos.join(', ')} | ${p.notas} | ${slug(p.nombre)} |`.replace(/\n/g,' '));
+  return `# Productos de la carta\n\n| Producto | Precio | Sección | Descripción | Variantes | Alérgenos | Notas | Prefijo de foto |\n|---|---|---|---|---|---|---|---|\n${r.join('\n')}\n`;
+}
+const jsonList=()=>JSON.stringify(prods.map(({id,...p})=>({...p,prefijo_foto:slug(p.nombre)})),null,2);
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('zip').onclick=async()=>{
+  if(!prods.length){$('zmsg').textContent='Aún no hay productos.';return}
+  if(!window.JSZip){$('zmsg').textContent='No se pudo cargar el compresor. Usa los otros botones.';return}
+  const z=new JSZip();let n=0;shots.forEach(s=>{if(photos[s.key]){z.file(fileName(s),photos[s.key]);n++}});
+  z.file('productos.md',mdList());z.file('productos.json',jsonList());
+  const b=await z.generateAsync({type:'blob'},m=>{$('zmsg').textContent=`Preparando ZIP… ${Math.round(m.percent)}%`});
+  dl(b,'carta-jana.zip');$('zmsg').textContent=`ZIP listo: ${n} fotos y ${prods.length} productos.`};
+$('md').onclick=()=>dl(new Blob([mdList()],{type:'text/markdown'}),'productos.md');
+$('one').onclick=async()=>{for(const s of shots)if(photos[s.key]){dl(photos[s.key],fileName(s));await new Promise(r=>setTimeout(r,700))}};
+let armed=false;
+$('wipe').onclick=()=>{if(!armed){armed=true;$('wmsg').textContent='Pulsa otra vez para borrar productos y fotos de este móvil. Descarga antes el ZIP.';return}
+  Object.keys(photos).forEach(k=>{delete photos[k];del(k)});prods=[];saveProds();armed=false;build();render();$('wmsg').textContent='Todo borrado.'};
+
+fillSecs();build();render();idb.then(loadAll).then(render);
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { cargar, raiz } from "./cargar-carta.mjs";
+import { cargar, raiz, INTERNAS } from "./cargar-carta.mjs";
 
 const INICIO = "<!-- noscript:inicio -->";
 const FIN = "<!-- noscript:fin -->";
@@ -24,7 +24,7 @@ export function extraerNoscript(html) {
 }
 
 function paginas() {
-  return fs.readdirSync(raiz).filter((f) => f.endsWith(".html")).map((f) => path.join(raiz, f));
+  return fs.readdirSync(raiz).filter((f) => f.endsWith(".html") && !INTERNAS.includes(f)).map((f) => path.join(raiz, f));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
