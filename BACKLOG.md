@@ -3,7 +3,7 @@
 ## >RESUME HERE
 **En espera de la sesión de fotos (2026-12-09).** No empezar el encargo de fotos (§ "Encargo: fotos y productos", más abajo) hasta que exista `fotos-originales/` en la raíz con las fotos **y** `productos.json` + `productos.md` dentro. Los genera `fotos.html` (botón "Descargar ZIP"); Adam descomprime el ZIP en `fotos-originales/`. Si al empezar falta cualquiera de los tres, parar y avisar a Adam.
 Las fotos nuevas sustituyen a las de `img/platos/` y van en esa misma carpeta, **no** en `assets/fotos/` (corrige al encargo original).
-Hecho el 2026-12-09: `fotos.html` (herramienta interna, noindex, no enlazada) añadida en el commit "Añadir herramienta interna de fotos"; los scripts la excluyen como página (`INTERNAS` en `scripts/cargar-carta.mjs`). Sin push: Adam lo confirma.
+Hecho el 2026-12-09: `fotos.html` (herramienta interna, noindex, no enlazada) añadida en el commit "Añadir herramienta interna de fotos"; los scripts la excluyen como página (`INTERNAS` en `scripts/cargar-carta.mjs`); JSZip con `integrity` SHA-384. Decisiones del encargo ya tomadas (§ "Decisiones de Adam").
 
 Antes (2026-12-03): rediseño visual hecho (2026-12-03), sin push: ordenador con barra lateral a sangre, portada a pantalla completa y fichas horizontales; móvil con pestañas fijas y tacto nativo; microinteracciones; pulido; arreglos de la segunda opinión. `check.sh` pasa y `npm run capturas -- --salida capturas/despues --todas` da 45/45 sin problemas. Antes/después en `capturas/antes/` y `capturas/despues/` (no se suben).
 Siguiente paso: Adam revisa en el navegador (sobre todo la transición entre páginas, que solo se ve servida por http, no en `file://`) y hace push. Luego, lo de siempre: activar GitHub Pages, probar el QR, confirmar precios y alérgenos con Jana, y pedir fotos reales de fachada, interior y barra.
@@ -225,10 +225,11 @@ Encargo de Adam (2026-12-09), con la corrección de carpeta ya aplicada. Entrada
 
 **Al terminar**: enseñar el diff y la lista producto → foto elegida; actualizar `CLAUDE.md` (cómo se procesan las fotos: carpeta, script, tamaños), `SNAPSHOT.md` (estructura de `img/platos/` y del script) y este archivo (fotos pendientes o a repetir, `>RESUME HERE` si queda algo a medias). Sin push hasta que Adam lo confirme.
 
-**A decidir al empezar** (consecuencia de usar `img/platos/` con WebP):
-- Nombres dentro de `img/platos/` (propuesta: `<id>-600.webp` y `<id>-1200.webp`) y si se borran los `.jpg` actuales al sustituirlos.
-- Hay que adaptar a la vez: la convención de fotos de `CLAUDE.md`, `foto()` en `js/app.js`, `fotosEsperadas()` en `scripts/check.mjs`, `scripts/fotos-pendientes.sh` e `img/README.md`.
-- `prefijo_foto` es el nombre "slugificado" y puede no coincidir con el `id` del plato: hacer la tabla de correspondencias y preguntar las dudosas.
+**Decisiones de Adam (2026-12-09)**
+- Nombres: `<id>-600.webp` y `<id>-1200.webp` en `img/platos/`.
+- Los `.jpg` actuales de `img/platos/`: borrar cada uno cuando su WebP nuevo esté puesto y verificado (quedan en el historial de git).
+- `prefijo_foto` ↔ `id`: emparejar por nombre de producto. Los que no casen con seguridad: lista a Adam y preguntar **antes de tocar nada**.
+- Adaptar a la vez todos los archivos que usan las fotos: datos (`data/carta.js`), `foto()` en `js/app.js`, `<noscript>` (`npm run noscript`), `scripts/capturas.mjs`, `fotosEsperadas()` en `scripts/check.mjs`, `scripts/fotos-pendientes.sh`, `img/README.md` y la convención de fotos de `CLAUDE.md`. `check.sh` tiene que pasar al final.
 
 ## Bugs
 _(ninguno)_
