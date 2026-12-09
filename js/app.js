@@ -40,14 +40,27 @@
   }
 
   /* ---------- fotos con marcador de marca ---------- */
-  // src: ruta; alt: texto; extra: { clase, fallback, marcador }
+  // src: ruta; alt: texto; extra: { clase, fallback, marcador, srcset, sizes, ancho, alto }
   function foto(src, alt, extra) {
     extra = extra || {};
     return '<img class="foto ' + (extra.clase || "") + '" src="' + esc(src) + '" alt="' + esc(alt) + '"' +
-      ' width="1200" height="900" loading="' + (extra.ansioso ? "eager" : "lazy") + '" decoding="async"' +
+      (extra.srcset ? ' srcset="' + esc(extra.srcset) + '" sizes="' + esc(extra.sizes || "100vw") + '"' : "") +
+      ' width="' + (extra.ancho || 1200) + '" height="' + (extra.alto || 900) + '" loading="' + (extra.ansioso ? "eager" : "lazy") + '" decoding="async"' +
        ' data-marcador="' + esc(extra.marcador != null ? extra.marcador : alt) + '"' +
       (extra.fallback ? ' data-fallback="' + esc(extra.fallback) + '"' : "") +
       ' onerror="JANA.sinFoto(this)">';
+  }
+  // Foto de un plato: WebP 600/1200 (cuadrada) si p.webp; si no, el JPG antiguo.
+  // sizes: ficha a todo el ancho en móvil, media columna en tableta y ~360 px en ordenador.
+  var SIZES_FICHA = "(min-width: 960px) 360px, (min-width: 600px) 50vw, 100vw";
+  var SIZES_BOTON = "(min-width: 960px) 160px, 120px";
+  function fotoPlato(p, alt, extra) {
+    extra = extra || {};
+    if (!p.webp) return foto("img/platos/" + p.id + ".jpg", alt, extra);
+    var base = "img/platos/" + p.id;
+    extra.srcset = base + "-600.webp 600w, " + base + "-1200.webp 1200w";
+    extra.ancho = 1200; extra.alto = 1200;
+    return foto(base + "-600.webp", alt, extra);
   }
   function sinFoto(img) {
     var fb = img.getAttribute("data-fallback");
@@ -176,7 +189,7 @@
         return "<li>" + I.ui("check") + "<span>" + esc(x) + "</span></li>";
       }).join("") + "</ul></div>";
     return '<article class="ficha" id="' + esc(p.id) + '">' +
-      '<figure class="ficha-foto">' + foto("img/platos/" + p.id + ".jpg", p.nombre) +
+      '<figure class="ficha-foto">' + fotoPlato(p, p.alt || p.nombre, { sizes: SIZES_FICHA, marcador: p.nombre }) +
       '<figcaption class="sello">' + I.sello() + '<span class="sello-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</span></figcaption></figure>" +
       '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" +
       "<h2>" + esc(p.nombre) + "</h2>" +
@@ -197,7 +210,7 @@
     var botones = C.secciones.map(function (s, i) {
       var p = s.platos[0], n = s.platos.length;
       return '<li><a class="boton-seccion" href="' + s.pagina + '">' +
-        '<span class="boton-seccion-foto">' + (p ? foto("img/platos/" + p.id + ".jpg", "", { marcador: p.nombre }) : "") + "</span>" +
+        '<span class="boton-seccion-foto">' + (p ? fotoPlato(p, "", { marcador: p.nombre, sizes: SIZES_BOTON }) : "") + "</span>" +
         '<span class="boton-seccion-texto"><span class="boton-seccion-num" aria-hidden="true">' + num(i) + "</span>" +
         '<span class="boton-seccion-titulo">' + titulo(s) + "</span>" +
         '<span class="boton-seccion-cuenta">' + n + (n === 1 ? " plato" : " platos") + "</span></span>" +

@@ -24,7 +24,11 @@ function listar(dir, ext) {
 // Fotos esperadas: platos + local.
 function fotosEsperadas(CARTA) {
   const fotos = [];
-  for (const s of CARTA.secciones) for (const p of s.platos) fotos.push(`img/platos/${p.id}.jpg`);
+  // Plato con webp: true → img/platos/<id>-600.webp y <id>-1200.webp; si no, el JPG antiguo.
+  for (const s of CARTA.secciones) for (const p of s.platos) {
+    if (p.webp) fotos.push(`img/platos/${p.id}-600.webp`, `img/platos/${p.id}-1200.webp`);
+    else fotos.push(`img/platos/${p.id}.jpg`);
+  }
   for (const f of CARTA.local.fotos || []) fotos.push(`img/local/${f}.jpg`);
   return fotos;
 }
@@ -78,6 +82,7 @@ for (const s of CARTA.secciones) {
     if (!Array.isArray(p.alergenos)) errores.push(`${donde}: alergenos debe ser una lista (aunque esté vacía)`);
     else for (const a of p.alergenos) if (!idsAlergeno.has(a)) errores.push(`${donde}: alérgeno desconocido "${a}"`);
     if (p.incluye !== undefined && !Array.isArray(p.incluye)) errores.push(`${donde}: incluye debe ser una lista`);
+    if (p.webp && (typeof p.alt !== "string" || p.alt.trim().length < 10)) errores.push(`${donde}: con webp: true necesita un alt descriptivo`);
     if (p.pendiente) pendientes.push(p.id);
     if (p.revisar) revisar.push(p.id);
   }

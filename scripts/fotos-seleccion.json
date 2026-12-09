@@ -1,0 +1,23 @@
+{
+  "_ayuda": "Foto elegida y recorte de cada plato para scripts/procesar-fotos.mjs. origen: archivo de fotos-originales/. giro: grados extra (solo fotos cenitales, donde girar no se nota). enderezar: grados para corregir una foto torcida. cx/cy: centro del recorte (0-1 del ancho/alto, ya orientada). lado: lado del cuadrado como fracción del lado corto de la foto (1 = todo). Motivos de la elección en fotos-originales/revision.md.",
+  "fotos": {
+    "ftor":                       { "origen": "ftor-desayuno-marroqui_cenital_1.jpg",          "cx": 0.50, "cy": 0.49, "lado": 1 },
+    "desayuno-beldi":             { "origen": "beldi_cenital_1.jpg",                           "cx": 0.515, "cy": 0.50, "lado": 1 },
+    "brunch-jana":                { "origen": "brunch-jana_cenital_1.jpg",                     "cx": 0.47, "cy": 0.50, "lado": 1 },
+    "bowl-jana":                  { "origen": "bowl-jana_45_1.jpg",                            "cx": 0.53, "cy": 0.51, "lado": 0.95 },
+    "magdalenas":                 { "origen": "magdalenas_cenital_1.jpg", "giro": 90,          "cx": 0.50, "cy": 0.50, "lado": 1 },
+    "magdalenas-integrales":      { "origen": "magdalenas-integrales_cenital_1.jpg",           "cx": 0.50, "cy": 0.50, "lado": 1 },
+    "roll-nutella-pistacho":      { "origen": "roll-de-nutella-o-pistacho_45_1.jpg",           "cx": 0.51, "cy": 0.52, "lado": 0.95 },
+    "bizcocho-chocolate":         { "origen": "bizcocho-de-chocolate_frontal_1.jpg",           "cx": 0.50, "cy": 0.50, "lado": 1 },
+    "zah-zah":                    { "origen": "zah-zah_frontal_2.jpg",                         "cx": 0.50, "cy": 0.42, "lado": 1 },
+    "mini-pizzas":                { "origen": "mini-pizzas_cenital_2.jpg",                     "cx": 0.54, "cy": 0.53, "lado": 0.9 },
+    "bocadillo":                  { "origen": "bocadillo_cenital_1.jpg",                       "cx": 0.52, "cy": 0.51, "lado": 0.9 },
+    "bikini":                     { "origen": "bikini_cenital_1.jpg",                          "cx": 0.49, "cy": 0.50, "lado": 1 },
+    "pastela-brewat":             { "origen": "pastela-y-brewat_cenital_1.jpg",                "cx": 0.49, "cy": 0.50, "lado": 1 },
+    "te-vaso":                    { "origen": "te-marroqui_frontal_2.jpg",                     "cx": 0.46, "cy": 0.57, "lado": 0.85 },
+    "cafe-con-leche":             { "origen": "cafe-con-leche_45_2.jpg",                       "cx": 0.56, "cy": 0.50, "lado": 1 },
+    "zumo-naranja":               { "origen": "zumo-de-naranja_frontal_1.jpg",                 "cx": 0.50, "cy": 0.50, "lado": 1 },
+    "batido-fruta-dragon":        { "origen": "batido-de-fruta-del-dragon_frontal_1.jpg",      "cx": 0.54, "cy": 0.57, "lado": 0.93 },
+    "batido-proteinas-chocolate": { "origen": "batido-de-proteinas-de-chocolate_frontal_1.jpg","cx": 0.52, "cy": 0.62, "lado": 0.85 }
+  }
+}

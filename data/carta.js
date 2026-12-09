@@ -3,10 +3,12 @@
  * ---------------------------------------------------------------
  * Este es el ÚNICO archivo que hay que tocar para cambiar la carta.
  *
- * - Plato: id (minúsculas-con-guiones, igual que su foto img/platos/<id>.jpg),
- *   nombre, precio (número, con punto: 5.95) y alergenos (lista de ids de abajo).
+ * - Plato: id (minúsculas-con-guiones, igual que su foto), nombre, precio
+ *   (número, con punto: 5.95) y alergenos (lista de ids de abajo).
  *   Opcionales: explica (qué es, en una línea; panes), descripcion, incluye (lista),
- *   bebida (texto), pendiente, revisar.
+ *   bebida (texto), pendiente, revisar, webp, alt.
+ * - webp: true → foto nueva img/platos/<id>-600.webp y <id>-1200.webp (npm run procesar-fotos);
+ *   sin webp, img/platos/<id>.jpg. alt: descripción de la foto (si falta, el nombre).
  * - pendiente: true  → precio orientativo; al cliente se le muestra igual,
  *   solo sale un aviso en la consola del navegador en index.html.
  * - revisar: true    → alérgenos estimados por ingredientes; confirmar con cocina.
@@ -62,18 +64,20 @@ window.CARTA = {
       intro: "Cuatro fórmulas para empezar el día. Todas incluyen bebida.",
       platos: [
         {
-          id: "ftor", nombre: "Ftor", precio: 5.95,
-          descripcion: "Huevos a la sartén al estilo de casa.",
+          id: "ftor", nombre: "Ftor (desayuno marroquí)", precio: 5.95,
+          descripcion: "Desayuno tradicional marroquí.",
           incluye: ["Huevos a la sartén", "Aceitunas", "Aceite de oliva", "Pan"],
-          bebida: "té o café",
-          alergenos: ["gluten", "huevo"], revisar: true
+          bebida: "café o té de la casa",
+          alergenos: ["gluten", "huevo"], revisar: true,
+          webp: true, alt: "Ftor visto desde arriba: sartén con dos huevos, aceitunas, cuenco de aceite de oliva y pan en un plato negro"
         },
         {
-          id: "desayuno-beldi", nombre: "Desayuno Beldi", precio: 8.00,
+          id: "desayuno-beldi", nombre: "Beldi", precio: 9.50,
           descripcion: "El auténtico desayuno tradicional marroquí.",
           incluye: ["Msemen", "Harcha", "Baghrir", "Aceitunas", "Miel", "Mermelada", "Queso crema"],
           bebida: "café o té marroquí",
-          alergenos: ["gluten", "lacteos"], revisar: true
+          alergenos: ["gluten", "lacteos"], revisar: true,
+          webp: true, alt: "Desayuno Beldi en tabla de madera: huevo en sartén pequeña, msemen, harcha, miel, aceitunas y quesitos"
         },
         {
           id: "mini-brunch-jana", nombre: "Mini Brunch Jana", precio: 9.50,
@@ -92,7 +96,8 @@ window.CARTA = {
             "Mini zumo de naranja natural"
           ],
           bebida: "café o té marroquí",
-          alergenos: ["gluten", "huevo", "pescado", "lacteos", "frutos-cascara"], revisar: true
+          alergenos: ["gluten", "huevo", "pescado", "lacteos", "frutos-cascara"], revisar: true,
+          webp: true, alt: "Brunch Jana visto desde arriba: plato con cuatro tostadas variadas y tabla con zumo de naranja, aceitunas y yogur con granola"
         }
       ]
     },
@@ -107,17 +112,17 @@ window.CARTA = {
           alergenos: ["gluten", "lacteos", "frutos-cascara"], revisar: true
         },
         {
-          id: "tostada-tomate-huevo", nombre: "Tomate y huevo", precio: 4.50, pendiente: true,
+          id: "tostada-tomate-huevo", nombre: "Tomate y huevo", precio: 6.95,
           descripcion: "Tomate, hojas verdes y huevo a la plancha.",
           alergenos: ["gluten", "huevo"], revisar: true
         },
         {
-          id: "tostada-salmon-aguacate", nombre: "Salmón y aguacate", precio: 6.50, pendiente: true,
+          id: "tostada-salmon-aguacate", nombre: "Salmón y aguacate", precio: 6.95,
           descripcion: "Aguacate, salmón ahumado y semillas de amapola.",
           alergenos: ["gluten", "pescado"], revisar: true
         },
         {
-          id: "tostada-atun", nombre: "Atún", precio: 5.50, pendiente: true,
+          id: "tostada-atun", nombre: "Atún", precio: 6.95,
           descripcion: "Atún, tomate cherry y brotes verdes.",
           alergenos: ["gluten", "pescado"], revisar: true
         }
@@ -149,6 +154,71 @@ window.CARTA = {
       ]
     },
     {
+      id: "salados", pagina: "salados.html", nav: "Salados",
+      titulo: "Algo", cursiva: "salado",
+      intro: "Bocadillos, bikinis y salados marroquíes.",
+      platos: [
+        {
+          id: "bocadillo", nombre: "Bocadillo", precio: 6.50,
+          alergenos: ["gluten", "huevo"], revisar: true,
+          webp: true, alt: "Bocadillo envuelto en papel, cortado por la mitad, con ensalada de remolacha, pepino, tomate cherry, naranja y dos salsas"
+        },
+        {
+          id: "bikini", nombre: "Bikini", precio: 4.80,
+          alergenos: ["gluten", "lacteos", "huevo"], revisar: true,
+          webp: true, alt: "Bikini cubierto de tortilla con un rollito de jamón, junto a rúcula, pepino y tomate cherry en un plato negro"
+        },
+        {
+          id: "taco-frances", nombre: "Taco francés", precio: 7.95,
+          alergenos: ["gluten", "lacteos"], revisar: true
+        },
+        {
+          id: "mini-pizzas", nombre: "Mini-pizzas", precio: 2.00,
+          descripcion: "Mini-pizzas artesanales hechas a mano.",
+          alergenos: ["gluten", "lacteos"], revisar: true,
+          webp: true, alt: "Mini-pizza de verduras asadas con queso fundido en un plato blanco cuadrado"
+        },
+        {
+          id: "pastela-brewat", nombre: "Pastela y brewat", precio: 3.50,
+          alergenos: ["gluten", "huevo", "frutos-cascara"], revisar: true,
+          webp: true, alt: "Tres pastelas de hojaldre con almendra laminada en un plato negro"
+        }
+      ]
+    },
+    {
+      id: "dulces", pagina: "dulces.html", nav: "Dulces",
+      titulo: "Algo", cursiva: "dulce",
+      intro: "Bollería y dulces de la casa.",
+      platos: [
+        {
+          id: "magdalenas", nombre: "Magdalenas", precio: 1.65,
+          alergenos: ["gluten", "huevo", "lacteos"], revisar: true,
+          webp: true, alt: "Magdalenas caseras en cápsulas doradas sobre una tabla de madera, vistas desde arriba"
+        },
+        {
+          id: "magdalenas-integrales", nombre: "Magdalenas integrales", precio: 1.95,
+          alergenos: ["gluten", "huevo", "lacteos", "sesamo"], revisar: true,
+          webp: true, alt: "Cuatro magdalenas integrales con semillas de sésamo, girasol y calabaza en una tabla de madera"
+        },
+        {
+          id: "roll-nutella-pistacho", nombre: "Roll de Nutella o pistacho", precio: 4.80,
+          descripcion: "Roll especial de la casa, relleno de Nutella o de pistacho.",
+          alergenos: ["gluten", "lacteos", "huevo", "frutos-cascara", "soja"], revisar: true,
+          webp: true, alt: "Roll de hojaldre cubierto de crema y trocitos de pistacho en un plato blanco"
+        },
+        {
+          id: "bizcocho-chocolate", nombre: "Bizcocho de chocolate", precio: 4.80,
+          alergenos: ["gluten", "huevo", "lacteos", "frutos-cascara"], revisar: true,
+          webp: true, alt: "Tres porciones de bizcocho de chocolate con hilos de chocolate y media nuez, en una bandeja de madera"
+        },
+        {
+          id: "zah-zah", nombre: "Zah zah", precio: 7.95,
+          alergenos: ["lacteos", "frutos-cascara", "gluten", "soja"], revisar: true,
+          webp: true, alt: "Zah zah en jarra de cristal con hilos de chocolate, nata, fresa, mango, frutos secos y una barrita de chocolate"
+        }
+      ]
+    },
+    {
       id: "acompanar", pagina: "acompanar.html", nav: "Para acompañar",
       titulo: "Para", cursiva: "acompañar",
       intro: "Para completar tu desayuno.",
@@ -159,9 +229,10 @@ window.CARTA = {
           alergenos: ["huevo"], revisar: true
         },
         {
-          id: "yogur-granola", nombre: "Yogur con granola", precio: 4.00, pendiente: true,
-          descripcion: "Yogur, granola y frutos rojos.",
-          alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true
+          id: "bowl-jana", nombre: "Bowl Jana", precio: 9.00,
+          descripcion: "Bowl de yogur con avena fermentada, chía, muesli, frutos rojos y plátano. Acompañado de un mini zumo de naranja.",
+          alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true,
+          webp: true, alt: "Bowl Jana visto desde arriba: yogur con muesli, plátano, frambuesas y arándanos, con un vasito de zumo de naranja"
         },
         {
           id: "miel-mermelada-queso", nombre: "Miel, mermelada y queso crema", precio: 2.50, pendiente: true,
@@ -178,12 +249,13 @@ window.CARTA = {
     {
       id: "bebidas", pagina: "bebidas.html", nav: "Bebidas",
       titulo: "Para", cursiva: "beber",
-      intro: "Té marroquí, café y zumo natural.",
+      intro: "Té marroquí, café, zumos y batidos.",
       platos: [
         {
-          id: "te-vaso", nombre: "Té marroquí (vaso)", precio: 2.00, pendiente: true,
+          id: "te-vaso", nombre: "Té marroquí", precio: 2.50,
           descripcion: "Té verde con hierbabuena fresca.",
-          alergenos: [], revisar: true
+          alergenos: [], revisar: true,
+          webp: true, alt: "Vaso de té marroquí con hojas de hierbabuena sobre un tapete bordado y bandeja plateada"
         },
         {
           id: "te-tetera", nombre: "Té marroquí (tetera)", precio: 4.50, pendiente: true,
@@ -191,12 +263,28 @@ window.CARTA = {
           alergenos: [], revisar: true
         },
         {
-          id: "cafe", nombre: "Café", precio: 1.60, pendiente: true,
+          id: "cafe", nombre: "Café solo", precio: 1.60, pendiente: true,
           alergenos: [], revisar: true
         },
         {
-          id: "zumo-naranja", nombre: "Zumo de naranja natural", precio: 3.00, pendiente: true,
-          alergenos: [], revisar: true
+          id: "cafe-con-leche", nombre: "Café con leche", precio: 1.90,
+          alergenos: ["lacteos"], revisar: true,
+          webp: true, alt: "Café con leche espolvoreado con cacao en una taza de cristal sobre un plato negro"
+        },
+        {
+          id: "zumo-naranja", nombre: "Zumo de naranja", precio: 4.80,
+          alergenos: [], revisar: true,
+          webp: true, alt: "Zumo de naranja natural en copa alta con pajita y una rodaja de naranja"
+        },
+        {
+          id: "batido-fruta-dragon", nombre: "Batido de fruta del dragón", precio: 5.00,
+          alergenos: ["lacteos"], revisar: true,
+          webp: true, alt: "Batido de fruta del dragón, de color fucsia, en copa alta con pajita"
+        },
+        {
+          id: "batido-proteinas-chocolate", nombre: "Batido de proteínas de chocolate", precio: 6.80,
+          alergenos: ["lacteos"], revisar: true,
+          webp: true, alt: "Batido de proteínas de chocolate en copa alta con pajita"
         }
       ]
     }
