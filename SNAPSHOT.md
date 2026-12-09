@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-03 · Fase: **rediseño visual (móvil y ordenador) + microinteracciones**, pendiente de revisión y push de Adam.
+Fecha: 2026-12-09 · Fase: **en espera de la sesión de fotos** (encargo en `BACKLOG.md`). Rediseño visual (2026-12-03) y `fotos.html` hechos, pendientes de revisión y push de Adam.
 
 ## Archivos
 | Archivo | Qué hace |
@@ -10,10 +10,11 @@ Fecha: 2026-12-03 · Fase: **rediseño visual (móvil y ordenador) + microintera
 | `js/app.js` | Render: cabecera/barra lateral, ficha de plato, páginas inicio (portada + índice "Nuestra carta" con nº de platos + accesos), sección (genérica por `data-page` = id de sección; `.rejilla-3` si los platos son múltiplo de 3), alérgenos, local, qr. Fundido de fichas con IntersectionObserver (escalonado con `--retraso`; muestra también las anteriores si se saltan). `resumenLocal()` arma el subtítulo de "El local" con los datos que existan. |
 | `css/styles.css` | Tokens en `:root` (colores, sombras, curvas `--ease-out`, `--lateral`, `--ancho-max`, `--radio-ficha`), móvil primero; 600–959 px tableta (2 columnas); ≥ 960 px barra lateral a sangre (fondo pintado en `.marco`), contenido de 1240 px máx., fichas horizontales (1 columna hasta 1279, 2 desde 1280; `.rejilla-3` = 3 verticales); bloque "Movimiento" (fundido, View Transitions, `:active`, hover con ratón); `@media print` y `@page qr` A6. |
 | `index.html` … `qr.html` (9) | `viewport-fit=cover` (safe areas). Plantillas finas: `<head>` con título y descripción, `<body data-page>`, `#app`, `<noscript>` generado, 3 scripts. |
+| `fotos.html` | Herramienta interna para la sesión de fotos (no es página de la carta): `noindex`, no enlazada, no se modifica. Ficha por producto (nombre, precio, sección, tipo de servicio, descripción, variantes, alérgenos, notas internas), guía de tomas por ángulo, fotos en IndexedDB del móvil y descarga en ZIP (`producto_angulo_n.jpg` + `productos.json` + `productos.md`) para descomprimir en `fotos-originales/`. Carga Manrope de Google Fonts y JSZip de cdnjs. |
 | `img/qr.svg` | Generado por `npm run qr` para `https://kasrawiiibit.github.io/jana-carta/`. Si falta (o `config.url` lleva `TU_USUARIO`), `qr.html` muestra "QR pendiente" y no ofrece Imprimir. |
 | `img/README.md` | Lista de fotos esperadas por plato y página. |
-| `scripts/cargar-carta.mjs` | Carga `carta.js`/`iconos.js` con `vm` (lo usan los demás scripts). |
-| `scripts/check.sh` → `check.mjs` | Validación (datos, enlaces, rutas absolutas, colores fuera de `:root`, `<noscript>` sincronizado, `.nojekyll`). `--fotos` lista fotos que faltan. |
+| `scripts/cargar-carta.mjs` | Carga `carta.js`/`iconos.js` con `vm` (lo usan los demás scripts). Exporta `INTERNAS` (`["fotos.html"]`): `.html` de la raíz que no son páginas de la carta. |
+| `scripts/check.sh` → `check.mjs` | Validación (datos, enlaces, rutas absolutas, colores fuera de `:root`, `<noscript>` sincronizado, `.nojekyll`; `INTERNAS` con `noindex` y sin enlaces desde la carta). `--fotos` lista fotos que faltan. |
 | `scripts/fotos-pendientes.sh` | Lista fotos que faltan. |
 | `scripts/sincronizar-noscript.mjs` | `npm run noscript`: reescribe el bloque entre `<!-- noscript:inicio/fin -->`. |
 | `scripts/generar-qr.mjs` | `npm run qr`: `config.url` → `img/qr.svg`, colores leídos de `styles.css`. |

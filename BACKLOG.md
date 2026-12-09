@@ -1,7 +1,11 @@
 # BACKLOG
 
 ## >RESUME HERE
-Rediseño visual hecho (2026-12-03), sin push: ordenador con barra lateral a sangre, portada a pantalla completa y fichas horizontales; móvil con pestañas fijas y tacto nativo; microinteracciones; pulido; arreglos de la segunda opinión. `check.sh` pasa y `npm run capturas -- --salida capturas/despues --todas` da 45/45 sin problemas. Antes/después en `capturas/antes/` y `capturas/despues/` (no se suben).
+**En espera de la sesión de fotos (2026-12-09).** No empezar el encargo de fotos (§ "Encargo: fotos y productos", más abajo) hasta que exista `fotos-originales/` en la raíz con las fotos **y** `productos.json` + `productos.md` dentro. Los genera `fotos.html` (botón "Descargar ZIP"); Adam descomprime el ZIP en `fotos-originales/`. Si al empezar falta cualquiera de los tres, parar y avisar a Adam.
+Las fotos nuevas sustituyen a las de `img/platos/` y van en esa misma carpeta, **no** en `assets/fotos/` (corrige al encargo original).
+Hecho el 2026-12-09: `fotos.html` (herramienta interna, noindex, no enlazada) añadida en el commit "Añadir herramienta interna de fotos"; los scripts la excluyen como página (`INTERNAS` en `scripts/cargar-carta.mjs`). Sin push: Adam lo confirma.
+
+Antes (2026-12-03): rediseño visual hecho (2026-12-03), sin push: ordenador con barra lateral a sangre, portada a pantalla completa y fichas horizontales; móvil con pestañas fijas y tacto nativo; microinteracciones; pulido; arreglos de la segunda opinión. `check.sh` pasa y `npm run capturas -- --salida capturas/despues --todas` da 45/45 sin problemas. Antes/después en `capturas/antes/` y `capturas/despues/` (no se suben).
 Siguiente paso: Adam revisa en el navegador (sobre todo la transición entre páginas, que solo se ve servida por http, no en `file://`) y hace push. Luego, lo de siempre: activar GitHub Pages, probar el QR, confirmar precios y alérgenos con Jana, y pedir fotos reales de fachada, interior y barra.
 Antes (2026-11-30): plan de las fases 1–6 ejecutado; URL definitiva y `img/qr.svg` generados.
 
@@ -196,6 +200,36 @@ Prioridad (P1 = antes de la reunión, P2 = este pase, P3 = si da tiempo):
 
 Lo que ya está bien: tokens de color en `:root` y comprobados por `check.sh`; contraste AA de `--tinta-suave`; foco visible; `aria-current`; skip link; objetivos de 44 px; fotos con `width/height` y `loading="lazy"`; tabla de alérgenos con cabecera fija y nombres girados.
 
+## Encargo: fotos y productos (pendiente, tras la sesión de fotos)
+Encargo de Adam (2026-12-09), con la corrección de carpeta ya aplicada. Entrada: `fotos-originales/` con fotos `producto_angulo_n.jpg` (ángulos: `cenital`, `45`, `frontal`, `detalle`), `productos.json` y `productos.md`.
+
+**Productos**
+- `productos.json` es la fuente de verdad: nombre, precio, sección, descripción, variantes, alérgenos, notas internas y `prefijo_foto` (enlaza cada producto con sus fotos).
+- Copiar `productos.json` y `productos.md` a `docs/` (estos sí se suben).
+- Actualizar `data/carta.js` con nombres, precios, secciones, descripciones, variantes y alérgenos. Los alérgenos se muestran con iconos pequeños y su nombre al lado.
+- Las notas internas NUNCA aparecen en la web (ni en `data/carta.js`, que se publica).
+- Precios en formato español: `3,50 €`.
+- Si un producto de la carta no está en `productos.json`, o al revés: NO borrarlo ni inventarlo; hacer una lista y preguntar a Adam.
+
+**Fotos**
+1. Añadir `fotos-originales/` al `.gitignore` (los originales no se suben).
+2. Abrir y mirar cada foto. Elegir la mejor de cada producto como principal: nítida, bien expuesta y apetecible. Coherencia: cenital para platos y bandejas, frontal para vasos, 45° para cuencos y tazas. Guardar elección y motivo en `fotos-originales/seleccion.md`.
+3. Script reutilizable `scripts/procesar-fotos` (Node con `sharp` o Python con Pillow) que:
+   - corrija la orientación EXIF y quite los metadatos (incluido GPS),
+   - recorte a la proporción de las fichas de la carta (mirar el CSS) con el plato centrado,
+   - aplique una corrección suave e igual para todas (balance de blancos, exposición, contraste), sin filtros ni cambiar el color real de la comida,
+   - exporte WebP calidad ~80 a 600 px y 1200 px de ancho (la grande < 200 KB) **en `img/platos/`**, sustituyendo a las actuales.
+4. En la carta: `srcset` (600/1200), `loading="lazy"`, `width`/`height` y `alt` descriptivo en español.
+5. Producto sin foto: su ficha se ve bien sin ella (marcador de marca). Apuntarlo aquí.
+6. Verificar con Playwright en móvil (390 px) y ordenador (1280 px): todas las fotos cargan, sin errores de consola, peso de página razonable. Capturas revisadas.
+
+**Al terminar**: enseñar el diff y la lista producto → foto elegida; actualizar `CLAUDE.md` (cómo se procesan las fotos: carpeta, script, tamaños), `SNAPSHOT.md` (estructura de `img/platos/` y del script) y este archivo (fotos pendientes o a repetir, `>RESUME HERE` si queda algo a medias). Sin push hasta que Adam lo confirme.
+
+**A decidir al empezar** (consecuencia de usar `img/platos/` con WebP):
+- Nombres dentro de `img/platos/` (propuesta: `<id>-600.webp` y `<id>-1200.webp`) y si se borran los `.jpg` actuales al sustituirlos.
+- Hay que adaptar a la vez: la convención de fotos de `CLAUDE.md`, `foto()` en `js/app.js`, `fotosEsperadas()` en `scripts/check.mjs`, `scripts/fotos-pendientes.sh` e `img/README.md`.
+- `prefijo_foto` es el nombre "slugificado" y puede no coincidir con el `id` del plato: hacer la tabla de correspondencias y preguntar las dudosas.
+
 ## Bugs
 _(ninguno)_
 
@@ -205,7 +239,7 @@ _(ninguno)_
 - Alérgenos estimados por ingredientes en los 19 platos (`revisar: true`): confirmar con cocina. Dudas concretas: mantequilla en msemen/harcha, huevo en baghrir, soja/avellana en la crema de cacao, frutos de cáscara en la granola, sulfitos en el aliño de aceitunas.
 - Texto "Nuestra historia" provisional.
 - Datos del local vacíos: dirección, Maps, teléfono, Instagram, wifi, terraza, horario.
-- Fotos: las 23 pendientes (`sh scripts/fotos-pendientes.sh`, tamaños en `img/README.md`).
+- Fotos de platos: se rehacen todas en la sesión de fotos (ver § "Encargo: fotos y productos"). Del local faltan `fachada`, `interior-2` y `barra` (`sh scripts/fotos-pendientes.sh`).
 
 ## Ideas futuras
 - Versión en catalán e inglés.
