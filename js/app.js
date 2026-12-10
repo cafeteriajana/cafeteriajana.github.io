@@ -53,14 +53,14 @@
   // Foto de un plato: WebP 600/1200 (cuadrada). Solo se llama con platos con foto nueva (p.webp): los demás
   // se pintan como tarjeta de texto (fichaTexto) y ya no hay JPG antiguos.
   // sizes: ficha a todo el ancho en móvil, media columna en tableta y ~360 px en ordenador.
-  var SIZES_FICHA = "(min-width: 960px) 360px, (min-width: 600px) 50vw, 100vw";
+  var SIZES_FICHA = "(min-width: 960px) 420px, (min-width: 600px) 50vw, 100vw";
   var SIZES_BOTON = "(min-width: 960px) 160px, 120px";
   function fotoPlato(p, alt, extra) {
     extra = extra || {};
     if (!p.webp) return "";
     var base = "img/platos/" + p.id;
     extra.srcset = base + "-600.webp 600w, " + base + "-1200.webp 1200w";
-    extra.ancho = 1200; extra.alto = 1200;
+    extra.ancho = 1200; extra.alto = 960;   // fotos de platos 5:4 (fotos-v1.py)
     return foto(base + "-600.webp", alt, extra);
   }
   function sinFoto(img) {
@@ -119,7 +119,8 @@
       return { href: s.pagina, id: s.id, texto: s.nav, num: num(i) };
     });
     items.push({ href: "alergenos.html", id: "alergenos", texto: "Alérgenos", aparte: true });
-    items.push({ href: "local.html", id: "local", texto: "El local", aparte: true });
+    // "El local" no sale en el menú mientras no haya fotos del local (decisión de la clienta, 2026-12-10).
+    if (!vacio(C.local.fotos)) items.push({ href: "local.html", id: "local", texto: "El local", aparte: true });
     return items;
   }
   function cabecera() {
@@ -265,7 +266,8 @@
       '<ul class="secciones">' + botones + "</ul></section>" +
       '<div class="destacados">' +
         '<a class="destacado" href="alergenos.html"><span>Alérgenos<small>Filtra lo que no puedes tomar</small></span>' + I.ui("flecha") + "</a>" +
-        '<a class="destacado" href="local.html"><span>El local<small>' + esc(resumenLocal()) + "</small></span>" + I.ui("flecha") + "</a>" +
+        (vacio(C.local.fotos) ? "" :   // sin fotos del local, "El local" no se enseña (como en el menú)
+          '<a class="destacado" href="local.html"><span>El local<small>' + esc(resumenLocal()) + "</small></span>" + I.ui("flecha") + "</a>") +
       "</div>"
     );
     avisosConsola();

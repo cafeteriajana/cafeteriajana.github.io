@@ -94,8 +94,9 @@ async function recortar(f) {
     const iw = Math.floor(w * Math.cos(a) - h * Math.sin(a)), ih = Math.floor(h * Math.cos(a) - w * Math.sin(a));
     buf = await sinPerdida(sharp(buf).extract({ left: Math.floor((m.width - iw) / 2), top: Math.floor((m.height - ih) / 2), width: iw, height: ih }));
   }
-  // 3) recorte cuadrado
+  // 3) recorte cuadrado (con --estilo auto, la foto ya viene encuadrada por fotos-v1.py: entera, 5:4)
   const { width: w, height: h } = await sharp(buf).metadata();
+  if (estilo === "auto") return { buf, recorte: { left: 0, top: 0, width: w, height: h } };
   const { x, y, zoom } = f.recorte;
   const lado = Math.min(Math.round(Math.min(w, h) / Math.max(1, zoom)), w, h);
   const left = Math.min(Math.max(0, Math.round(w * x - lado / 2)), w - lado);
@@ -116,11 +117,12 @@ const corregir = (img) => {
 // Calidad 80 y se baja de 5 en 5 hasta 65 si la de 1200 pasa de MAX_KB. Si aún pasa (fotos con mucha veta
 // de madera o ruido del móvil), plan B: filtro de mediana 3 px sobre la foto original (≈1 px a 1200, no se
 // aprecia) y reducción con "mitchell", que realza menos el grano que "lanczos3".
-async function webp(crear, ancho, destino) {
+async function webp(crear, ancho, destino, aspecto = 1) {
+  const alto = Math.round(ancho * aspecto);
   const intentos = [80, 75, 70, 65].map((q) => ({ q })).concat([80, 75, 70].map((q) => ({ q, suave: true })));
   let out, i;
   for (i of intentos) {
-    const img = i.suave ? crear().median(3).resize(ancho, ancho, { kernel: "mitchell" }) : crear().resize(ancho, ancho);
+    const img = i.suave ? crear().median(3).resize(ancho, alto, { kernel: "mitchell" }) : crear().resize(ancho, alto);
     out = await img.webp({ quality: i.q, effort: 6 }).toBuffer();
     if (ancho < 1200 || out.length < MAX_KB * 1024) break;
   }
@@ -155,7 +157,7 @@ for (const id of ids) {
     }
     const res = [];
     const color = estilo ? (img) => img : corregir; // el estilo de la mezcla ya lleva su color
-    for (const t of TAMANOS) res.push(await webp(() => color(sharp(buf).extract(recorte)), t, path.join(destino, `${id}-${t}.webp`)));
+    for (const t of TAMANOS) res.push(await webp(() => color(sharp(buf).extract(recorte)), t, path.join(destino, `${id}-${t}.webp`), recorte.height / recorte.width));
     console.log(`✓ ${id} (${p.origen}, ${p.fuente}${p.estado ? ", " + p.estado : ""}): ${res.join(" · ")}`);
   } catch (e) {
     errores++;

@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-10 · Fase: **diseño limpio y bebidas** en la rama `opciones` (desde `retoque`; sin merge ni push hasta el OK de Adam): precios sin sello (Bebas Neue, a elegir frente a Anton en `/estilos/precios/`); Affogato fuera y Café con leche sin foto; Batido cremoso junto al té; IMG_9103 en tres fichas (Dragón rojo, Zumo, Proteínas); opciones como etiquetas; fotos aprobadas de `retocadas/` tal cual; Tortitas 4,90 €. Rama `fotos-nuevas` borrada. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-10 · Fase: **fotos grandes con su fondo** en la rama `opciones` (sin merge ni push hasta el OK de Adam): platos con la foto original y su fondo (sin recorte ni madera D), encuadre 5:4 con el producto al 85 % del ancho o 94 % del alto (`scripts/medir-ocupacion.mjs`); fichas con la foto arriba a todo el ancho; portadas 5:4; "El local" oculto sin fotos del local. Antes: precios sin sello (Bebas Neue/Anton por elegir), Café con leche sin foto, Batido cremoso junto al té, IMG_9103 en tres fichas. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |

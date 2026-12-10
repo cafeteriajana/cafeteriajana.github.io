@@ -1,6 +1,13 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Fotos grandes y con su fondo (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
+- Regla nueva: platos con la foto ORIGINAL y su fondo real (sin recorte ni madera D); solo encuadre, tamaño y LUT (no en `retocadas/`). Bebidas en blanco.
+- Encuadre 5:4 (el del arco): producto al 85 % del ancho o 94 % del alto. Medido en capturas con `scripts/medir-ocupacion.mjs` (390/768/1280/1440): todos ≥ 75 % por ancho o por alto.
+- Fichas: foto arriba a todo el ancho también en ordenador; portadas 5:4. "El local" oculto (menú y portada) hasta que haya fotos del local.
+- **Avisar a Adam / repetir foto si se quiere entera**: Huevos a la sartén (la bandeja casi llena la foto: en 5:4 se cortan ~4 % arriba y abajo), Tostada tomate y huevo (~1 % por los lados), Magdalenas integrales (ya cortada en la original aprobada). Bikini, Pastela y Tostada: la curva del arco roza la esquina de la bandeja arriba.
+- Vasos altos (zumo, dragón rojo, proteínas, zah zah) y té: llenan el 94 % del alto; el ancho (28-75 %) no puede subir sin cortar el vaso.
+
 **Diseño limpio y bebidas (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
 - Precios sin sello: texto a la derecha del nombre en todas las fichas, letra Bebas Neue. **Adam elige entre Bebas Neue y Anton** (`/estilos/precios/`).
 - Affogato fuera; Café con leche 1,90 € sin foto en su lugar (lista de calientes). Batido cremoso (IMG_9098) junto al té en «calientes»; el bloque «Batidos cremosos» desaparece.

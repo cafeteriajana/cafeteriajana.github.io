@@ -115,15 +115,20 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 .separador span { flex: 1; height: 1px; background: var(--dorado); }
 
 /* ---------- Fichas ---------- */
-.rejilla { display: grid; gap: 2.25rem; grid-template-columns: 1fr; }
+/* Ficha: foto 5:4 arriba a todo el ancho de la tarjeta (las fotos de platos se exportan 5:4: el arco las enseña
+   enteras) y el texto debajo. Igual en móvil y en ordenador; las fichas no se estiran (sin hueco bajo el texto). */
+.rejilla { display: grid; gap: 2.25rem; grid-template-columns: 1fr; align-items: start; }
 
 .ficha {
   background: var(--papel);
   border-radius: var(--radio-ficha);
-  padding: .75rem .75rem 1.5rem;
+  padding: 0 0 1.5rem;
   box-shadow: var(--sombra-ficha);
+  overflow: hidden;
 }
 .ficha-foto { position: relative; margin: 0 0 1.25rem; }
+.ficha > .ficha-cuerpo { padding: 0 1.5rem; }
+.ficha.ficha-texto > .ficha-cuerpo { padding: 0; }
 .foto, .foto-vacia {
   width: 100%; aspect-ratio: 5 / 4; height: auto;
   border-radius: var(--radio-arco);
@@ -183,7 +188,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 /* Platos aún sin foto de la sesión: tarjeta de texto, precio junto al nombre (sin hueco de foto) */
 .rejilla-texto { display: grid; gap: 1rem; grid-template-columns: 1fr; }
 .rejilla-texto.tras-fotos { margin-top: 2.25rem; }
-.ficha-texto { padding: 1.35rem .75rem 1.5rem; }
+.ficha-texto { padding: 1.35rem 1.5rem 1.5rem; }
 .ficha-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .ficha-texto h2 { padding-right: 0; margin-bottom: .45rem; }
 /* Precio en texto (sin sello ni caja), misma letra y alineación en fichas, tarjetas y lista */
@@ -221,7 +226,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 .bloque-pie span:last-child:not(:first-child) { font-style: italic; }
 
 /* Portada de sección sin ningún plato con foto: arco de marca con el número de la sección */
-.boton-seccion-foto.sin-foto { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; background: var(--crema); }
+.boton-seccion-foto.sin-foto { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 4; background: var(--crema); }
 .boton-seccion-foto.sin-foto .arco { position: absolute; inset: 0; width: 100%; height: 100%; }
 .boton-seccion-foto.sin-foto span { position: relative; padding-top: 18%; font-family: var(--f-titulo); font-style: italic; font-size: 1.7rem; color: var(--tinta-suave); }
 
@@ -233,12 +238,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   .secciones > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .destacados { grid-template-columns: 1fr 1fr; }
   .hero-foto { max-width: 34rem; margin-inline: auto; }
-  .hero .hero-foto .foto, .hero .hero-foto .foto-vacia { aspect-ratio: 4 / 3.6; }
-  /* Sección de 3 platos: la tercera ficha ocupa la fila, en horizontal */
-  .rejilla > .ficha:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); align-items: start; }
-  .rejilla > .ficha:last-child:nth-child(odd) .ficha-foto { margin: 0; }
-  .rejilla > .ficha:last-child:nth-child(odd) .ficha-foto .foto, .rejilla > .ficha:last-child:nth-child(odd) .ficha-foto .foto-vacia { aspect-ratio: 4 / 4.2; }
-  .rejilla > .ficha:last-child:nth-child(odd) .ficha-cuerpo { padding: 1.5rem .5rem 0 1.75rem; }
+  .hero .hero-foto .foto, .hero .hero-foto .foto-vacia { aspect-ratio: 5 / 4; }
   .secciones > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
@@ -295,7 +295,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 
 /* ---------- Inicio ---------- */
 .hero { margin-bottom: 3rem; }
-.hero .foto, .hero .foto-vacia { aspect-ratio: 4 / 4.4; }
+.hero .foto, .hero .foto-vacia { aspect-ratio: 5 / 4;   /* fotos de platos 5:4: se ven enteras */ }
 .hero-texto { text-align: center; }
 .hero h1 { font-family: var(--f-logo); font-weight: 400; font-size: clamp(5rem, 26vw, 9rem); line-height: .9; padding-top: .1em; }
 .hero-lema { font-family: var(--f-titulo); font-style: italic; font-size: 1.4rem; color: var(--tinta-suave); margin-top: 1.25rem; }
@@ -311,7 +311,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   background: var(--papel); border-radius: var(--radio-ficha); box-shadow: var(--sombra-ficha);
 }
 .boton-seccion-foto { display: block; overflow: hidden; border-radius: var(--radio-arco); }
-.boton-seccion .foto, .boton-seccion .foto-vacia { aspect-ratio: 4 / 5; }
+.boton-seccion .foto, .boton-seccion .foto-vacia { aspect-ratio: 5 / 4; }
 .boton-seccion .foto-vacia { padding: .5rem; }
 .boton-seccion .foto-vacia span { font-size: .8rem; }
 .boton-seccion-texto { display: flex; flex-direction: column; min-width: 0; }
@@ -499,22 +499,9 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   .titular-seccion h1 { margin-bottom: 0; }
   .titular-seccion .titular-intro { font-size: 1.05rem; max-width: 26rem; justify-self: end; padding-bottom: .6rem; }
 
-  /* Fichas horizontales: foto en arco a la izquierda, texto a la derecha */
-  .rejilla { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .ficha {
-    display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
-    padding: .85rem; align-items: start;
-  }
-  .ficha-foto { margin: 0; }
-  .ficha-foto .foto, .ficha-foto .foto-vacia { aspect-ratio: 4 / 4.6; height: auto; }
-  .ficha-cuerpo { padding: 1.75rem .5rem 1rem 3.25rem; }
+  /* Fichas: foto arriba a todo el ancho, dos columnas (tres en secciones de 3 platos con pantalla ancha) */
+  .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
   .ficha h2 { font-size: 1.75rem; }
-
-  /* Secciones de 3 platos: fichas verticales en 3 columnas cuando hay sitio */
-  .rejilla-3 .ficha { display: block; padding: .75rem .75rem 1.5rem; }
-  .rejilla-3 .ficha-foto { margin-bottom: 1.25rem; }
-  .rejilla-3 .ficha-foto .foto, .rejilla-3 .ficha-foto .foto-vacia { aspect-ratio: 4 / 4.2; height: auto; }
-  .rejilla-3 .ficha-cuerpo { padding: 0 .75rem; }
 
   /* Lista de precios de los bloques: dos columnas con raya central */
   .bloque + .bloque { margin-top: 4rem; }
@@ -531,7 +518,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   .ficha.ficha-texto { display: block; padding: 1.6rem 1.75rem 1.75rem; }
   .ficha-texto .ficha-cuerpo { padding: 0; }
   .ficha-texto h2 { font-size: 1.6rem; }
-  .boton-seccion-foto.sin-foto { aspect-ratio: 3 / 4; background: var(--papel); }
+  .boton-seccion-foto.sin-foto { aspect-ratio: 5 / 4; background: var(--papel); }
   .boton-seccion-foto.sin-foto span { font-size: 2.6rem; }
 
   /* Portada: primera pantalla entera, logo enorme y arco alto con la foto del local */
@@ -544,13 +531,13 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   .hero-lema { font-size: clamp(1.5rem, 1.8vw, 2rem); margin-top: 1.75rem; }
   .hero-acciones { justify-content: flex-start; margin-top: 2.5rem; }
   .hero-foto { margin: 0; justify-self: end; width: 100%; max-width: 44rem; }
-  .hero .foto, .hero .foto-vacia { aspect-ratio: 3 / 4; max-height: min(calc(100vh - 10rem), 50rem); width: 100%; object-fit: cover; }
+  .hero .foto, .hero .foto-vacia { aspect-ratio: 5 / 4; max-height: min(calc(100vh - 10rem), 50rem); width: 100%; object-fit: cover; }
 
   .indice-titulo { font-size: clamp(2.8rem, 3.6vw, 3.8rem); margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--dorado); }
   /* 4 columnas: con 7 secciones quedan 4 + 3, sin una sola suelta */
   .secciones { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem clamp(1rem, 1.8vw, 2rem); }
   .boton-seccion { display: flex; flex-direction: column; align-items: stretch; gap: 0; height: 100%; padding: 0; background: none; box-shadow: none; border-radius: 0; }
-  .boton-seccion .foto, .boton-seccion .foto-vacia { aspect-ratio: 3 / 4; }
+  .boton-seccion .foto, .boton-seccion .foto-vacia { aspect-ratio: 5 / 4; }
   .boton-seccion-texto { padding: 1rem .15rem 0; }
   .boton-seccion-titulo { font-size: clamp(1.35rem, 1.6vw, 1.7rem); margin-top: .15rem; }
   .boton-seccion-flecha { display: none; }
@@ -560,17 +547,10 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   .galeria { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 }
 
-/* Pantalla ancha: dos columnas de fichas horizontales; tres verticales si la sección tiene 3 platos */
-@media (min-width: 1280px) {
-  .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+/* Pantalla ancha: tres columnas si la sección tiene 3 platos (desde 1440: antes, la foto queda pequeña) */
+@media (min-width: 1440px) {
   .rejilla-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (min-width: 960px) and (max-width: 1279px) {
-  .ficha, .rejilla-3 .ficha { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
-  .rejilla-3 .ficha { display: grid; padding: .85rem; }
-  .rejilla-3 .ficha-foto { margin: 0; }
-  .rejilla-3 .ficha-foto .foto, .rejilla-3 .ficha-foto .foto-vacia { aspect-ratio: 4 / 4.6; height: auto; }
-  .rejilla-3 .ficha-cuerpo { padding: 1.25rem 1rem 1rem 3.25rem; }
+  .rejilla-3 .ficha h2 { font-size: 1.6rem; }
 }
 
 @page { margin: 12mm; }

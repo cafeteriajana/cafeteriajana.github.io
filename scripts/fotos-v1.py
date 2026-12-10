@@ -48,7 +48,7 @@ BLANCO = np.array([252, 251, 249], np.float32) / 255
 
 # id: foto, estilo (D | blanco), mascara (modelo), zona (bandeja con GrabCut), blanco/casco (retoques de máscara),
 # enderezar ("auto" = eje largo de la bandeja en horizontal), corte (prioriza el tamaño), cenital (bebida vista desde arriba),
-# aprobada (foto de retocadas/: sin LUT ni ganancia ni enfoque), estilo "tal-cual" (sin madera ni blanco: recorte),
+# giro (grados, solo cenitales verticales: así caben apaisadas sin cortar el plato), aprobada (foto de retocadas/: sin LUT ni ganancia ni enfoque), estilo "tal-cual" (sin madera ni blanco: recorte),
 # quitar (cajas del fondo que salen de la máscara: otro plato, pared; nunca comida ni el plato del producto)
 DECISIONES = {
     # Foto principal: la de 45° o frontal; la cenital solo si no hay otra o si la de 45° sale cortada o es peor.
@@ -63,7 +63,7 @@ DECISIONES = {
                    "alt": "Magdalena casera con trocitos de nuez en su cápsula dorada, en un plato blanco"},
     # A = aprobada: foto de fotos-originales/retocadas/ aprobada por Adam y la clienta; se usa tal cual (sin LUT, sin
     # ganancia ni enfoque): solo recorte, tamaño y fondo.
-    "magdalenas-integrales": {"foto": "retocadas/IMG_9105.jpg", "aprobada": True, "estilo": "tal-cual", "modelo": "birefnet",
+    "magdalenas-integrales": {"foto": "retocadas/IMG_9105.jpg", "aprobada": True, "giro": 90, "estilo": "tal-cual", "modelo": "birefnet",
                               "alt": "Cuatro magdalenas integrales con semillas de girasol, calabaza y sésamo en una bandeja de madera"},
     # Tortitas: el plato sale cortado en la foto; tal cual (decisión de Adam), sin madera.
     "tortitas-pistacho": {"foto": "nuevas/tortitas-pistacho.jpg", "modelo": "u2net", "estilo": "tal-cual", "aprobada": True,
@@ -76,9 +76,9 @@ DECISIONES = {
     "bocadillo": {"foto": "bocadillo_cenital_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True},
     "bikini": {"foto": "bikini_cenital_1.jpg", "bandeja": True},
     "pastela-brewat": {"foto": "pastela-y-brewat_cenital_1.jpg", "bandeja": True},
-    "huevos-sarten": {"foto": "retocadas/IMG_9107.jpg", "aprobada": True, "modelo": "birefnet"},
-    "tostada-tomate-huevo": {"foto": "retocadas/IMG_9106.jpg", "aprobada": True, "modelo": "birefnet", "casco": True},
-    "yogur-granola": {"foto": "bowl-jana_45_1.jpg", "modelo": "u2net", "casco": True,
+    "huevos-sarten": {"foto": "retocadas/IMG_9107.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet"},
+    "tostada-tomate-huevo": {"foto": "retocadas/IMG_9106.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet", "casco": True},
+    "yogur-granola": {"foto": "bowl-jana_45_1.jpg", "giro": 90, "modelo": "u2net", "casco": True,
                       "alt": "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"},
     # bebidas: fondo blanco
     "te-marroqui": {"foto": "retocadas/IMG_9101.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
@@ -98,7 +98,11 @@ DECISIONES = {
     # retocadas/IMG_9099 (café): no se usa (decisión de Adam).
 }
 REFERENCIA = "ftor"
-OCUPACION = 0.587          # medida en ftor-desayuno-marroqui_cenital_2.jpg (entrega v1)
+OCUPACION = 0.587          # medida en ftor-desayuno-marroqui_cenital_2.jpg (entrega v1; ya no se usa)
+# Encuadre (2026-12-10): fotos 5:4, el arco las enseña enteras. El producto llena el 85 % del ancho o el 94 % del alto
+# (lo que llegue antes), centrado y sin cortar. Platos: foto original con su fondo; bebidas: fondo blanco.
+ASPECTO = 0.8
+OBJ_ANCHO, OBJ_ALTO = 0.85, 0.94
 
 
 def mascara(d, img):
@@ -120,11 +124,11 @@ def mascara(d, img):
 def _mascara(d, img):
     trabajo = pr.a_largo(img, pr.LARGO_TRABAJO)
     if d.get("bandeja"):     # bandeja de madera o plato negro: comida (BiRefNet) + bandeja (GrabCut)
-        comida = np.asarray(pr.mascara(d["foto"], 0, trabajo, {"modelo": "birefnet"}, {}).resize(img.size, Image.BILINEAR)) > 128
+        comida = np.asarray(pr.mascara(d["foto"], d.get("giro", 0), trabajo, {"modelo": "birefnet"}, {}).resize(img.size, Image.BILINEAR)) > 128
         zona = comida | fa.bandeja_grabcut(img, comida)
         zona = ndimage.binary_erosion(zona, iterations=2)
         return Image.fromarray(zona.astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(1.5))
-    m = pr.mascara(d["foto"], 0, trabajo, {"modelo": d["modelo"], "blanco": d.get("blanco"), "casco": d.get("casco")}, {})
+    m = pr.mascara(d["foto"], d.get("giro", 0), trabajo, {"modelo": d["modelo"], "blanco": d.get("blanco"), "casco": d.get("casco")}, {})
     if d.get("estilo") == "blanco":
         m = alfa_bebida(d, img.size)
     return m.resize(img.size, Image.BILINEAR)
@@ -255,7 +259,7 @@ def preparar(d):
         g = pm.ganancia(arr, zona, fuerza=0.6 if d.get("estilo") == "blanco" else 0.7)
         img = retoque.aplicar(pe.a_img(np.clip(arr * g, 0, 1)))
     giro = 0.0
-    if d.get("enderezar") == "auto":
+    if d.get("enderezar") == "auto" and d.get("estilo") == "blanco":   # platos: nunca (el giro dejaría esquinas sin foto)
         giro = angulo(m)
         img = img.rotate(giro, Image.BICUBIC, expand=True, fillcolor=(128, 128, 128))
         m = m.rotate(giro, Image.BILINEAR, expand=True, fillcolor=0)
@@ -274,28 +278,41 @@ def main():
     for id_, d in DECISIONES.items():
         if solo and id_ not in solo:
             continue
-        img, m, b, giro = preparar(d)
-        if d.get("estilo") == "tal-cual":   # sin madera ni blanco: el cuadrado más grande de la foto, centrado en el producto
-            lado = min(img.size)
-            cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-            X = int(min(max(round(cx - lado / 2), 0), img.width - lado)); Y = int(min(max(round(cy - lado / 2), 0), img.height - lado))
-            img.crop((X, Y, X + lado, Y + lado)).resize((LADO_FINAL, LADO_FINAL), Image.LANCZOS).save(SALIDA / f"{id_}.jpg", quality=92)
-            informe[id_] = {**d, "estado": "ok", "estilo": "tal cual"}
-            print(f"✓ {id_}: tal cual (recorte de la foto)", flush=True)
-            continue
-        bebida = d.get("estilo") == "blanco"
-        lado = lado_para(b, ocupacion, d.get("ancho", ancho), MARGEN_BEBIDA if bebida else MARGEN_MIN, d.get("corte", False))
-        lz, mz = recorte(img, m, b, lado)
-        enf = not d.get("aprobada")
-        final = estilo_blanco(lz, mz, d.get("cenital"), d.get("pie", False), enf) if bebida else estilo_d(lz, mz, enf)
-        final.resize((LADO_FINAL, LADO_FINAL), Image.LANCZOS).save(SALIDA / f"{id_}.jpg", quality=92)
+        img, m, b, _ = preparar(d)
         x0, y0, x1, y1 = b
-        occ = np.sqrt((x1 - x0) * (y1 - y0)) / lado
+        pw, ph = x1 - x0, y1 - y0
+        bebida = d.get("estilo") == "blanco"
         toca = bool(x0 <= 3 or y0 <= 3 or x1 >= img.width - 3 or y1 >= img.height - 3)
-        informe[id_] = {**d, "estado": "ok", "ocupacion": round(float(occ), 3), "enderezado": round(giro, 1),
-                        "toca_borde_foto": toca, "estilo": "blanco" if bebida else "D"}
-        print(f"✓ {id_}: {'blanco' if bebida else 'D'} · ocupa {occ:.3f}" + (f" · enderezado {giro:.1f}°" if giro else "") +
-              (" · el plato toca el borde de la foto" if toca else ""), flush=True)
+        avisos = ["el producto toca el borde de la foto original"] if toca else []
+        # Encuadre 5:4 (lo que enseña el arco): el producto llena OBJ_ANCHO del ancho o OBJ_ALTO del alto.
+        cw = max(pw / OBJ_ANCHO, ph / (OBJ_ALTO * ASPECTO))
+        if bebida:   # fondo blanco: el lienzo puede ser mayor que la foto (el fondo se sustituye)
+            lado = int(np.ceil(cw))
+            lz, mz = recorte(img, m, b, lado)
+            cuadro = estilo_blanco(lz, mz, d.get("cenital"), d.get("pie", False), not d.get("aprobada"))
+            alto = round(lado * ASPECTO)
+            final = cuadro.crop((0, (lado - alto) // 2, lado, (lado - alto) // 2 + alto))
+            X, Y, cw, ch = 0, 0, lado, alto
+            rel = [0.5 - pw / 2 / lado, 0.5 - ph / 2 / alto, 0.5 + pw / 2 / lado, 0.5 + ph / 2 / alto]
+        else:        # plato: la foto ORIGINAL con su fondo real; solo encuadre (nunca fondo inventado)
+            maximo = min(img.width, img.height / ASPECTO)
+            if cw > maximo:
+                cw = maximo
+                avisos.append("no cabe al tamaño objetivo: se usa lo máximo que da la foto")
+            ch = cw * ASPECTO
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            X = min(max(cx - cw / 2, 0), img.width - cw)
+            Y = min(max(cy - ch / 2, 0), img.height - ch)
+            final = img.crop((round(X), round(Y), round(X + cw), round(Y + ch)))
+            rel = [(x0 - X) / cw, (y0 - Y) / ch, (x1 - X) / cw, (y1 - Y) / ch]
+            if abs((rel[0] + rel[2]) / 2 - 0.5) > 0.04 or abs((rel[1] + rel[3]) / 2 - 0.5) > 0.04:
+                avisos.append("descentrado: la foto no da para centrarlo")
+        final.resize((LADO_FINAL, round(LADO_FINAL * ASPECTO)), Image.LANCZOS).save(SALIDA / f"{id_}.jpg", quality=92)
+        ancho_p, alto_p = rel[2] - rel[0], rel[3] - rel[1]
+        informe[id_] = {**d, "estado": "ok", "estilo": "blanco" if bebida else "original", "aspecto": ASPECTO,
+                        "caja_rel": [round(v, 4) for v in rel], "toca_borde_foto": toca, "avisos": avisos}
+        print(f"✓ {id_}: {'blanco' if bebida else 'original'} · ancho {ancho_p:.0%} · alto {alto_p:.0%}" +
+              "".join(f" · {a}" for a in avisos), flush=True)
     f = SALIDA / "decisiones.json"
     previo = json.loads(f.read_text()) if f.exists() and solo else {}
     previo = {k: v for k, v in previo.items() if k in DECISIONES}
