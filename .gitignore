@@ -5,3 +5,4 @@ fotos-originales/
 .venv/
 .venv-iopaint/
 __pycache__/
+.claude/skills/

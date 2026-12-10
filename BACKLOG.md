@@ -2,7 +2,7 @@
 
 ## >RESUME HERE
 **Fotos automáticas aplicadas (2026-12-10), en `main` (fusionada `fotos-auto`); push lo lanza Adam.** `img/platos/` con las fotos de `npm run fotos-auto` (`procesar-fotos --estilo auto`), `alt` nuevos en Mini-pizzas, Magdalenas integrales y Té; Café con leche en D (decidido por Adam). Sello de precio en ordenador abajo a la derecha, fuera de la foto. `check.sh` y capturas 390/1280 (y 1100) revisadas.
-**Después del push**, cuando Adam confirme que se ve bien: borrar los `.jpg` que ya no se usan: `img/platos/{brunch-jana,desayuno-beldi,ftor,te-vaso,zumo-naranja}.jpg` (comprobar antes con el script de `cargar-carta.mjs` que siguen sin usarse).
+Publicado y confirmado por Adam; `.jpg` antiguos ya borrados. `.claude/skills/` fuera de git (solo local).
 
 **Pendiente:**
 - Fotos por repetir: **Bikini** (el plato negro toca el borde en las dos fotos; sigue la foto anterior), **Taco francés** (sin foto). **Magdalenas** y **Beldi** en un plato o tabla más corta (ahora salen pequeñas por lo alargado de la bandeja). Tras repetir: copiar a `fotos-originales/`, ajustar `DECISIONES` en `scripts/fotos-auto.py`, `npm run fotos-auto -- --solo <id>` y `node scripts/procesar-fotos.mjs --estilo auto --solo <id>`.
@@ -27,7 +27,7 @@ Sigue pendiente el `seleccion.json` de Adam (bloque de abajo).
 **Prueba de estilos de foto (2026-12-09): hecha; Adam eligió D para platos, A para bebidas.** No tocar la carta hasta entonces. Página: `capturas/estilos/index.html` (no se sube); verla con `npm run servir -- --estilos` → `/estilos/`. Regenerar: `.venv/bin/python scripts/prueba-estilos.py`. Detalle en § "Prueba de estilos de foto".
 
 **Fotos v1 lista para publicar (2026-12-09).** Rama `fotos-v1` fusionada en `main`; push lo lanza Adam. Sesión de fotos INCOMPLETA: 17 platos con WebP nuevo (más el de Bowl Jana preparado, sin usar). Revisión de las 51 fotos en `fotos-originales/revision.md` (no se sube). `check.sh` pasa; capturas 390/1280 y 390/375/1440 sin problemas.
-**Después del push**, cuando Adam confirme que todo se ve bien: borrar los `.jpg` antiguos de `img/platos/` que ya tienen WebP (`ftor`, `desayuno-beldi`, `brunch-jana`, `te-vaso`, `zumo-naranja`).
+Hecho (2026-12-10): `.jpg` antiguos borrados.
 
 **Alérgenos pendientes** (sin publicar; la web dice "Consulta los alérgenos al personal", `alergenosPendientes: true`; confirmar con cocina y poner la lista real): Bocadillo, Bikini, Taco francés, Mini-pizzas, Pastela y brewat, Magdalenas, Magdalenas integrales, Roll de Nutella o pistacho, Bizcocho de chocolate, Zah zah, Café con leche, Batido de fruta del dragón, Batido de proteínas de chocolate. (Los platos que ya estaban en la carta mantienen los suyos, con `revisar: true`.)
 
