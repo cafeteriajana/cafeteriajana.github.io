@@ -1,19 +1,20 @@
 # BACKLOG
 
 ## >RESUME HERE
-**Entrega v1 (2026-12-10), rama `entrega-v1` desde `main`: sin merge ni push hasta el OK de Adam.** Hecho:
+**Entrega v1 (2026-12-10), fusionada en `main` (OK de Adam); push lo lanza Adam.** Hecho:
 - Fotos con el mismo tamaño y centrado que Ftor (`npm run fotos-v1` + `node scripts/procesar-fotos.mjs --estilo auto`). Beldi igualada (los extremos de la bandeja casi enteros); Bikini alejada sobre mesa D; Bizcocho enderezado y centrado; Magdalenas con otra foto (`magdalenas_detalle_1`: una magdalena en plato blanco).
 - Bebidas (té, café con leche, zumo, batidos y Zah zah) recortadas sobre blanco con sombra suave, a la misma altura.
 - Un solo "Té marroquí" (`te-marroqui`, 2,50 €, foto de la tetera); fuera `te-vaso` y `te-tetera`. Fuera "Mini Brunch Jana".
-- Yogur con granola con la foto de Bowl Jana (**ojo**: la foto lleva además un vasito de zumo y plátano con chocolate; Bowl Jana en `productos.json` cuesta 9,00 € y la carta tiene Yogur con granola a 4,00 €: confirmar si es el mismo producto).
+- Yogur con granola: es el producto de la foto "bowl-jana" (confirmado por Adam): 9,00 €, foto de la sesión, nombre "Yogur con granola" (no sale "Bowl Jana" en la carta). **Descripción incompleta**: dice "Yogur, granola y frutos rojos." y la foto lleva además plátano, plátano con chocolate y un vasito de zumo de naranja; no se ha tocado (no se inventa): falta que Adam/Jana den el texto.
 - Sin fotos antiguas ni IA: los 12 platos sin foto salen como tarjeta de texto (precio junto al nombre); portadas de Tostadas y Panes con arco de marca y número. Fotos del local quitadas (galería oculta; la portada usa la foto del Ftor).
 - `check.sh` y capturas 390/1280 revisadas.
 
 **Pendiente:**
-- OK de Adam a la rama `entrega-v1` → merge en `main` y push (lo lanza Adam).
+- `entrega-v1` fusionada en `main` (2026-12-10); push lo lanza Adam.
 - Fotos por hacer: Taco francés, tostadas (4), panes (3), huevos, miel/mermelada/queso, aceitunas, café solo; fotos del local. Al tenerlas: añadir a `DECISIONES` de `scripts/fotos-v1.py`, `npm run fotos-v1 -- --solo <id>`, `node scripts/procesar-fotos.mjs --estilo auto --solo <id>` y `webp: true` + `alt` en el plato.
 - **Alérgenos** sin confirmar (ver lista abajo).
 - **Precios** por confirmar (ver abajo).
+- **Descripción de Yogur con granola**: completarla con lo que sale en la foto (plátano, plátano con chocolate, vasito de zumo) cuando Jana la confirme.
 - **Secciones** Salados y Dulces: confirmar con la dueña.
 
 **Fotos automáticas (2026-12-10), anterior: en `main`.** Sustituidas por las de la entrega v1.
@@ -41,8 +42,8 @@ Hecho (2026-12-10): `.jpg` antiguos borrados.
 
 **Precios por confirmar** (no cambiar hasta que Adam lo diga; mientras, lo que había):
 - Zumo de naranja: `productos.json` dice 4,80 €; la carta sigue a 3,00 € (`pendiente: true`).
-- Bowl Jana (9,00 €) en lugar de Yogur con granola (4,00 €): la carta sigue con Yogur con granola (4,00 €), ahora con la foto de Bowl Jana (entrega v1). Descripción en § "Fotos v1: diferencias".
-- Además siguen orientativos (`pendiente: true`, aprobados el 30/11): tostada de chocolate y plátano, msemen, harcha, baghrir, huevos a la sartén, yogur con granola, miel/mermelada/queso, aceitunas, café solo. (Té marroquí: 2,50 € solo en tetera, decidido por Adam en la entrega v1.)
+- ~~Bowl Jana / Yogur con granola~~: resuelto en la entrega v1: Yogur con granola a 9,00 € con esa foto.
+- Además siguen orientativos (`pendiente: true`, aprobados el 30/11): tostada de chocolate y plátano, msemen, harcha, baghrir, huevos a la sartén, miel/mermelada/queso, aceitunas, café solo. (Té marroquí: 2,50 € solo en tetera, decidido por Adam en la entrega v1.)
 
 **Pendiente de confirmar con la dueña**: las secciones nuevas Salados y Dulces (OK de Adam para esta versión).
 

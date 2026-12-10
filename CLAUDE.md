@@ -31,6 +31,7 @@ Carta web estática para abrir desde el QR de la mesa. Se publica con GitHub Pag
 - Plato: `explica` (qué es, línea en cursiva) va aparte de `descripcion`; `bebida` es texto libre ("té o café" en el Ftor es a propósito).
 - `img/qr.svg` se regenera con `npm run qr` cada vez que cambie `config.url`. Si falta, o la URL lleva `TU_USUARIO`, qr.html muestra "QR pendiente" sin botón Imprimir.
 - Alérgenos dudosos de platos que ya estaban llevan `revisar: true`. Nunca se publican alérgenos estimados: un plato sin alérgenos confirmados lleva `alergenos: []` y `alergenosPendientes: true`, la web dice "Consulta los alérgenos al personal" y el filtro nunca lo marca como apto (`check.sh` falla si lleva alérgenos puestos).
+- Nombres de la carta: "Yogur con granola" es el producto que en la sesión de fotos se llamó "Bowl Jana" (9,00 €; foto `bowl-jana_45_1.jpg`): en la carta nunca sale "Bowl Jana".
 - Precios: los de la sesión de fotos (`fotos-originales/productos.json`) mandan, salvo los que Adam deja "por confirmar" (lista en `BACKLOG.md`): esos se quedan como estaban hasta que lo diga.
 - Campos vacíos (`""`, `null`, `[]`) del local no se muestran.
 - Colores solo desde variables CSS en `:root` de `css/styles.css` (`--crema`, `--papel`, `--chocolate`, `--dorado`, `--tinta-suave` para texto secundario). `check.sh` falla si hay un color fuera de `:root`. Dorado nunca para texto (2,67:1).

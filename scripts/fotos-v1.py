@@ -53,7 +53,7 @@ DECISIONES = {
     "bikini": {"foto": "bikini_cenital_1.jpg", "bandeja": True},
     "pastela-brewat": {"foto": "pastela-y-brewat_cenital_1.jpg", "bandeja": True},
     "yogur-granola": {"foto": "bowl-jana_45_1.jpg", "modelo": "u2net", "casco": True,
-                      "alt": "Bowl de yogur con granola, frutos rojos y plátano en un plato blanco, con un vasito de zumo de naranja"},
+                      "alt": "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"},
     # bebidas: fondo blanco
     "te-marroqui": {"foto": "te-marroqui_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet",
                     "alt": "Tetera plateada de té marroquí con un vaso de té con hierbabuena sobre una bandeja plateada"},

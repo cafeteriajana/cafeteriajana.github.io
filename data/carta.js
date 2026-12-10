@@ -224,10 +224,10 @@ window.CARTA = {
           alergenos: ["huevo"], revisar: true
         },
         {
-          id: "yogur-granola", nombre: "Yogur con granola", precio: 4.00, pendiente: true,
+          id: "yogur-granola", nombre: "Yogur con granola", precio: 9.00,
           descripcion: "Yogur, granola y frutos rojos.",
           alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true,
-          webp: true, alt: "Bowl de yogur con granola, frutos rojos y plátano en un plato blanco, con un vasito de zumo de naranja"
+          webp: true, alt: "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"
         },
         {
           id: "miel-mermelada-queso", nombre: "Miel, mermelada y queso crema", precio: 2.50, pendiente: true,
