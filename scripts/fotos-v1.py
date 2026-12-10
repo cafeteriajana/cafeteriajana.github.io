@@ -59,7 +59,11 @@ DECISIONES = {
     "brunch-jana": {"foto": "aprobadas/brunch-jana.jpg", "aprobada": True, "modelo": "birefnet"},
     "yogur-granola": {"foto": "bowl-jana_45_1.jpg", "giro": 90, "modelo": "u2net", "casco": True,
                       "alt": "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"},
-    "tostada-tomate-huevo": {"foto": "retocadas/IMG_9106.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet", "casco": True},
+    # Tostada tomate y huevo: sin foto hasta que Adam mande la nueva (2026-12-10).
+    # Tostadas: capturas del móvil (aprobadas/<id>.png); <id>-foto.jpg es solo la foto, sin barras ni botones.
+    "tostada-chocolate-platano": {"foto": "aprobadas/tostada-chocolate-platano-foto.jpg", "aprobada": True, "modelo": "birefnet", "alejar": 0.08},
+    "tostada-salmon-aguacate": {"foto": "aprobadas/tostada-salmon-aguacate-foto.jpg", "aprobada": True, "modelo": "birefnet"},
+    "tostada-atun": {"foto": "aprobadas/tostada-atun-foto.jpg", "aprobada": True, "modelo": "birefnet"},
     # Bandeja con muchas magdalenas que sigue fuera de la foto por los lados: se ve un trozo.
     "magdalenas": {"foto": "aprobadas/magdalena.jpg", "aprobada": True, "modelo": "birefnet"},
     "magdalenas-integrales": {"foto": "retocadas/IMG_9105.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet",

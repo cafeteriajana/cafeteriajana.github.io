@@ -1,6 +1,11 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Tostadas con foto y Baghrir fuera (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
+- Fotos nuevas de la clienta (capturas del móvil, recortadas): Chocolate y plátano, Salmón y aguacate, Atún. Tostada tomate y huevo sin foto: **Adam mandará la nueva**.
+- Avisos: Salmón y aguacate no cabe entera en 5:4 (la tostada llena el alto de la foto: ~2 % cortado arriba y abajo); en las tres, la curva del arco tapa un poco las esquinas de arriba de la tostada (las fotos no dan para alejar más).
+- Baghrir eliminado de Panes. Sigue nombrado en lo que incluye el Beldi y en el texto del local: **preguntar a Adam** si se quita también de ahí.
+
 **Copas de IMG_9103 enteras y refrescos con opciones (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
 - Batido de proteínas: la franja anterior cortaba el borde izquierdo de la copa (en la original está entera). Ahora los tres recortes salen de la máscara de la foto entera; ninguna copa está cortada ni tapada en la original. Bebidas al 86 % del alto (pajitas lejos de la curva del arco).
 - Refrescos: opciones Coca-Cola · Coca-Cola Zero · Fanta naranja · Fanta limón · Vichy Catalan · Fuze Tea · Tónica.

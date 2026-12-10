@@ -117,23 +117,25 @@ window.CARTA = {
         {
           id: "tostada-chocolate-platano", nombre: "Chocolate y plátano", precio: 4.50, pendiente: true,
           descripcion: "Crema de cacao, plátano, frutos rojos y nueces.",
-          alergenos: ["gluten", "lacteos", "frutos-cascara"], revisar: true
+          alergenos: ["gluten", "lacteos", "frutos-cascara"], revisar: true,
+          webp: true, alt: "Tostada con crema de cacao, rodajas de plátano, arándanos, nueces y una almendra sobre una tabla de madera"
         },
         {
           id: "tostada-tomate-huevo", nombre: "Tomate y huevo", precio: 6.95,
           descripcion: "Tomate, hojas verdes y huevo a la plancha.",
-          alergenos: ["gluten", "huevo"], revisar: true,
-          webp: true, alt: "Tostada con huevo y semillas en un plato negro, con aceitunas, pepino, ensalada con tomates cherry y rodajas de naranja"
+          alergenos: ["gluten", "huevo"], revisar: true
         },
         {
           id: "tostada-salmon-aguacate", nombre: "Salmón y aguacate", precio: 6.95,
           descripcion: "Aguacate, salmón ahumado y semillas de amapola.",
-          alergenos: ["gluten", "pescado"], revisar: true
+          alergenos: ["gluten", "pescado"], revisar: true,
+          webp: true, alt: "Tostada con queso crema, salmón ahumado, láminas de aguacate y semillas sobre una tabla de madera"
         },
         {
           id: "tostada-atun", nombre: "Atún", precio: 6.95,
           descripcion: "Atún, tomate cherry y brotes verdes.",
-          alergenos: ["gluten", "pescado"], revisar: true
+          alergenos: ["gluten", "pescado"], revisar: true,
+          webp: true, alt: "Tostada con atún, tomates cherry, aceitunas y rúcula sobre una tabla de madera"
         }
       ]
     },
@@ -153,12 +155,6 @@ window.CARTA = {
           explica: "Pan de sémola.",
           descripcion: "Tierno por dentro y tostado por fuera.",
           alergenos: ["gluten", "lacteos"], revisar: true
-        },
-        {
-          id: "baghrir", nombre: "Baghrir", precio: 2.50, pendiente: true,
-          explica: "Crepe de mil agujeros.",
-          descripcion: "Esponjoso, de sémola, para empapar en miel.",
-          alergenos: ["gluten"], revisar: true
         }
       ]
     },
