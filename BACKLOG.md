@@ -1,6 +1,13 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Edición con open source (2026-12-10), rama `prueba-estilos`, sin merge ni push.** Hecho:
+- BiRefNet en local sustituye a rembg en 5 de los 7 platos D (mismas máscaras: son los mismos pesos). Brunch Jana y Bowl Jana se quedan con rembg (BiRefNet pierde la tabla y el plato blanco). BiRefNet_HR no cabe en 16 GB.
+- IOPaint (LaMa) instalado en `.venv-iopaint/`. Para retocar a mano: ver CLAUDE.md; lo retocado va a `fotos-originales/retocadas/`.
+- Ampliar mesa con LaMa: 5 ampliadas (Beldi 45_1 y cenital_1, Roll 45_1 y cenital_1, Magdalenas cenital_1). La mesa que pinta LaMa en franjas grandes queda borrosa, así que solo vale con D, donde se sustituye. **Repetir** (completarlas sería inventar plato o comida): Beldi cenital_2, Bikini cenital_1 y cenital_2 (el plato negro toca el borde), Roll detalle_1, Magdalenas 45_1 (fondo oscuro en el borde; conservador) y cenital_2.
+- Antes/después en `/estilos/revision/antes-despues.html`.
+Sigue pendiente el `seleccion.json` de Adam (bloque de abajo).
+
 **Revisión de fotos (2026-12-09), rama `prueba-estilos`, sin merge ni push: esperar a que Adam elija en la herramienta y pase `seleccion.json`.**
 1. `npm run revision-fotos` (ya hecho; repetir si cambian las fotos): estiliza todas las candidatas (D platos, A cálida bebidas) y calcula el centrado automático.
 2. Adam en el móvil: `npm run servir -- --estilos` → `/estilos/revision/`. Elige foto principal, ajusta el recorte, marca OK / Repetir foto con nota y pulsa Guardar (se descarga y, servida así, se guarda directamente en `fotos-originales/seleccion.json`).

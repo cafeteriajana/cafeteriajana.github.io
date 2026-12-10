@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-09 · Fase: **fotos v1** en `main`; en la rama `prueba-estilos`, **revisión de fotos**: herramienta en `/estilos/revision/` lista; esperando el `seleccion.json` de Adam para generar la carta de prueba. Sesión de fotos incompleta: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-09 · Fase: **fotos v1** en `main`; en la rama `prueba-estilos`, **revisión de fotos** con BiRefNet + IOPaint (LaMa) y página de antes/después; esperando el `seleccion.json` de Adam para generar la carta de prueba. Sesión de fotos incompleta: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |
@@ -18,6 +18,9 @@ Fecha: 2026-12-09 · Fase: **fotos v1** en `main`; en la rama `prueba-estilos`, 
 | `scripts/procesar-fotos.mjs` | `npm run procesar-fotos [-- --solo id,id] [-- --previa <carpeta>] [-- --estilo mezcla --destino <carpeta>]`: foto y recorte de `fotos-originales/seleccion.json` → `centrado-auto.json` → `fotos-seleccion.json`; EXIF → giro → recorte 1:1 → corrección igual para todas (`COLOR`) → WebP q80 1200/600 (< 200 KB; plan B: calidad menor y mediana 3 px). |
 | `scripts/servidor.mjs` | Servidor estático bajo `/jana-carta/` (sin carpetas privadas). Lo usan `capturas.mjs` y `servir.mjs`. Con `estilos`: `/estilos/` → `capturas/estilos/` y `POST /estilos/guardar-seleccion` (valida y escribe solo `fotos-originales/seleccion.json`). |
 | `scripts/preparar-revision.py` | `npm run revision-fotos`: todas las candidatas con el estilo de la mezcla, centrado automático y la herramienta de revisión en `capturas/estilos/revision/`. |
+| `scripts/birefnet.py` | BiRefNet (MIT) en local con PyTorch/MPS: máscara del producto para D. Modelo fijado a un commit. |
+| `scripts/ampliar-mesa.py` | Amplía solo la mesa con IOPaint/LaMa donde el producto no cabe; marca "repetir" si haría falta inventar plato o comida. Salida en `fotos-originales/ampliadas/`. |
+| `.venv-iopaint/` | Entorno aparte para IOPaint (Python 3.11, ignorado en git). |
 | `scripts/revision/` | Fuentes de la herramienta de revisión (`index.tpl`, `revision.js`, `revision.css`). No es página de la carta. |
 | `scripts/carta-prueba.mjs` | `npm run carta-prueba`: copia de la carta en `capturas/estilos/carta-prueba/` con las fotos de la revisión. |
 | `scripts/servir.mjs` | `npm run servir [-- --puerto 8080] [-- --estilos]`: sirve en `0.0.0.0` e imprime la URL para el móvil; `--estilos` añade `capturas/estilos/` en `/estilos/`. |

@@ -66,6 +66,8 @@ const sinPerdida = (img) => img.png({ compressionLevel: 1 }).toBuffer();
 
 async function recortar(f) {
   // Con --estilo mezcla la foto ya viene orientada y girada (preparar-revision.py).
+  // Las ampliadas (mesa ampliada con LaMa) solo valen con --estilo mezcla: en D la mesa inventada se sustituye.
+  if (f.origen.includes(".ampliada.") && !estilo) throw new Error(`${f.origen} es una foto con la mesa ampliada por IA: solo se usa con --estilo mezcla`);
   const src = estilo ? path.join(ORIGEN, "estilo-mezcla", f.origen) : path.join(ORIGEN, f.origen);
   if (!fs.existsSync(src)) throw new Error(`falta ${path.relative(raiz, src)}${estilo ? " (corre .venv/bin/python scripts/preparar-revision.py)" : ""}`);
   // 1) orientación EXIF y giro extra (solo cenitales)

@@ -25,7 +25,9 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps
-from rembg import new_session, remove
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))      # scripts/birefnet.py aunque se cargue desde otro sitio
+import birefnet  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("pm", Path(__file__).with_name("prueba-mezcla.py"))
 pm = importlib.util.module_from_spec(_spec)
@@ -56,6 +58,12 @@ CONFIG_EXTRA = {
     "pastela-brewat": {"modelo": "birefnet-general"},
 }
 MODELO_BEBIDAS = "birefnet-general"                    # el que mejor siguió el vaso de té
+# BiRefNet en local con PyTorch (scripts/birefnet.py) en vez de su versión ONNX dentro de rembg: mismas máscaras
+# (comparadas en los 7 platos D el 2026-12-10). rembg solo queda donde gana: isnet en Brunch Jana y u2net en Bowl Jana
+# (BiRefNet pierde la tabla y el plato blanco).
+NATIVO = {"birefnet-general": "birefnet"}
+RETOCADAS = ORIG / "retocadas"                         # fotos con fondo retocado a mano en IOPaint (mismo nombre)
+AMPLIADAS = ORIG / "ampliadas"                         # mesa ampliada con LaMa (scripts/ampliar-mesa.py): <foto>.ampliada.jpg
 
 
 def nombres_carta():
@@ -67,7 +75,13 @@ def nombres_carta():
 
 
 def abrir(archivo, giro=0):
-    img = ImageOps.exif_transpose(Image.open(ORIG / archivo)).convert("RGB")
+    """La retocada en IOPaint si existe (fotos-originales/retocadas/<archivo>); si no, la original.
+    Las ampliadas (<foto>.ampliada.jpg) están en fotos-originales/ampliadas/ y ya vienen giradas."""
+    if ".ampliada." in archivo:
+        ruta, giro = AMPLIADAS / archivo, 0
+    else:
+        ruta = RETOCADAS / archivo if (RETOCADAS / archivo).exists() else ORIG / archivo
+    img = ImageOps.exif_transpose(Image.open(ruta)).convert("RGB")
     if giro:
         img = img.rotate(-giro, expand=True)                          # sharp gira en sentido horario
     return img
@@ -80,11 +94,17 @@ def a_largo(img, largo):
 
 def mascara(archivo, giro, trabajo, cfg, sesiones):
     """Máscara limpia al tamaño de trabajo; la de rembg se guarda para no repetirla."""
-    cache = MASCARAS / f"{Path(archivo).stem}-g{giro}-{cfg['modelo']}.png"
+    modelo = NATIVO.get(cfg["modelo"], cfg["modelo"])
+    retocada = "-r" if (RETOCADAS / archivo).exists() else ""
+    cache = MASCARAS / f"{Path(archivo).stem}{retocada}-g{giro}-{modelo}.png"
     if cache.exists():
         bruta = Image.open(cache)
+    elif modelo in birefnet.MODELOS:
+        bruta = birefnet.mascara(trabajo, modelo)
+        bruta.save(cache)
     else:
-        s = sesiones.setdefault(cfg["modelo"], new_session(cfg["modelo"]))
+        from rembg import new_session, remove
+        s = sesiones.setdefault(modelo, new_session(modelo))
         bruta = remove(trabajo, session=s, only_mask=True, post_process_mask=True)
         bruta.save(cache)
     extra = pm.mascara_blanco(trabajo) if cfg.get("blanco") else None
@@ -161,9 +181,96 @@ def mini(img, c):
 
 
 def etiqueta(archivo):
-    partes = Path(archivo).stem.split("_")
+    ampliada = ".ampliada" in archivo
+    partes = Path(archivo).stem.replace(".ampliada", "").split("_")
     angulo = {"cenital": "Cenital", "45": "45°", "frontal": "Frontal", "detalle": "Detalle"}.get(partes[-2], partes[-2])
-    return f"{angulo} {partes[-1]}"
+    return f"{angulo} {partes[-1]}" + (" · mesa ampliada" if ampliada else "")
+
+
+# ---------- antes / después (capturas/estilos/revision/antes-despues.html) ----------
+def _vista_mascara(img, m, destino):
+    a = np.asarray(m).astype(np.float32)[..., None] / 255
+    v = Image.fromarray((np.asarray(img).astype(np.float32) * (0.22 + 0.78 * a)).astype(np.uint8))
+    v.thumbnail((560, 560))
+    v.save(destino, quality=80)
+
+
+def _contorno_zona(f_amp, destino):
+    im = Image.open(AMPLIADAS / f_amp).convert("RGB")
+    z = np.asarray(Image.open(AMPLIADAS / f_amp.replace(".ampliada.jpg", ".ampliada-zona.png")).convert("L").resize(im.size)) > 128
+    g = max(3, im.width // 300)
+    borde = (z ^ np.roll(z, g, 0)) | (z ^ np.roll(z, g, 1))
+    a = np.asarray(im).copy()
+    a[borde] = (255, 214, 0)
+    im = Image.fromarray(a)
+    im.thumbnail((560, 560))
+    im.save(destino, quality=80)
+
+
+def antes_despues(sel, nombres):
+    from html import escape as e
+    img_dir = REVISION / "img"
+    filas_m = []
+    for id_, cfg in pm.PLATOS_D.items():
+        archivo, giro = sel[id_]["origen"], sel[id_].get("giro", 0)
+        trabajo = a_largo(abrir(archivo, giro), LARGO_TRABAJO)
+        extra = pm.mascara_blanco(trabajo) if cfg.get("blanco") else None
+        rembg_cfg = {**cfg, "modelo": cfg["modelo"]}
+        nativo = NATIVO.get(cfg["modelo"])
+        if nativo:                                             # antes: rembg (ONNX) · después: BiRefNet en local
+            cache = MASCARAS / f"{Path(archivo).stem}-g{giro}-{cfg['modelo']}.png"
+            antes = pm.limpiar(Image.open(cache), cfg.get("casco"), extra) if cache.exists() else None
+            despues = mascara(archivo, giro, trabajo, cfg, {})
+            iou = None
+            if antes is not None:
+                x, y = np.asarray(antes) > 128, np.asarray(despues) > 128
+                iou = (x & y).sum() / max((x | y).sum(), 1)
+            veredicto = "BiRefNet en local" + (f": igual que con rembg ({iou:.0%} de coincidencia)" if iou is not None else "")
+            textos = ("Antes · rembg " + cfg["modelo"], "Después · BiRefNet (elegido)")
+        else:                                                  # se queda rembg: BiRefNet lo hace peor
+            antes = mascara(archivo, giro, trabajo, {**cfg, "modelo": "birefnet"}, {})
+            despues = mascara(archivo, giro, trabajo, rembg_cfg, {})
+            veredicto = f"Se queda rembg {cfg['modelo']}: BiRefNet pierde la tabla o el plato blanco"
+            textos = ("BiRefNet (descartado)", "rembg " + cfg["modelo"] + " (elegido)")
+        partes = []
+        for clave, m, txt in (("antes", antes, textos[0]), ("despues", despues, textos[1])):
+            if m is None:
+                continue
+            _vista_mascara(trabajo, m, img_dir / f"ad-m-{id_}-{clave}.jpg")
+            partes.append(f'<figure><img src="img/ad-m-{id_}-{clave}.jpg" alt="" loading="lazy"><figcaption>{e(txt)}</figcaption></figure>')
+        filas_m.append(f'<section><h3>{e(nombres.get(id_, "Bowl Jana"))}</h3><p>{e(veredicto)}</p><div class="par">{"".join(partes)}</div></section>')
+
+    informe = json.loads((AMPLIADAS / "informe.json").read_text()) if (AMPLIADAS / "informe.json").exists() else {}
+    filas_a = []
+    for f, i in informe.items():
+        antes = f'<figure><img src="img/mini-{e(f)}" alt="" loading="lazy"><figcaption>Antes · centrado automático</figcaption></figure>'
+        if i["estado"] == "ampliada":
+            amp = i["archivo"]
+            _contorno_zona(amp, img_dir / f"ad-z-{amp}")
+            cuerpo = (antes + f'<figure><img src="img/ad-z-{e(amp)}" alt="" loading="lazy"><figcaption>LaMa: en amarillo lo que rellena la IA</figcaption></figure>'
+                      f'<figure><img src="img/mini-{e(amp)}" alt="" loading="lazy"><figcaption>Después · en la carta (D)</figcaption></figure>')
+            clase = "ok"
+        else:
+            cuerpo, clase = antes, ("repetir" if i["estado"] == "repetir" else "")
+        filas_a.append(f'<section><h3>{e(nombres.get(i["producto"], i["producto"]))} · {e(etiqueta(f))} <span class="marca {clase}">{e(i["estado"])}</span></h3>'
+                       f'<p>{e(i["motivo"])}</p><div class="par">{cuerpo}</div></section>')
+    (REVISION / "antes-despues.html").write_text(f"""<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Antes y después · revisión de fotos</title>
+<link rel="stylesheet" href="revision.css"></head><body>
+<header class="cabecera"><p><a href="./">← Revisión de fotos</a></p><h1>Antes y después</h1>
+<p>1) Recorte del fondo para el estilo D: rembg → BiRefNet. 2) Ampliar solo la mesa con IA (IOPaint, LaMa) donde el producto no cabe.
+Regla: la IA nunca inventa ni cambia comida ni el plato; si haría falta, la foto queda como «repetir».</p></header>
+<main class="antes-despues">
+<h2>1 · Recorte del fondo (máscara del producto)</h2>
+<p class="nota-ad">La parte oscura es lo que se sustituye por la mesa en el estilo D.</p>
+{''.join(filas_m)}
+<h2>2 · Ampliar la mesa (outpainting)</h2>
+<p class="nota-ad">LaMa solo rellena franjas nuevas lejos del producto y la foto queda idéntica fuera de ellas (comprobado píxel a píxel).
+En el estilo D esa mesa rellenada se sustituye además por la mesa buena: en la foto final no queda nada inventado.</p>
+{''.join(filas_a) or '<p>Sin datos: corre .venv/bin/python scripts/ampliar-mesa.py</p>'}
+</main></body></html>
+""")
 
 
 def main():
@@ -180,8 +287,10 @@ def main():
     productos = []
     for id_, cfg_sel in sel.items():
         prefijo = cfg_sel["origen"].split("_")[0]
-        candidatas = sorted(p.name for p in ORIG.glob(prefijo + "_*.jpg"))
         bebida = id_ in pm.BEBIDAS
+        candidatas = sorted(p.name for p in ORIG.glob(prefijo + "_*.jpg"))
+        if not bebida:                                         # solo en D: la mesa que inventa LaMa se sustituye por la mesa buena
+            candidatas += sorted(p.name for p in AMPLIADAS.glob(prefijo + "_*.ampliada.jpg"))
         cfg = {"modelo": MODELO_BEBIDAS} if bebida else (pm.PLATOS_D.get(id_) or CONFIG_EXTRA[id_])
         lista = []
         for archivo in candidatas:
@@ -208,6 +317,7 @@ def main():
     guardada = json.loads(SELECCION.read_text()) if SELECCION.exists() else None
     datos = {"generado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "productos": productos, "seleccion": guardada}
     (REVISION / "datos.js").write_text("window.REVISION = " + json.dumps(datos, ensure_ascii=False) + ";\n")
+    antes_despues(sel, nombres)
     # Fuentes en scripts/revision/ (la plantilla es .tpl para que GitHub Pages no la sirva como página).
     for origen, destino in (("index.tpl", "index.html"), ("revision.js", "revision.js"), ("revision.css", "revision.css")):
         (REVISION / destino).write_text((RAIZ / "scripts" / "revision" / origen).read_text())

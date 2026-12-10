@@ -75,3 +75,14 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid var(--dorado);
 @media (min-width: 700px) {
   .minis { grid-auto-columns: 22%; }
 }
+
+/* antes-despues.html */
+.antes-despues section { background: var(--papel); border-radius: 16px; box-shadow: var(--sombra); padding: 14px; margin: 14px 0; }
+.antes-despues h3 { margin: 0 0 .3rem; font-size: 1.05rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: baseline; }
+.antes-despues p { margin: 0 0 .6rem; color: var(--tinta-suave); font-size: .92rem; }
+.antes-despues .par { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.antes-despues figure { margin: 0; }
+.antes-despues img { width: 100%; height: auto; display: block; border-radius: 10px; }
+.antes-despues figcaption { font-size: .78rem; margin-top: .25rem; color: var(--tinta-suave); }
+.nota-ad { color: var(--tinta-suave); }
+.cabecera a { color: var(--chocolate); }

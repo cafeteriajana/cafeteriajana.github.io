@@ -17,7 +17,8 @@ function validarSeleccion(texto) {
   const productos = {};
   for (const [id, p] of Object.entries(d.productos)) {
     if (!/^[a-z0-9-]{1,60}$/.test(id) || !p || typeof p.foto !== "string" || !/^[\w.-]{1,120}\.jpg$/.test(p.foto)) return null;
-    if (!fs.existsSync(path.join(raiz, "fotos-originales", p.foto))) return null;
+    const carpeta = p.foto.includes(".ampliada.") ? path.join("fotos-originales", "ampliadas") : "fotos-originales";
+    if (!fs.existsSync(path.join(raiz, carpeta, p.foto))) return null;
     const r = p.recorte;
     if (!r || !num(r.x, 0, 1) || !num(r.y, 0, 1) || !num(r.zoom, 1, 3)) return null;
     if (!["", "ok", "repetir"].includes(p.estado) || typeof p.nota !== "string" || p.nota.length > 2000) return null;

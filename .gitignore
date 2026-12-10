@@ -3,4 +3,5 @@ capturas/
 .DS_Store
 fotos-originales/
 .venv/
+.venv-iopaint/
 __pycache__/

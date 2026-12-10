@@ -10,6 +10,7 @@
 <body>
   <header class="cabecera">
     <h1>Revisión de fotos</h1>
+    <p><a href="antes-despues.html">Antes y después: recorte con BiRefNet y mesa ampliada con IA →</a></p>
     <p>Toca una miniatura para elegir la principal. Arrastra la foto grande para moverla y usa − / + para el zoom. Marca cada producto como OK o Repetir foto y pulsa Guardar al final.</p>
   </header>
   <main id="productos"></main>
