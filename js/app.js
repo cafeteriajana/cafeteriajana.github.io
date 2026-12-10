@@ -453,7 +453,7 @@
     marco(
       '<header class="titular titular-seccion"><p class="titular-num" aria-hidden="true">' + num(i) + "</p>" +
       "<h1>" + titulo(sec) + "</h1>" + (vacio(sec.intro) ? "" : '<p class="titular-intro">' + esc(sec.intro) + "</p>") + "</header>" +
-      rejillas(sec.platos)
+      (vacio(sec.bloques) ? rejillas(sec.platos) : bloques(sec))
     );
   }
 
@@ -467,6 +467,35 @@
     if (sin.length) html += '<div class="rejilla-texto' + (con.length ? " tras-fotos" : "") + '">' +
       sin.map(function (p, k) { return fichaTexto(p, con.length + k); }).join("") + "</div>";
     return html;
+  }
+
+  // Sección con bloques (Bebidas): cada bloque con su título, primero las fichas con foto y después
+  // la lista compacta de los que no tienen (nombre a la izquierda, precio a la derecha) y su nota.
+  function bloques(sec) {
+    var n = 0;
+    return sec.bloques.map(function (b) {
+      var platos = sec.platos.filter(function (p) { return p.bloque === b.id; });
+      var con = platos.filter(function (p) { return p.webp; });
+      var sin = platos.filter(function (p) { return !p.webp; });
+      var consultar = sin.some(function (p) { return p.alergenosPendientes; });
+      var html = '<section class="bloque" aria-labelledby="bloque-' + esc(b.id) + '">' +
+        '<h2 class="bloque-titulo" id="bloque-' + esc(b.id) + '">' + titulo(b) + "</h2>";
+      if (con.length) html += '<div class="rejilla' + (con.length % 3 === 0 ? " rejilla-3" : "") + '">' +
+        con.map(function (p) { return ficha(p, n++); }).join("") + "</div>";
+      if (sin.length) html += '<ul class="lista-precios' + (con.length ? " tras-fotos" : "") + '">' + sin.map(linea).join("") + "</ul>";
+      if (!vacio(b.nota) || consultar) html += '<p class="bloque-pie">' +
+        (vacio(b.nota) ? "" : "<span>" + esc(b.nota) + "</span>") +
+        (consultar ? '<span><span aria-hidden="true">* </span>' + esc(CONSULTA) + "</span>" : "") + "</p>";
+      return html + "</section>";
+    }).join("");
+  }
+  // Línea de la lista compacta. Alérgenos sin confirmar: asterisco y la nota al pie del bloque (nunca estimados).
+  function linea(p) {
+    return '<li class="linea" id="' + esc(p.id) + '"><div class="linea-cab"><h3>' + esc(p.nombre) +
+      (p.alergenosPendientes ? '<span class="linea-aviso" aria-hidden="true">*</span><span class="sr"> (' + esc(CONSULTA.toLowerCase()) + ")</span>" : "") +
+      '</h3><p class="linea-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</p></div>" +
+      (vacio(p.descripcion) ? "" : '<p class="linea-desc">' + esc(p.descripcion) + "</p>") +
+      (p.alergenosPendientes ? "" : iconosAlergenos(p.alergenos)) + "</li>";
   }
 
   /* ---------- arranque ---------- */

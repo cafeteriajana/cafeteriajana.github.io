@@ -59,7 +59,7 @@ DECISIONES = {
                     "alt": "Tetera plateada de té marroquí con un vaso de té con hierbabuena sobre una bandeja plateada"},
     "cafe-con-leche": {"foto": "cafe-con-leche_45_1.jpg", "estilo": "blanco", "modelo": "isnet-general-use", "cenital": True},
     "zumo-naranja": {"foto": "zumo-de-naranja_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet", "pie": True},
-    "batido-fruta-dragon": {"foto": "batido-de-fruta-del-dragon_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet", "pie": True},
+    "dragon-rojo": {"foto": "batido-de-fruta-del-dragon_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet", "pie": True},
     "batido-proteinas-chocolate": {"foto": "batido-de-proteinas-de-chocolate_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet", "pie": True},
     "zah-zah": {"foto": "zah-zah_frontal_2.jpg", "estilo": "blanco", "modelo": "birefnet"},
 }

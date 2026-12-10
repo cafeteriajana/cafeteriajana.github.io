@@ -72,6 +72,15 @@ for (const s of CARTA.secciones) {
   if (idsSeccion.has(s.id)) errores.push(`sección repetida: ${s.id}`);
   idsSeccion.add(s.id);
   if (!Array.isArray(s.platos) || !s.platos.length) { errores.push(`sección "${s.id}" sin platos`); continue; }
+  // Bloques (Bebidas): cada plato en un bloque existente y ningún bloque vacío.
+  if (s.bloques !== undefined) {
+    const ids = new Set((s.bloques || []).map((b) => b.id));
+    for (const b of s.bloques || []) {
+      if (!b.id || !b.titulo) errores.push(`sección "${s.id}": bloque sin id o titulo`);
+      if (!s.platos.some((p) => p.bloque === b.id)) errores.push(`sección "${s.id}": bloque "${b.id}" sin platos`);
+    }
+    for (const p of s.platos) if (!ids.has(p.bloque)) errores.push(`plato "${p.id}" (${s.id}): bloque "${p.bloque}" no existe en la sección`);
+  }
   for (const p of s.platos) {
     const donde = `plato "${p.id || p.nombre || "?"}" (${s.id})`;
     if (!p.id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id)) errores.push(`${donde}: id vacío o no está en minúsculas-con-guiones`);
