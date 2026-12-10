@@ -5,7 +5,8 @@
 //      npm run procesar-fotos -- --estilo mezcla --destino <carpeta>
 //      npm run procesar-fotos -- --estilo auto --destino <carpeta>
 //           parte de fotos-originales/auto/<id>.jpg (scripts/fotos-auto.py: foto, encuadre y estilo ya decididos);
-//           los productos "repetir" de auto/decisiones.json no se procesan y se quedan con su foto actual
+//           los productos "repetir" de auto/decisiones.json no se procesan y se quedan con su foto actual.
+//           Procesa los productos de decisiones.json (también los que no están en fotos-seleccion.json).
 //           parte de fotos-originales/estilo-mezcla/ (estilo de la mezcla ya aplicado por preparar-revision.py)
 //           y escribe los WebP en <carpeta> en vez de img/platos/.
 // Qué foto y qué recorte, por orden:
@@ -128,7 +129,9 @@ async function webp(crear, ancho, destino) {
   return `${ancho}px q${i.q}${i.suave ? " (plan B)" : ""} ${kb} KB${ancho >= 1200 && kb >= MAX_KB ? " ⚠ pasa de " + MAX_KB : ""}`;
 }
 
-const ids = [...new Set([...Object.keys(fotos), ...Object.keys(eleccion)])].filter((id) => !solo || solo.includes(id));
+// Con --estilo auto, los productos de auto/decisiones.json (fotos-auto.py o fotos-v1.py); si no, los de la selección.
+const ids = (decisiones ? Object.keys(decisiones) : [...new Set([...Object.keys(fotos), ...Object.keys(eleccion)])])
+  .filter((id) => !solo || solo.includes(id));
 if (previa) fs.mkdirSync(path.resolve(previa), { recursive: true });
 fs.mkdirSync(destino, { recursive: true });
 const repetir = [];

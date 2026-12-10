@@ -50,13 +50,14 @@
       (extra.fallback ? ' data-fallback="' + esc(extra.fallback) + '"' : "") +
       ' onerror="JANA.sinFoto(this)">';
   }
-  // Foto de un plato: WebP 600/1200 (cuadrada) si p.webp; si no, el JPG antiguo.
+  // Foto de un plato: WebP 600/1200 (cuadrada). Solo se llama con platos con foto nueva (p.webp): los demás
+  // se pintan como tarjeta de texto (fichaTexto) y ya no hay JPG antiguos.
   // sizes: ficha a todo el ancho en móvil, media columna en tableta y ~360 px en ordenador.
   var SIZES_FICHA = "(min-width: 960px) 360px, (min-width: 600px) 50vw, 100vw";
   var SIZES_BOTON = "(min-width: 960px) 160px, 120px";
   function fotoPlato(p, alt, extra) {
     extra = extra || {};
-    if (!p.webp) return foto("img/platos/" + p.id + ".jpg", alt, extra);
+    if (!p.webp) return "";
     var base = "img/platos/" + p.id;
     extra.srcset = base + "-600.webp 600w, " + base + "-1200.webp 1200w";
     extra.ancho = 1200; extra.alto = 1200;
@@ -188,22 +189,37 @@
       return '<li title="' + esc(a.nombre) + '">' + I.alergeno(id) + "<span>" + esc(a.nombre) + "</span></li>";
     }).join("") + "</ul>";
   }
+  // Ficha con foto nueva (webp): foto en arco con el sello de precio.
   function ficha(p, i) {
-    var inc = vacio(p.incluye) ? "" :
-      '<div class="incluye"><h3>Incluye</h3><ul>' + p.incluye.map(function (x) {
-        return "<li>" + I.ui("check") + "<span>" + esc(x) + "</span></li>";
-      }).join("") + "</ul></div>";
     return '<article class="ficha" id="' + esc(p.id) + '">' +
       '<figure class="ficha-foto">' + fotoPlato(p, p.alt || p.nombre, { sizes: SIZES_FICHA, marcador: p.nombre }) +
       '<figcaption class="sello">' + I.sello() + '<span class="sello-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</span></figcaption></figure>" +
       '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" +
-      "<h2>" + esc(p.nombre) + "</h2>" +
-      (vacio(p.explica) ? "" : '<p class="ficha-explica">' + esc(p.explica) + "</p>") +
+      "<h2>" + esc(p.nombre) + "</h2>" + cuerpoFicha(p) + "</div></article>";
+  }
+  // Plato aún sin foto de la sesión: tarjeta solo de texto, con el precio junto al nombre (nunca un hueco de foto).
+  function fichaTexto(p, i) {
+    return '<article class="ficha ficha-texto" id="' + esc(p.id) + '">' +
+      '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" +
+      '<div class="ficha-titulo"><h2>' + esc(p.nombre) + "</h2>" +
+      '<p class="ficha-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</p></div>" +
+      cuerpoFicha(p) + "</div></article>";
+  }
+  function cuerpoFicha(p) {
+    var inc = vacio(p.incluye) ? "" :
+      '<div class="incluye"><h3>Incluye</h3><ul>' + p.incluye.map(function (x) {
+        return "<li>" + I.ui("check") + "<span>" + esc(x) + "</span></li>";
+      }).join("") + "</ul></div>";
+    return (vacio(p.explica) ? "" : '<p class="ficha-explica">' + esc(p.explica) + "</p>") +
       (vacio(p.descripcion) ? "" : '<p class="ficha-desc">' + esc(p.descripcion) + "</p>") +
       inc +
       (vacio(p.bebida) ? "" : '<p class="pastilla">' + I.ui("taza") + "Incluye " + esc(p.bebida) + "</p>") +
-      alergenosFicha(p) +
-      "</div></article>";
+      alergenosFicha(p);
+  }
+  // Primer plato de una sección (o de toda la carta) con foto nueva.
+  function platoConFoto(platos) {
+    for (var k = 0; k < platos.length; k++) if (platos[k].webp) return platos[k];
+    return null;
   }
 
   /* ---------- páginas ---------- */
@@ -212,10 +228,13 @@
   PAGINAS.inicio = function () {
     var hoy = horarioHoy();
     var primera = C.secciones[0];
+    // Foto de la portada: un plato de la sesión (las fotos del local aún no existen).
+    var portada = platoConFoto(todosLosPlatos().map(function (x) { return x.plato; }));
     var botones = C.secciones.map(function (s, i) {
-      var p = s.platos[0], n = s.platos.length;
+      var p = platoConFoto(s.platos), n = s.platos.length;
       return '<li><a class="boton-seccion" href="' + s.pagina + '">' +
-        '<span class="boton-seccion-foto">' + (p ? fotoPlato(p, "", { marcador: p.nombre, sizes: SIZES_BOTON }) : "") + "</span>" +
+        (p ? '<span class="boton-seccion-foto">' + fotoPlato(p, "", { marcador: p.nombre, sizes: SIZES_BOTON }) + "</span>"
+           : '<span class="boton-seccion-foto sin-foto" aria-hidden="true">' + I.arco() + "<span>" + num(i) + "</span></span>") +
         '<span class="boton-seccion-texto"><span class="boton-seccion-num" aria-hidden="true">' + num(i) + "</span>" +
         '<span class="boton-seccion-titulo">' + titulo(s) + "</span>" +
         '<span class="boton-seccion-cuenta">' + n + (n === 1 ? " plato" : " platos") + "</span></span>" +
@@ -229,9 +248,9 @@
           (primera ? '<a class="boton" href="' + primera.pagina + '">Ver la carta' + I.ui("flecha") + "</a>" : "") +
           '<a class="boton boton-claro" href="alergenos.html">Alérgenos</a>' +
         "</div></div>" +
-        '<div class="hero-foto">' +
-          foto("img/local/fachada.jpg", "Cafetería " + C.local.nombre, { fallback: "img/local/interior-1.jpg", marcador: "", ansioso: true }) +
-        "</div>" +
+        (portada ? '<div class="hero-foto">' +
+          fotoPlato(portada, portada.alt || portada.nombre, { marcador: "", ansioso: true, sizes: "(min-width: 960px) 44rem, 100vw" }) +
+        "</div>" : "") +
       "</section>" +
       '<section class="indice" aria-labelledby="indice-titulo"><h2 id="indice-titulo" class="indice-titulo">Nuestra <em>carta</em></h2>' +
       '<ul class="secciones">' + botones + "</ul></section>" +
@@ -434,9 +453,20 @@
     marco(
       '<header class="titular titular-seccion"><p class="titular-num" aria-hidden="true">' + num(i) + "</p>" +
       "<h1>" + titulo(sec) + "</h1>" + (vacio(sec.intro) ? "" : '<p class="titular-intro">' + esc(sec.intro) + "</p>") + "</header>" +
-      '<div class="rejilla' + (sec.platos.length % 3 === 0 ? " rejilla-3" : "") + '">' +
-      sec.platos.map(ficha).join("") + "</div>"
+      rejillas(sec.platos)
     );
+  }
+
+  // Platos con foto en la rejilla de fichas; los que aún no tienen foto, después, en tarjetas de texto
+  // (mismo orden relativo; la numeración sigue el orden en pantalla).
+  function rejillas(platos) {
+    var con = platos.filter(function (p) { return p.webp; });
+    var sin = platos.filter(function (p) { return !p.webp; });
+    var html = "";
+    if (con.length) html += '<div class="rejilla' + (con.length % 3 === 0 ? " rejilla-3" : "") + '">' + con.map(ficha).join("") + "</div>";
+    if (sin.length) html += '<div class="rejilla-texto' + (con.length ? " tras-fotos" : "") + '">' +
+      sin.map(function (p, k) { return fichaTexto(p, con.length + k); }).join("") + "</div>";
+    return html;
   }
 
   /* ---------- arranque ---------- */

@@ -1,0 +1,230 @@
+"""Fotos de la entrega v1: el MISMO tamaño y centrado en todas, con Ftor de referencia.
+
+Uso:  .venv/bin/python scripts/fotos-v1.py [--solo id,id]
+Luego: node scripts/procesar-fotos.mjs --estilo auto [--solo id,id]   (WebP 600/1200 en img/platos/)
+
+Tamaño: "ocupación" = raíz del área de la caja del producto (con su plato o bandeja) / lado del cuadrado. Se mide en
+Ftor (OCUPACION) y se aplica a todos; solo se aleja más si el producto, así, no cabe con MARGEN_MIN en la franja
+visible de la ficha (5:4 en móvil, 4:4,6 en ordenador, 3:4 en la portada de sección). Con "corte": True (Beldi) se
+prioriza el tamaño aunque los extremos de la bandeja queden algo cortados en la ficha.
+Platos y dulces: estilo D (producto con su plato o bandeja sobre la mesa común con sombra); como el fondo entero se
+sustituye, alejar o enderezar solo añade mesa común. Bebidas: recortadas (BiRefNet o isnet) sobre fondo blanco con
+una sombra suave debajo, todas a la misma altura.
+REGLA: la IA nunca genera ni cambia comida, platos ni bandejas (solo se recorta y se cambia el fondo).
+Salida: fotos-originales/auto/<id>.jpg (1600 px) y auto/decisiones.json, que es lo que lee procesar-fotos --estilo auto.
+"""
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image, ImageFilter
+from scipy import ndimage
+
+_spec = importlib.util.spec_from_file_location("fa", Path(__file__).with_name("fotos-auto.py"))
+fa = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(fa)
+pr, pm, pe = fa.pr, fa.pm, fa.pm.pe
+
+RAIZ, SALIDA = fa.RAIZ, fa.SALIDA
+LARGO, LADO_FINAL = fa.LARGO, fa.LADO_FINAL
+ALTO_FICHA, ANCHO_FICHA, ANCHO_PORTADA = fa.ALTO_FICHA, fa.ANCHO_FICHA, fa.ANCHO_PORTADA
+MARGEN_MIN = 0.03          # margen mínimo dentro de la franja visible
+MARGEN_BEBIDA = 0.10       # bebidas: margen en la franja visible (las copas altas quedan todas a la misma altura)
+BLANCO = np.array([252, 251, 249], np.float32) / 255
+
+# id: foto, estilo (D | blanco), mascara (modelo), zona (bandeja con GrabCut), blanco/casco (retoques de máscara),
+# enderezar ("auto" = eje largo de la bandeja en horizontal), corte (prioriza el tamaño), cenital (bebida vista desde arriba)
+DECISIONES = {
+    "ftor": {"foto": "ftor-desayuno-marroqui_cenital_2.jpg", "modelo": "birefnet"},
+    "desayuno-beldi": {"foto": "beldi_cenital_1.jpg", "bandeja": True, "corte": True},
+    "brunch-jana": {"foto": "brunch-jana_cenital_1.jpg", "modelo": "isnet-general-use", "casco": True},
+    "magdalenas": {"foto": "magdalenas_detalle_1.jpg", "modelo": "birefnet", "blanco": True,
+                   "alt": "Magdalena casera con trocitos de nuez en su cápsula dorada, en un plato blanco"},
+    "magdalenas-integrales": {"foto": "magdalenas-integrales_45_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True,
+                              "alt": "Magdalena integral con semillas de girasol y calabaza en un plato blanco"},
+    "roll-nutella-pistacho": {"foto": "roll-de-nutella-o-pistacho_cenital_2.jpg", "modelo": "birefnet", "blanco": True, "casco": True},
+    "bizcocho-chocolate": {"foto": "bizcocho-de-chocolate_frontal_1.jpg", "modelo": "u2net", "casco": True, "enderezar": "auto"},
+    "mini-pizzas": {"foto": "mini-pizzas_cenital_1.jpg", "bandeja": True,
+                    "alt": "Tres mini-pizzas de verduras asadas con queso fundido en una tabla de madera, vistas desde arriba"},
+    "bocadillo": {"foto": "bocadillo_cenital_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True},
+    "bikini": {"foto": "bikini_cenital_1.jpg", "bandeja": True},
+    "pastela-brewat": {"foto": "pastela-y-brewat_cenital_1.jpg", "bandeja": True},
+    "yogur-granola": {"foto": "bowl-jana_45_1.jpg", "modelo": "u2net", "casco": True,
+                      "alt": "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"},
+    # bebidas: fondo blanco
+    "te-marroqui": {"foto": "te-marroqui_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet",
+                    "alt": "Tetera plateada de té marroquí con un vaso de té con hierbabuena sobre una bandeja plateada"},
+    "cafe-con-leche": {"foto": "cafe-con-leche_45_1.jpg", "estilo": "blanco", "modelo": "isnet-general-use", "cenital": True},
+    "zumo-naranja": {"foto": "zumo-de-naranja_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet", "pie": True},
+    "batido-fruta-dragon": {"foto": "batido-de-fruta-del-dragon_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet", "pie": True},
+    "batido-proteinas-chocolate": {"foto": "batido-de-proteinas-de-chocolate_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet", "pie": True},
+    "zah-zah": {"foto": "zah-zah_frontal_2.jpg", "estilo": "blanco", "modelo": "birefnet"},
+}
+REFERENCIA = "ftor"
+
+
+def mascara(d, img):
+    """Máscara (PIL L, tamaño de img) del producto entero con su plato o bandeja."""
+    trabajo = pr.a_largo(img, pr.LARGO_TRABAJO)
+    if d.get("bandeja"):     # bandeja de madera o plato negro: comida (BiRefNet) + bandeja (GrabCut)
+        comida = np.asarray(pr.mascara(d["foto"], 0, trabajo, {"modelo": "birefnet"}, {}).resize(img.size, Image.BILINEAR)) > 128
+        zona = comida | fa.bandeja_grabcut(img, comida)
+        zona = ndimage.binary_erosion(zona, iterations=2)
+        return Image.fromarray(zona.astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(1.5))
+    m = pr.mascara(d["foto"], 0, trabajo, {"modelo": d["modelo"], "blanco": d.get("blanco"), "casco": d.get("casco")}, {})
+    if d.get("estilo") == "blanco":
+        m = alfa_bebida(d, img.size)
+    return m.resize(img.size, Image.BILINEAR)
+
+
+def alfa_bebida(d, tam):
+    """Bebidas: alfa SUAVE del modelo (bordes de cristal), sin rellenar huecos (asa de la tetera o de la jarra);
+    solo se quitan motas sueltas y se endurece un poco el fundido para que no quede halo del fondo."""
+    cache = pr.MASCARAS / f"{Path(d['foto']).stem}-g0-{pr.NATIVO.get(d['modelo'], d['modelo'])}.png"
+    a = np.asarray(Image.open(cache).convert("L").resize(tam, Image.BILINEAR)).astype(np.float32) / 255
+    etiquetas, n = ndimage.label(a > 0.5)
+    tam_p = ndimage.sum(np.ones_like(a), etiquetas, range(1, n + 1))
+    grande = np.isin(etiquetas, [i + 1 for i in range(n) if tam_p[i] > a.size * 0.004])
+    cerca = ndimage.binary_dilation(grande, iterations=6)
+    a = np.where(cerca, a, 0)
+    a = np.clip((a - 0.15) / 0.7, 0, 1)                      # corta el velo del fondo y deja el borde suave
+    return Image.fromarray((a * 255).round().astype(np.uint8))
+
+
+def angulo(m):
+    """Grados para dejar horizontal el eje largo de la pieza (rectángulo mínimo de la máscara)."""
+    a = (np.asarray(m) > 128).astype(np.uint8)
+    cnts, _ = cv2.findContours(a, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    (_, _), (w, h), ang = cv2.minAreaRect(max(cnts, key=cv2.contourArea))
+    if w < h:
+        ang -= 90
+    return ((ang + 45) % 90) - 45
+
+
+def caja(m):
+    ys, xs = np.where(np.asarray(m) > 128)
+    return xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+
+
+def lado_para(b, ocupacion, ancho_util, margen, corte=False):
+    x0, y0, x1, y1 = b
+    bw, bh = x1 - x0, y1 - y0
+    lado = np.sqrt(bw * bh) / ocupacion
+    if not corte:          # que quepa entero (con margen) en la franja visible de la ficha
+        lado = max(lado, max(bw / ancho_util, bh / ALTO_FICHA) / (1 - 2 * margen))
+    return int(np.ceil(lado))
+
+
+def recorte(img, m, b, lado):
+    cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    X, Y = round(cx - lado / 2), round(cy - lado / 2)
+    lz, _ = fa.lienzo(img, (X, Y, lado))
+    mz = Image.new("L", (lado, lado), 0)
+    mz.paste(m, (-X, -Y))
+    return lz, mz
+
+
+def sombra_suelo(mz, lado):
+    """Sombra suave bajo una bebida de frente: elipse bajo la base, difuminada."""
+    a = np.asarray(mz) > 128
+    ys = np.where(a.any(axis=1))[0]
+    base = ys.max()
+    filas = a[max(0, base - round(lado * 0.02)):base + 1]
+    xs = np.where(filas.any(axis=0))[0]
+    cx, ancho = (xs.min() + xs.max()) / 2, (xs.max() - xs.min()) * 1.5 + lado * 0.04
+    s = Image.new("L", (lado, lado), 0)
+    from PIL import ImageDraw
+    ImageDraw.Draw(s).ellipse((cx - ancho / 2, base - lado * 0.012, cx + ancho / 2, base + lado * 0.022), fill=255)
+    s = np.asarray(s.filter(ImageFilter.GaussianBlur(lado * 0.014))).astype(np.float32) / 255
+    contacto = Image.new("L", (lado, lado), 0)
+    ImageDraw.Draw(contacto).ellipse((cx - ancho / 2.6, base - lado * 0.005, cx + ancho / 2.6, base + lado * 0.008), fill=255)
+    c = np.asarray(contacto.filter(ImageFilter.GaussianBlur(lado * 0.004))).astype(np.float32) / 255
+    return np.clip(s * 0.22 + c * 0.25, 0, 0.45)
+
+
+def aclarar_cristal(arr, a, pie=False):
+    """Lo que se ve A TRAVÉS del cristal (pie de la copa, asa) es la pared o la mesa de la foto: si su color se parece
+    al del fondo que rodea al producto y apenas tiene saturación de producto, se aclara hacia blanco (como cristal
+    sobre fondo blanco). No toca zumo, batido, nata ni fruta: su color está lejos del fondo."""
+    borde = ndimage.binary_dilation(a > 0.5, iterations=25) & (a < 0.05)
+    fondo = np.median(arr[borde], axis=0)
+    dist = np.linalg.norm(arr - fondo, axis=2)
+    parecido = np.clip(1 - (dist - 0.06) / 0.10, 0, 1) * (a > 0.05)
+    if pie:   # copa con pie: por debajo del líquido todo es cristal (pie y base), que refleja la mesa más oscura
+        ys = np.where((a > 0.5).any(axis=1))[0]
+        y_pie = ys.max() - round((ys.max() - ys.min()) * 0.18)
+        sat = arr.max(axis=2) - arr.min(axis=2)
+        en_pie = (np.arange(arr.shape[0])[:, None] >= y_pie) & (a > 0.05) & (sat < 0.45)
+        parecido = np.maximum(parecido, ndimage.gaussian_filter(en_pie.astype(np.float32), 2) * 1.0)
+    parecido = ndimage.gaussian_filter(parecido, 3)
+    lum = arr.mean(axis=2, keepdims=True)
+    claro = np.clip(BLANCO * 0.55 + (arr - lum + np.clip(lum * 0.5 + 0.48, 0, 1)) * 0.45, 0, 1)
+    return arr * (1 - parecido[..., None] * 0.85) + claro * (parecido[..., None] * 0.85)
+
+
+def estilo_blanco(lz, mz, cenital, pie=False):
+    lado = lz.size[0]
+    a = np.asarray(mz).astype(np.float32) / 255
+    if cenital:   # vista desde arriba: sombra de contacto como en D, más suave
+        s = pr.sombras(mz, lado / 1200) * 0.45
+    else:
+        s = sombra_suelo(mz, lado)
+    arr = pe.a_np(lz)
+    if not cenital:
+        arr = aclarar_cristal(arr, a, pie)
+    prod = pm.tono(np.clip(arr * pm.ganancia(arr, a > 0.5, fuerza=0.6), 0, 1))
+    fondo = BLANCO * (1 - s[..., None] * 0.55)
+    out = prod * a[..., None] + fondo * (1 - a[..., None])
+    return pm.enfocar(pe.a_img(out))
+
+
+def preparar(d):
+    """Foto a LARGO px, máscara y caja del producto (enderezados si hace falta)."""
+    img = pr.a_largo(pr.abrir(d["foto"], d.get("giro", 0)), LARGO)
+    m = mascara(d, img)
+    giro = 0.0
+    if d.get("enderezar") == "auto":
+        giro = angulo(m)
+        img = img.rotate(giro, Image.BICUBIC, expand=True, fillcolor=(128, 128, 128))
+        m = m.rotate(giro, Image.BILINEAR, expand=True, fillcolor=0)
+    return img, m, caja(m), giro
+
+
+def main():
+    solo = set(sys.argv[sys.argv.index("--solo") + 1].split(",")) if "--solo" in sys.argv else None
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    # Todas usan la franja más estrecha (portada de sección, 3:4): así cualquier plato puede ser portada.
+    ancho = ANCHO_PORTADA
+    _, _, (x0, y0, x1, y1), _ = preparar(DECISIONES[REFERENCIA])
+    lado_ref = max((x1 - x0) / ancho, (y1 - y0) / ALTO_FICHA) / (1 - 2 * fa.MARGEN)
+    ocupacion = float(np.sqrt((x1 - x0) * (y1 - y0)) / lado_ref)
+    print(f"ocupación de referencia ({REFERENCIA}): {ocupacion:.3f}")
+    informe = {}
+    for id_, d in DECISIONES.items():
+        if solo and id_ not in solo:
+            continue
+        img, m, b, giro = preparar(d)
+        bebida = d.get("estilo") == "blanco"
+        lado = lado_para(b, ocupacion, ancho, MARGEN_BEBIDA if bebida else MARGEN_MIN, d.get("corte", False))
+        lz, mz = recorte(img, m, b, lado)
+        final = estilo_blanco(lz, mz, d.get("cenital"), d.get("pie", False)) if bebida else pr.estilo_d(lz, mz)
+        final.resize((LADO_FINAL, LADO_FINAL), Image.LANCZOS).save(SALIDA / f"{id_}.jpg", quality=92)
+        x0, y0, x1, y1 = b
+        occ = np.sqrt((x1 - x0) * (y1 - y0)) / lado
+        toca = bool(x0 <= 3 or y0 <= 3 or x1 >= img.width - 3 or y1 >= img.height - 3)
+        informe[id_] = {**d, "estado": "ok", "ocupacion": round(float(occ), 3), "enderezado": round(giro, 1),
+                        "toca_borde_foto": toca, "estilo": "blanco" if bebida else "D"}
+        print(f"✓ {id_}: {'blanco' if bebida else 'D'} · ocupa {occ:.3f}" + (f" · enderezado {giro:.1f}°" if giro else "") +
+              (" · el plato toca el borde de la foto" if toca else ""), flush=True)
+    f = SALIDA / "decisiones.json"
+    previo = json.loads(f.read_text()) if f.exists() and solo else {}
+    previo = {k: v for k, v in previo.items() if k in DECISIONES}
+    previo.update(informe)
+    f.write_text(json.dumps(previo, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

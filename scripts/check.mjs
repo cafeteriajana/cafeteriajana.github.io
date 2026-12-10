@@ -25,11 +25,9 @@ function listar(dir, ext) {
 // Fotos esperadas: platos + local.
 function fotosEsperadas(CARTA) {
   const fotos = [];
-  // Plato con webp: true → img/platos/<id>-600.webp y <id>-1200.webp; si no, el JPG antiguo.
-  for (const s of CARTA.secciones) for (const p of s.platos) {
-    if (p.webp) fotos.push(`img/platos/${p.id}-600.webp`, `img/platos/${p.id}-1200.webp`);
-    else fotos.push(`img/platos/${p.id}.jpg`);
-  }
+  // Todo plato acabará con img/platos/<id>-600.webp y <id>-1200.webp; mientras no la tenga (sin webp: true) sale
+  // como tarjeta de texto y aquí cuenta como foto pendiente.
+  for (const s of CARTA.secciones) for (const p of s.platos) fotos.push(`img/platos/${p.id}-600.webp`, `img/platos/${p.id}-1200.webp`);
   for (const f of CARTA.local.fotos || []) fotos.push(`img/local/${f}.jpg`);
   return fotos;
 }
