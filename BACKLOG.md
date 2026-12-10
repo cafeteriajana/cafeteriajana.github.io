@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Jana Bowl (2026-12-11):** «Yogur con granola» pasa a llamarse «Jana Bowl»; foto sin girar (plátano a la derecha). En 5:4 no cabe todo: bowl entero, se corta un poco la parte de arriba del zumo y la punta del plátano.
+
 **Entrega 2026-12-11 (rama `opciones` juntada en `main`; push lo hace Adam).**
 - Zumo de naranja 4,80 € (confirmado). Batido cremoso: Frappé · Matcha · Cúrcuma.
 - Fotos nuevas: Yogur con granola, Mini Brunch Jana, Msemen, Bocadillo, Tostada francesa, Minidulces. No se usa `3a870f4c-….JPG` (tres bebidas con hielo en vasos con el logo de Jana): no encaja con ningún producto; **preguntar a Adam** si es un producto nuevo.

@@ -68,7 +68,7 @@ window.CARTA = {
     {
       id: "desayunos", pagina: "desayunos.html", nav: "Desayunos",
       titulo: "Desayunos", cursiva: "& brunch",
-      intro: "Cuatro fórmulas para empezar el día, todas con bebida, y nuestro yogur con granola.",
+      intro: "Cuatro fórmulas para empezar el día, todas con bebida, y nuestro Jana Bowl.",
       platos: [
         {
           id: "ftor", nombre: "Ftor (desayuno marroquí)", precio: 5.95,
@@ -111,10 +111,10 @@ window.CARTA = {
           webp: true, alt: "Brunch Jana visto desde arriba: plato blanco con cuatro tostadas (chocolate y plátano, atún, huevo, salmón y aguacate) junto a una tabla de madera con zumo de naranja"
         },
         {
-          id: "yogur-granola", nombre: "Yogur con granola", precio: 9.00,
+          id: "yogur-granola", nombre: "Jana Bowl", precio: 9.00,
           descripcion: "Yogur, granola y frutos rojos.",
           alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true,
-          webp: true, alt: "Yogur con granola, arándanos, fresas y frambuesas en un cuenco sobre un plato blanco, con plátano y un vaso de zumo de naranja"
+          webp: true, alt: "Jana Bowl: yogur con granola, arándanos, fresas, frambuesas y hierbabuena en un cuenco sobre un plato blanco, con plátano y un vaso de zumo de naranja"
         }
       ]
     },

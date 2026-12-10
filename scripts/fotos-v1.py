@@ -58,7 +58,7 @@ DECISIONES = {
              "alt": "Ftor visto desde arriba: dos huevos en sartén de hierro sobre un plato negro, con pan, aceitunas y aceite de oliva"},
     # Brunch: el producto es el plato Y la tabla (zumo, yogur, aceitunas); la máscara solo coge el plato: caja a mano.
     "brunch-jana": {"foto": "aprobadas/brunch-jana.jpg", "aprobada": True, "modelo": "birefnet", "caja": [0.02, 0.03, 0.97, 0.99]},
-    "yogur-granola": {"foto": "aprobadas/yogur-granola.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet", "caja": [0.0, 0.03, 1.0, 0.97]},   # JanaBowl.JPG
+    "yogur-granola": {"foto": "aprobadas/yogur-granola.jpg", "aprobada": True, "modelo": "birefnet", "caja": [0.0, 0.11, 1.0, 0.81]},   # JanaBowl.JPG
     # Mini Brunch: tabla con dos tostadas y aceitunas, zumo y la tetera de la bebida: toda la escena (caja a mano).
     "mini-brunch-jana": {"foto": "aprobadas/mini-brunch-jana.jpg", "aprobada": True, "modelo": "birefnet", "caja": [0.0, 0.0, 1.0, 1.0]},
     "msemen": {"foto": "aprobadas/msemen.jpg", "aprobada": True, "modelo": "birefnet"},
