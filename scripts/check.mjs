@@ -91,6 +91,9 @@ for (const s of CARTA.secciones) {
     if (!Array.isArray(p.alergenos)) errores.push(`${donde}: alergenos debe ser una lista (aunque esté vacía)`);
     else for (const a of p.alergenos) if (!idsAlergeno.has(a)) errores.push(`${donde}: alérgeno desconocido "${a}"`);
     if (p.incluye !== undefined && !Array.isArray(p.incluye)) errores.push(`${donde}: incluye debe ser una lista`);
+    if (p.opciones !== undefined && (!Array.isArray(p.opciones) || p.opciones.length < 2 || p.opciones.some((o) => typeof o !== "string" || !o.trim())))
+      errores.push(`${donde}: opciones debe ser una lista de al menos 2 textos`);
+    if (p.opcionesTitulo !== undefined && p.opciones === undefined) errores.push(`${donde}: opcionesTitulo sin opciones`);
     if (p.webp && (typeof p.alt !== "string" || p.alt.trim().length < 10)) errores.push(`${donde}: con webp: true necesita un alt descriptivo`);
     if (p.pendiente) pendientes.push(p.id);
     if (p.revisar) revisar.push(p.id);

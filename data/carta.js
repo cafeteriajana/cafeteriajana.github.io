@@ -6,7 +6,10 @@
  * - Plato: id (minúsculas-con-guiones, igual que su foto), nombre, precio
  *   (número, con punto: 5.95) y alergenos (lista de ids de abajo).
  *   Opcionales: explica (qué es, en una línea; panes), descripcion, incluye (lista),
- *   bebida (texto), pendiente, revisar, alergenosPendientes, webp, alt.
+ *   bebida (texto), opciones, opcionesTitulo, pendiente, revisar, alergenosPendientes, webp, alt.
+ * - opciones: ["Nutella", "Pistacho"] → etiquetas pequeñas bajo el nombre, siempre visibles
+ *   ("Nutella · Pistacho"); opcionesTitulo (opcional) va delante ("Incluye bebida:").
+ *   Si el plato tiene opciones, no se pinta además la pastilla de "bebida".
  * - alergenosPendientes: true → alérgenos sin confirmar: alergenos va vacío y la web
  *   muestra "Consulta los alérgenos al personal" (nunca alérgenos estimados).
  * - webp: true → foto nueva img/platos/<id>-600.webp y <id>-1200.webp (npm run procesar-fotos);
@@ -72,14 +75,16 @@ window.CARTA = {
           descripcion: "Desayuno tradicional marroquí.",
           incluye: ["Huevos a la sartén", "Aceitunas", "Aceite de oliva", "Pan"],
           bebida: "café o té de la casa",
+          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té de la casa"],
           alergenos: ["gluten", "huevo"], revisar: true,
-          webp: true, alt: "Ftor visto desde arriba: sartén con dos huevos, aceitunas, cuenco de aceite de oliva y pan en un plato negro"
+          webp: true, alt: "Ftor: sartén con dos huevos, aceitunas, cuenco de aceite de oliva y pan en un plato negro"
         },
         {
           id: "desayuno-beldi", nombre: "Beldi", precio: 9.50,
           descripcion: "El auténtico desayuno tradicional marroquí.",
           incluye: ["Msemen", "Harcha", "Baghrir", "Aceitunas", "Miel", "Mermelada", "Queso crema"],
           bebida: "café o té marroquí",
+          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
           alergenos: ["gluten", "lacteos"], revisar: true,
           webp: true, alt: "Desayuno Beldi en tabla de madera: huevo en sartén pequeña, msemen, harcha, miel, aceitunas y quesitos"
         },
@@ -93,6 +98,7 @@ window.CARTA = {
             "Mini zumo de naranja natural"
           ],
           bebida: "café o té marroquí",
+          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
           alergenos: ["gluten", "huevo", "pescado", "lacteos", "frutos-cascara"], revisar: true,
           webp: true, alt: "Brunch Jana visto desde arriba: plato con cuatro tostadas variadas y tabla con zumo de naranja, aceitunas y yogur con granola"
         }
@@ -200,8 +206,9 @@ window.CARTA = {
         {
           id: "roll-nutella-pistacho", nombre: "Roll de Nutella o pistacho", precio: 4.80,
           descripcion: "Roll especial de la casa, relleno de Nutella o de pistacho.",
+          opciones: ["Nutella", "Pistacho"],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Roll de hojaldre cubierto de crema y trocitos de pistacho en un plato blanco"
+          webp: true, alt: "Roll de hojaldre cubierto de crema y trocitos de pistacho en un plato blanco cuadrado"
         },
         {
           id: "bizcocho-chocolate", nombre: "Bizcocho de chocolate", precio: 4.80,
@@ -389,6 +396,7 @@ window.CARTA = {
         {
           id: "batido-al-gusto", nombre: "Batido al gusto", precio: 6.25, bloque: "especiales",
           descripcion: "Tres frutas a elegir con base de leche o zumo de naranja.",
+          opcionesTitulo: "Base:", opciones: ["Leche", "Zumo de naranja"],
           alergenos: [], alergenosPendientes: true
         },
         {

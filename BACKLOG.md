@@ -1,6 +1,13 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Opciones y foto principal (2026-12-10), rama `opciones` desde `retoque`: sin merge ni push hasta el OK de Adam.**
+- Opciones como etiquetas visibles bajo el nombre (sin desplegables): Ftor "Incluye bebida: Café · Té de la casa", Beldi y Brunch "Café · Té marroquí", Roll "Nutella · Pistacho" (sin foto del de Nutella: cuando la haya, se pone), Batido al gusto "Base: Leche · Zumo de naranja" (las frutas no se listan: no están en la carta oficial).
+- Foto principal a 45° o frontal: **Ftor** y **Roll** pasan a 45°. Siguen igual: Magdalenas integrales, Yogur (45°), Bizcocho, Magdalenas (detalle frontal) y bebidas (frontal).
+- **Avisos (se queda la cenital):** Beldi (en la de 45° el aro del mango de la sartén se solapa con otro plato del fondo y sale cortado); Brunch (la de 45° solo enseña el tarro, el zumo y las aceitunas); Mini-pizzas (la de 45° sale cortada por los lados). Magdalenas: la de 45° (bandeja de 10) se descarta porque la máscara rompe la bandeja y el precio es por unidad; sigue la frontal de detalle. Bocadillo, Bikini y Pastela solo tienen cenital.
+- **Fotos de `fotos-originales/retocadas/` (IMG_9098–9107) NO usadas**: las 8 llevan credencial C2PA de Claude ("may have created or modified") y tienen comida y objetos añadidos (granos de café en el plato, frutas y chocolate en la mesa de los batidos), contra la regla de no usar IA generativa sobre la comida. Pendiente de que Adam decida. IMG_9098 son tres bebidas que no están en la carta.
+- Mejora futura: galería de varias fotos por producto (deslizable), cuando Adam lo pida.
+
 **Retoque de color (2026-12-10), rama `retoque` desde `main`: sin merge ni push hasta el OK de Adam.**
 - Aspecto del par `fotos-originales/referencia/` copiado con una LUT 3D sin IA generativa (`scripts/retoque-jana.cube`, `npm run retoque`). Comprobación sobre la referencia: ΔE medio 16,8 → 6,2 (p90 11,9). Lo que queda es retoque local de la IA objeto a objeto (y su textura del papel), que una transformación de color no copia sin inventar.
 - Aplicado a las 18 fotos de la carta (`fotos-v1` por defecto). Medidas: exposición L +10, más cálido (b +6,4), verdes +10 % de saturación; blancos quemados (≥ 253) ≤ 0,12 % en todas, igual que antes; croma tope 78. Rojos: el Dragón rojo pasa de morado oscuro a rojo frambuesa (como la remolacha de la referencia).

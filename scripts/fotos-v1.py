@@ -47,17 +47,24 @@ MARGEN_BEBIDA = 0.10       # bebidas: margen en la franja visible (las copas alt
 BLANCO = np.array([252, 251, 249], np.float32) / 255
 
 # id: foto, estilo (D | blanco), mascara (modelo), zona (bandeja con GrabCut), blanco/casco (retoques de máscara),
-# enderezar ("auto" = eje largo de la bandeja en horizontal), corte (prioriza el tamaño), cenital (bebida vista desde arriba)
+# enderezar ("auto" = eje largo de la bandeja en horizontal), corte (prioriza el tamaño), cenital (bebida vista desde arriba),
+# quitar (cajas del fondo que salen de la máscara: otro plato, pared; nunca comida ni el plato del producto)
 DECISIONES = {
-    "ftor": {"foto": "ftor-desayuno-marroqui_cenital_2.jpg", "modelo": "birefnet"},
-    "desayuno-beldi": {"foto": "beldi_cenital_1.jpg", "bandeja": True, "corte": True},
+    # Foto principal: la de 45° o frontal; la cenital solo si no hay otra o si la de 45° sale cortada o es peor.
+    "ftor": {"foto": "ftor-desayuno-marroqui_45_1.jpg", "modelo": "birefnet"},
+    # beldi_45_1: el aro del mango de la sartén se solapa con otro plato del fondo y sale cortado: se queda la cenital,
+    # ahora sin "corte" (bandeja entera).
+    "desayuno-beldi": {"foto": "beldi_cenital_1.jpg", "bandeja": True},
+    # brunch-jana_45_1 solo enseña el tarro, el zumo y las aceitunas (no el plato): se queda la cenital.
     "brunch-jana": {"foto": "brunch-jana_cenital_1.jpg", "modelo": "isnet-general-use", "casco": True},
+    # magdalenas_45_1 (bandeja de 10): la máscara rompe la bandeja y el precio es por unidad; detalle_1 es frontal.
     "magdalenas": {"foto": "magdalenas_detalle_1.jpg", "modelo": "birefnet", "blanco": True,
                    "alt": "Magdalena casera con trocitos de nuez en su cápsula dorada, en un plato blanco"},
     "magdalenas-integrales": {"foto": "magdalenas-integrales_45_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True,
                               "alt": "Magdalena integral con semillas de girasol y calabaza en un plato blanco"},
-    "roll-nutella-pistacho": {"foto": "roll-de-nutella-o-pistacho_cenital_2.jpg", "modelo": "birefnet", "blanco": True, "casco": True},
+    "roll-nutella-pistacho": {"foto": "roll-de-nutella-o-pistacho_45_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True},
     "bizcocho-chocolate": {"foto": "bizcocho-de-chocolate_frontal_1.jpg", "modelo": "u2net", "casco": True, "enderezar": "auto"},
+    # mini-pizzas_45_1 sale cortada por los lados: se queda la cenital.
     "mini-pizzas": {"foto": "mini-pizzas_cenital_1.jpg", "bandeja": True,
                     "alt": "Tres mini-pizzas de verduras asadas con queso fundido en una tabla de madera, vistas desde arriba"},
     "bocadillo": {"foto": "bocadillo_cenital_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True},
@@ -75,10 +82,22 @@ DECISIONES = {
     "zah-zah": {"foto": "zah-zah_frontal_2.jpg", "estilo": "blanco", "modelo": "birefnet"},
 }
 REFERENCIA = "ftor"
+OCUPACION = 0.587          # medida en ftor-desayuno-marroqui_cenital_2.jpg (entrega v1)
 
 
 def mascara(d, img):
-    """Máscara (PIL L, tamaño de img) del producto entero con su plato o bandeja."""
+    """Máscara (PIL L, tamaño de img) del producto entero con su plato o bandeja. "quitar": cajas [x0, y0, x1, y1]
+    en fracción de la foto que se sacan de la máscara (objetos del fondo, nunca comida ni el plato del producto)."""
+    m = _mascara(d, img)
+    if d.get("quitar"):
+        a = np.asarray(m).copy()
+        for x0, y0, x1, y1 in d["quitar"]:
+            a[round(y0 * a.shape[0]):round(y1 * a.shape[0]), round(x0 * a.shape[1]):round(x1 * a.shape[1])] = 0
+        m = Image.fromarray(a)
+    return m
+
+
+def _mascara(d, img):
     trabajo = pr.a_largo(img, pr.LARGO_TRABAJO)
     if d.get("bandeja"):     # bandeja de madera o plato negro: comida (BiRefNet) + bandeja (GrabCut)
         comida = np.asarray(pr.mascara(d["foto"], 0, trabajo, {"modelo": "birefnet"}, {}).resize(img.size, Image.BILINEAR)) > 128
@@ -227,10 +246,9 @@ def main():
     SALIDA.mkdir(parents=True, exist_ok=True)
     # Todas usan la franja más estrecha (portada de sección, 3:4): así cualquier plato puede ser portada.
     ancho = ANCHO_PORTADA
-    _, _, (x0, y0, x1, y1), _ = preparar(DECISIONES[REFERENCIA])
-    lado_ref = max((x1 - x0) / ancho, (y1 - y0) / ALTO_FICHA) / (1 - 2 * fa.MARGEN)
-    ocupacion = float(np.sqrt((x1 - x0) * (y1 - y0)) / lado_ref)
-    print(f"ocupación de referencia ({REFERENCIA}): {ocupacion:.3f}")
+    # Ocupación fija: la medida en Ftor cenital (entrega v1). Así cambiar la foto de Ftor no cambia el tamaño de las demás.
+    ocupacion = OCUPACION
+    print(f"ocupación de referencia ({REFERENCIA}, fija): {ocupacion:.3f}")
     informe = {}
     for id_, d in DECISIONES.items():
         if solo and id_ not in solo:

@@ -195,7 +195,7 @@
       '<figure class="ficha-foto">' + fotoPlato(p, p.alt || p.nombre, { sizes: SIZES_FICHA, marcador: p.nombre }) +
       '<figcaption class="sello">' + I.sello() + '<span class="sello-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</span></figcaption></figure>" +
       '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" +
-      "<h2>" + esc(p.nombre) + "</h2>" + cuerpoFicha(p) + "</div></article>";
+      "<h2>" + esc(p.nombre) + "</h2>" + opciones(p) + cuerpoFicha(p) + "</div></article>";
   }
   // Plato aún sin foto de la sesión: tarjeta solo de texto, con el precio junto al nombre (nunca un hueco de foto).
   function fichaTexto(p, i) {
@@ -203,7 +203,14 @@
       '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" +
       '<div class="ficha-titulo"><h2>' + esc(p.nombre) + "</h2>" +
       '<p class="ficha-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</p></div>" +
-      cuerpoFicha(p) + "</div></article>";
+      opciones(p) + cuerpoFicha(p) + "</div></article>";
+  }
+  // Opciones o sabores: etiquetas pequeñas bajo el nombre, siempre visibles ("Nutella · Pistacho").
+  function opciones(p) {
+    if (vacio(p.opciones)) return "";
+    return '<p class="opciones">' + (vacio(p.opcionesTitulo) ? '<span class="sr">Opciones: </span>' :
+      '<span class="opciones-titulo">' + esc(p.opcionesTitulo) + "</span>") +
+      p.opciones.map(function (o) { return '<span class="opcion">' + esc(o) + "</span>"; }).join("") + "</p>";
   }
   function cuerpoFicha(p) {
     var inc = vacio(p.incluye) ? "" :
@@ -213,7 +220,7 @@
     return (vacio(p.explica) ? "" : '<p class="ficha-explica">' + esc(p.explica) + "</p>") +
       (vacio(p.descripcion) ? "" : '<p class="ficha-desc">' + esc(p.descripcion) + "</p>") +
       inc +
-      (vacio(p.bebida) ? "" : '<p class="pastilla">' + I.ui("taza") + "Incluye " + esc(p.bebida) + "</p>") +
+      (vacio(p.bebida) || !vacio(p.opciones) ? "" : '<p class="pastilla">' + I.ui("taza") + "Incluye " + esc(p.bebida) + "</p>") +
       alergenosFicha(p);
   }
   // Primer plato de una sección (o de toda la carta) con foto nueva.
@@ -494,6 +501,7 @@
     return '<li class="linea" id="' + esc(p.id) + '"><div class="linea-cab"><h3>' + esc(p.nombre) +
       (p.alergenosPendientes ? '<span class="linea-aviso" aria-hidden="true">*</span><span class="sr"> (' + esc(CONSULTA.toLowerCase()) + ")</span>" : "") +
       '</h3><p class="linea-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</p></div>" +
+      opciones(p) +
       (vacio(p.descripcion) ? "" : '<p class="linea-desc">' + esc(p.descripcion) + "</p>") +
       (p.alergenosPendientes ? "" : iconosAlergenos(p.alergenos)) + "</li>";
   }

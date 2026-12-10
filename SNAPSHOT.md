@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-10 · Fase: **retoque de color** en la rama `retoque` (sin merge ni push hasta el OK de Adam): las 18 fotos de la carta con la LUT `scripts/retoque-jana.cube` (aspecto de la referencia de la clienta, sin IA generativa), antes/después en `/estilos/retoque/`. Rama `fotos-nuevas` (zumo y tortitas) sin fusionar y sin retoque. Bebidas oficiales en `main` (push pendiente de Adam). Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-10 · Fase: **opciones y foto principal** en la rama `opciones` (desde `retoque`; sin merge ni push hasta el OK de Adam): opciones como etiquetas visibles bajo el nombre (Ftor, Beldi, Brunch, Roll, Batido al gusto); Ftor y Roll con foto de 45°; fotos de `retocadas/` (IA) sin usar, pendientes de Adam. Ramas sin fusionar: `retoque` (retoque de color), `fotos-nuevas`. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |
