@@ -194,6 +194,34 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   color: var(--chocolate); white-space: nowrap;
 }
 
+/* Bloques dentro de una sección (Bebidas): título, fichas con foto y lista compacta de precios */
+.bloque + .bloque { margin-top: 3rem; }
+.bloque-titulo {
+  font-size: clamp(1.8rem, 7vw, 2.4rem); margin: 0 0 1.25rem; padding-bottom: .6rem;
+  border-bottom: 1px solid var(--dorado);
+}
+.lista-precios {
+  list-style: none; margin: 0; padding: .35rem 1.1rem;
+  background: var(--papel); border-radius: var(--radio-ficha); box-shadow: var(--sombra-ficha);
+}
+.lista-precios.tras-fotos { margin-top: 1.5rem; }
+.linea { padding: .65rem 0; }
+.linea + .linea { border-top: 1px solid var(--crema); }
+.linea-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.linea h3 { font-family: var(--f-titulo); font-weight: 500; font-size: 1.3rem; line-height: 1.2; margin: 0; }
+.linea-aviso { color: var(--tinta-suave); font-size: .9em; margin-left: .1em; }
+.linea-precio {
+  flex: none; margin: 0; font-family: var(--f-titulo); font-weight: 600; font-size: 1.2rem;
+  color: var(--chocolate); white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.linea-desc { margin: .2rem 0 0; font-size: .92rem; line-height: 1.4; color: var(--tinta-suave); text-wrap: pretty; }
+.linea .ficha-alergenos { margin-top: .5rem; }
+.bloque-pie {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1.25rem;
+  margin: .9rem .25rem 0; font-size: .88rem; color: var(--tinta-suave);
+}
+.bloque-pie span:last-child:not(:first-child) { font-style: italic; }
+
 /* Portada de sección sin ningún plato con foto: arco de marca con el número de la sección */
 .boton-seccion-foto.sin-foto { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; background: var(--crema); }
 .boton-seccion-foto.sin-foto .arco { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -493,6 +521,15 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   .rejilla-3 .sello { right: .5rem; top: auto; bottom: -1.1rem; }
   .rejilla-3 .ficha-cuerpo { padding: 0 .75rem; }
   .rejilla-3 .ficha h2 { padding-right: 4.5rem; }
+
+  /* Lista de precios de los bloques: dos columnas con raya central */
+  .bloque + .bloque { margin-top: 4rem; }
+  .bloque-titulo { font-size: clamp(2rem, 2.6vw, 2.6rem); }
+  .lista-precios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; padding: .6rem 1.75rem; }
+  .lista-precios.tras-fotos { margin-top: 2.5rem; }
+  .linea + .linea { border-top: 0; }
+  .linea { border-bottom: 1px solid var(--crema); }
+  .lista-precios > .linea:nth-last-child(1), .lista-precios > .linea:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
 
   /* Tarjetas de texto (platos sin foto): dos columnas, sin la rejilla foto | texto */
   .rejilla-texto { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }

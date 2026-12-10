@@ -11,6 +11,8 @@
  *   muestra "Consulta los alérgenos al personal" (nunca alérgenos estimados).
  * - webp: true → foto nueva img/platos/<id>-600.webp y <id>-1200.webp (npm run procesar-fotos);
  *   sin webp, img/platos/<id>.jpg. alt: descripción de la foto (si falta, el nombre).
+ * - Sección con bloques (Bebidas): bloques: [{ id, titulo, cursiva, nota }] y cada plato
+ *   lleva bloque: "<id>"; la web los pinta en ese orden, con su título y su nota al final.
  * - pendiente: true  → precio orientativo; al cliente se le muestra igual,
  *   solo sale un aviso en la consola del navegador en index.html.
  * - revisar: true    → alérgenos estimados por ingredientes; confirmar con cocina.
@@ -205,11 +207,6 @@ window.CARTA = {
           id: "bizcocho-chocolate", nombre: "Bizcocho de chocolate", precio: 4.80,
           alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Tres porciones de bizcocho de chocolate con hilos de chocolate y media nuez, en una bandeja de madera"
-        },
-        {
-          id: "zah-zah", nombre: "Zah zah", precio: 7.95,
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Zah zah en jarra de cristal con hilos de chocolate, nata, fresa, mango, frutos secos y una barrita de chocolate"
         }
       ]
     },
@@ -244,35 +241,158 @@ window.CARTA = {
     {
       id: "bebidas", pagina: "bebidas.html", nav: "Bebidas",
       titulo: "Para", cursiva: "beber",
-      intro: "Té marroquí, café, zumos y batidos.",
+      intro: "Té marroquí, cafés, bebidas calientes y batidos naturales.",
+      // Bloques dentro de la sección (carta oficial de Jana): cada plato dice el suyo en "bloque".
+      bloques: [
+        { id: "calientes", titulo: "Cafés y bebidas", cursiva: "calientes", nota: "Suplemento de hielo: +0,20 €" },
+        { id: "naturales", titulo: "Batidos", cursiva: "naturales" },
+        { id: "especiales", titulo: "Batidos", cursiva: "especiales" }
+      ],
       platos: [
         {
-          id: "te-marroqui", nombre: "Té marroquí", precio: 2.50,
+          id: "te-marroqui", nombre: "Té marroquí", precio: 2.50, bloque: "calientes",
           descripcion: "Té verde con hierbabuena fresca, servido en tetera.",
           alergenos: [], revisar: true,
           webp: true, alt: "Tetera plateada de té marroquí con un vaso de té con hierbabuena sobre una bandeja plateada"
         },
         {
-          id: "cafe", nombre: "Café solo", precio: 1.60, pendiente: true,
-          alergenos: [], revisar: true
-        },
-        {
-          id: "cafe-con-leche", nombre: "Café con leche", precio: 1.90,
+          id: "cafe-con-leche", nombre: "Café con leche", precio: 1.90, bloque: "calientes",
           alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Café con leche espolvoreado con cacao en una taza de cristal sobre un plato negro"
         },
         {
-          id: "zumo-naranja", nombre: "Zumo de naranja", precio: 3.00, pendiente: true,
+          id: "cafe", nombre: "Café solo", precio: 1.50, bloque: "calientes",
+          alergenos: [], revisar: true
+        },
+        {
+          id: "cortado", nombre: "Cortado", precio: 1.60, bloque: "calientes",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "americano", nombre: "Americano", precio: 1.60, bloque: "calientes",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "capuchino", nombre: "Capuchino", precio: 2.20, bloque: "calientes",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "cafe-bombon", nombre: "Café bombón", precio: 2.25, bloque: "calientes",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "carajillo", nombre: "Carajillo", precio: 2.55, bloque: "calientes",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "cortado-especial", nombre: "Cortado especial", precio: 1.50, bloque: "calientes", pendiente: true,
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "affogato", nombre: "Affogato de la casa", precio: 4.50, bloque: "calientes",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "cacaolat", nombre: "Cacaolat", precio: 2.20, bloque: "calientes",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "colacao", nombre: "ColaCao", precio: 2.00, bloque: "calientes",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "chocolate-taza", nombre: "Chocolate a la taza", precio: 2.50, bloque: "calientes",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "vaso-leche", nombre: "Vaso de leche", precio: 1.50, bloque: "calientes",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "batido-fresa-leche", nombre: "Fresa y leche", precio: 5.25, bloque: "naturales",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "batido-fresa-naranja", nombre: "Fresa y naranja", precio: 5.50, bloque: "naturales",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "batido-fresa-platano-leche", nombre: "Fresa, plátano y leche", precio: 5.50, bloque: "naturales",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "batido-mango-naranja", nombre: "Mango y naranja", precio: 5.75, bloque: "naturales",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "batido-aguacate-leche", nombre: "Aguacate y leche", precio: 5.50, bloque: "naturales",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "batido-pina-mango-naranja", nombre: "Piña, mango y naranja", precio: 5.75, bloque: "naturales",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "batido-mango-platano-naranja", nombre: "Mango, plátano y naranja", precio: 5.75, bloque: "naturales",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "batido-aguacate-platano-leche", nombre: "Aguacate, plátano y leche", precio: 5.75, bloque: "naturales",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "batido-mango-fresa-naranja", nombre: "Mango, fresa y naranja", precio: 5.75, bloque: "naturales",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "zumo-naranja", nombre: "Zumo de naranja", precio: 3.00, pendiente: true, bloque: "naturales",
           alergenos: [], revisar: true,
           webp: true, alt: "Zumo de naranja natural en copa alta con pajita y una rodaja de naranja"
         },
         {
-          id: "batido-fruta-dragon", nombre: "Batido de fruta del dragón", precio: 5.00,
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Batido de fruta del dragón, de color fucsia, en copa alta con pajita"
+          id: "tropical", nombre: "Tropical", precio: 5.75, bloque: "especiales",
+          descripcion: "Fresa, piña y naranja.",
+          alergenos: [], alergenosPendientes: true
         },
         {
-          id: "batido-proteinas-chocolate", nombre: "Batido de proteínas de chocolate", precio: 6.80,
+          id: "pasion", nombre: "Pasión", precio: 6.25, bloque: "especiales",
+          descripcion: "Maracuyá, mango y piña.",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "violeta", nombre: "Violeta", precio: 6.25, bloque: "especiales",
+          descripcion: "Frambuesa, moras, arándanos y leche.",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "panache", nombre: "Panaché", precio: 5.75, bloque: "especiales",
+          descripcion: "Frutos rojos, piña, mango y naranja.",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "dragon-rojo", nombre: "Dragón rojo", precio: 6.25, bloque: "especiales",
+          descripcion: "Pitaya, mango, piña y naranja.",
+          alergenos: [], alergenosPendientes: true,
+          webp: true, alt: "Batido Dragón rojo de pitaya, de color fucsia, en copa alta con pajita"
+        },
+        {
+          id: "zah-zah", nombre: "Zah zah", precio: 7.95, bloque: "especiales",
+          descripcion: "Aguacate y frutos secos con toppings de Kit Kat, Oreo, Kinder Bueno y fruta fresca.",
+          alergenos: [], alergenosPendientes: true,
+          webp: true, alt: "Zah zah en jarra de cristal con hilos de chocolate, nata, fresa, mango, frutos secos y una barrita de chocolate"
+        },
+        {
+          id: "valenciano", nombre: "Valenciano", precio: 4.75, bloque: "especiales",
+          descripcion: "Zumo de naranja con helado de vainilla.",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "batido-al-gusto", nombre: "Batido al gusto", precio: 6.25, bloque: "especiales",
+          descripcion: "Tres frutas a elegir con base de leche o zumo de naranja.",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "batido-proteinas-chocolate", nombre: "Batido de proteínas de chocolate", precio: 6.80, bloque: "especiales",
           alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Batido de proteínas de chocolate en copa alta con pajita"
         }
