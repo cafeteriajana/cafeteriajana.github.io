@@ -12,6 +12,7 @@
     "procesar-fotos": "node scripts/procesar-fotos.mjs",
     "servir": "node scripts/servir.mjs",
     "revision-fotos": ".venv/bin/python scripts/preparar-revision.py",
+    "fotos-auto": ".venv/bin/python scripts/fotos-auto.py",
     "carta-prueba": "node scripts/carta-prueba.mjs"
   },
   "devDependencies": {
