@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-10 · Fase: **bebidas oficiales** en `main` (rama `bebidas` fusionada; push lo lanza Adam): Bebidas con la carta oficial de Jana en 3 bloques (Cafés y bebidas calientes, Batidos naturales, Batidos especiales), lista compacta de precios para los que no tienen foto. Antes: entrega v1 en `main` y publicada. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-10 · Fase: **retoque de color** en la rama `retoque` (sin merge ni push hasta el OK de Adam): las 18 fotos de la carta con la LUT `scripts/retoque-jana.cube` (aspecto de la referencia de la clienta, sin IA generativa), antes/después en `/estilos/retoque/`. Rama `fotos-nuevas` (zumo y tortitas) sin fusionar y sin retoque. Bebidas oficiales en `main` (push pendiente de Adam). Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |

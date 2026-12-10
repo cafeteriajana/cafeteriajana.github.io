@@ -1,0 +1,143 @@
+{
+ "nitidez": {
+  "radio_rel": 0.0005747126436781609,
+  "radio_px_referencia": 0.8,
+  "cantidad": 0.018
+ },
+ "blanco_max": 0.94,
+ "croma_max": 78,
+ "comprobacion": {
+  "ecc": 0.953,
+  "dE_original_vs_retocada": 16.78,
+  "dE_transformada_vs_retocada": 6.22,
+  "dE_transformada_p90": 11.9
+ },
+ "medidas_referencia": {
+  "exposicion_L": 10.54,
+  "contraste_L_desv": [
+   24.57,
+   23.02
+  ],
+  "temperatura_b": 6.56,
+  "tinte_a": 1.86,
+  "saturacion": {
+   "rojos": 1.024,
+   "naranjas": 1.01,
+   "amarillos": 1.092,
+   "verdes": 1.13,
+   "poco_saturados": 1.318
+  },
+  "curvas_cuantiles_5_25_50_75_95": {
+   "antes": {
+    "R": [
+     0.165,
+     0.515,
+     0.726,
+     0.855,
+     0.957
+    ],
+    "G": [
+     0.051,
+     0.336,
+     0.552,
+     0.707,
+     0.846
+    ],
+    "B": [
+     0.01,
+     0.147,
+     0.359,
+     0.547,
+     0.744
+    ]
+   },
+   "despues": {
+    "R": [
+     0.263,
+     0.714,
+     0.882,
+     0.953,
+     0.992
+    ],
+    "G": [
+     0.059,
+     0.482,
+     0.675,
+     0.792,
+     0.933
+    ],
+    "B": [
+     0.008,
+     0.184,
+     0.427,
+     0.588,
+     0.898
+    ]
+   }
+  }
+ },
+ "medidas_transformada": {
+  "exposicion_L": 10.21,
+  "contraste_L_desv": [
+   24.57,
+   21.96
+  ],
+  "temperatura_b": 6.41,
+  "tinte_a": 1.81,
+  "saturacion": {
+   "rojos": 0.985,
+   "naranjas": 1.005,
+   "amarillos": 1.055,
+   "verdes": 1.099,
+   "poco_saturados": 0.763
+  },
+  "curvas_cuantiles_5_25_50_75_95": {
+   "antes": {
+    "R": [
+     0.165,
+     0.515,
+     0.726,
+     0.855,
+     0.957
+    ],
+    "G": [
+     0.051,
+     0.336,
+     0.552,
+     0.707,
+     0.846
+    ],
+    "B": [
+     0.01,
+     0.147,
+     0.359,
+     0.547,
+     0.744
+    ]
+   },
+   "despues": {
+    "R": [
+     0.293,
+     0.724,
+     0.885,
+     0.931,
+     0.979
+    ],
+    "G": [
+     0.089,
+     0.492,
+     0.671,
+     0.782,
+     0.905
+    ],
+    "B": [
+     0.036,
+     0.193,
+     0.432,
+     0.604,
+     0.851
+    ]
+   }
+  }
+ }
+}

@@ -14,7 +14,9 @@
     "revision-fotos": ".venv/bin/python scripts/preparar-revision.py",
     "fotos-auto": ".venv/bin/python scripts/fotos-auto.py",
     "fotos-v1": ".venv/bin/python scripts/fotos-v1.py",
-    "carta-prueba": "node scripts/carta-prueba.mjs"
+    "carta-prueba": "node scripts/carta-prueba.mjs",
+    "retoque": ".venv/bin/python scripts/retoque.py",
+    "pagina-retoque": ".venv/bin/python scripts/pagina-retoque.py"
   },
   "devDependencies": {
     "playwright": "^1.50.0",

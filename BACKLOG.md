@@ -1,6 +1,13 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Retoque de color (2026-12-10), rama `retoque` desde `main`: sin merge ni push hasta el OK de Adam.**
+- Aspecto del par `fotos-originales/referencia/` copiado con una LUT 3D sin IA generativa (`scripts/retoque-jana.cube`, `npm run retoque`). Comprobación sobre la referencia: ΔE medio 16,8 → 6,2 (p90 11,9). Lo que queda es retoque local de la IA objeto a objeto (y su textura del papel), que una transformación de color no copia sin inventar.
+- Aplicado a las 18 fotos de la carta (`fotos-v1` por defecto). Medidas: exposición L +10, más cálido (b +6,4), verdes +10 % de saturación; blancos quemados (≥ 253) ≤ 0,12 % en todas, igual que antes; croma tope 78. Rojos: el Dragón rojo pasa de morado oscuro a rojo frambuesa (como la remolacha de la referencia).
+- Nitidez: la retocada no está más enfocada que la original al mismo tamaño (ganancia medida 0,018); se mantiene el `enfocar` de siempre.
+- Página de antes/después: `/estilos/retoque/` (referencia arriba; deslizar sobre cada foto).
+- **Al fusionar `fotos-nuevas`**: sus fotos (zumo nuevo, tortitas tal cual) se hicieron sin retoque; tras fusionar, volver a pasar `npm run fotos-v1 -- --solo zumo-naranja,tortitas-pistacho` y `procesar-fotos --estilo auto` con esos ids (el estilo `tal-cual` también debe pasar por el retoque: añadirlo).
+
 **Bebidas con la carta oficial (2026-12-10), fusionada en `main` (OK de Adam); push lo lanza Adam.** Hecho:
 - 3 bloques en Bebidas: Cafés y bebidas calientes (13 de la lista oficial + Té marroquí; nota "Suplemento de hielo: +0,20 €"), Batidos naturales (9) y Batidos especiales (8, Tropical solo aquí). Nombres y precios de la lista oficial (Café solo baja a 1,50 €, ya no orientativo).
 - "Batido de fruta del dragón" → **Dragón rojo** (6,25 €, misma foto; id `dragon-rojo`, WebP renombradas). **Zah zah** pasa de Dulces a Batidos especiales con su foto y la descripción oficial.

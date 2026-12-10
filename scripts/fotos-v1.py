@@ -1,6 +1,6 @@
 """Fotos de la entrega v1: el MISMO tamaño y centrado en todas, con Ftor de referencia.
 
-Uso:  .venv/bin/python scripts/fotos-v1.py [--solo id,id]
+Uso:  .venv/bin/python scripts/fotos-v1.py [--solo id,id] [--sin-retoque] [--salida carpeta]
 Luego: node scripts/procesar-fotos.mjs --estilo auto [--solo id,id]   (WebP 600/1200 en img/platos/)
 
 Tamaño: "ocupación" = raíz del área de la caja del producto (con su plato o bandeja) / lado del cuadrado. Se mide en
@@ -10,6 +10,11 @@ prioriza el tamaño aunque los extremos de la bandeja queden algo cortados en la
 Platos y dulces: estilo D (producto con su plato o bandeja sobre la mesa común con sombra); como el fondo entero se
 sustituye, alejar o enderezar solo añade mesa común. Bebidas: recortadas (BiRefNet o isnet) sobre fondo blanco con
 una sombra suave debajo, todas a la misma altura.
+Retoque de color (por defecto): antes del recorte y del fondo, cada foto pasa por la ganancia de siempre (todas parten
+del mismo blanco) y luego por el retoque de Jana (scripts/retoque-jana.cube + nitidez de retoque-jana.json, ajustados
+con scripts/retoque.py sobre el par de referencia). Es solo color, luz y nitidez, sin IA generativa; sustituye a la
+curva de tono anterior en el producto. La madera D y el blanco de las bebidas quedan como estaban. --sin-retoque
+vuelve a la corrección anterior.
 REGLA: la IA nunca genera ni cambia comida, platos ni bandejas (solo se recorta y se cambia el fondo).
 Salida: fotos-originales/auto/<id>.jpg (1600 px) y auto/decisiones.json, que es lo que lee procesar-fotos --estilo auto.
 """
@@ -27,8 +32,14 @@ _spec = importlib.util.spec_from_file_location("fa", Path(__file__).with_name("f
 fa = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(fa)
 pr, pm, pe = fa.pr, fa.pm, fa.pm.pe
+sys.path.insert(0, str(Path(__file__).parent))
+import retoque  # noqa: E402
+
+RETOQUE = "--sin-retoque" not in sys.argv
 
 RAIZ, SALIDA = fa.RAIZ, fa.SALIDA
+if "--salida" in sys.argv:   # otra carpeta (p. ej. el «antes» de la página de retoque); procesar-fotos lee solo auto/
+    SALIDA = RAIZ / sys.argv[sys.argv.index("--salida") + 1]
 LARGO, LADO_FINAL = fa.LARGO, fa.LADO_FINAL
 ALTO_FICHA, ANCHO_FICHA, ANCHO_PORTADA = fa.ALTO_FICHA, fa.ANCHO_FICHA, fa.ANCHO_PORTADA
 MARGEN_MIN = 0.03          # margen mínimo dentro de la franja visible
@@ -175,16 +186,34 @@ def estilo_blanco(lz, mz, cenital, pie=False):
     arr = pe.a_np(lz)
     if not cenital:
         arr = aclarar_cristal(arr, a, pie)
-    prod = pm.tono(np.clip(arr * pm.ganancia(arr, a > 0.5, fuerza=0.6), 0, 1))
+    prod = arr if RETOQUE else pm.tono(np.clip(arr * pm.ganancia(arr, a > 0.5, fuerza=0.6), 0, 1))
     fondo = BLANCO * (1 - s[..., None] * 0.55)
     out = prod * a[..., None] + fondo * (1 - a[..., None])
     return pm.enfocar(pe.a_img(out))
 
 
+def estilo_d(img, m):
+    """Estilo D con el producto ya retocado: la madera y su sombra pasan por el tono de siempre (igual que antes);
+    el producto no, porque ya lleva el retoque de Jana."""
+    if not RETOQUE:
+        return pr.estilo_d(img, m)
+    w, h = img.size
+    alfa = m.resize((w, h), Image.BILINEAR)
+    s = pr.sombras(alfa, min(w, h) / 1200)[..., None]
+    fondo = pm.tono(pr.madera(w, h) * (1 - s * 0.62))
+    a = (np.asarray(alfa).astype(np.float32) / 255)[..., None]
+    return pm.enfocar(pe.a_img(pe.a_np(img) * a + fondo * (1 - a)))
+
+
 def preparar(d):
     """Foto a LARGO px, máscara y caja del producto (enderezados si hace falta)."""
     img = pr.a_largo(pr.abrir(d["foto"], d.get("giro", 0)), LARGO)
-    m = mascara(d, img)
+    m = mascara(d, img)                     # la máscara se calcula sobre la foto sin retocar
+    if RETOQUE:                              # ganancia (mismo blanco de partida) y retoque de Jana, antes del recorte
+        arr = pe.a_np(img)
+        zona = np.asarray(m.resize(img.size)) > 128
+        g = pm.ganancia(arr, zona, fuerza=0.6 if d.get("estilo") == "blanco" else 0.7)
+        img = retoque.aplicar(pe.a_img(np.clip(arr * g, 0, 1)))
     giro = 0.0
     if d.get("enderezar") == "auto":
         giro = angulo(m)
@@ -210,7 +239,7 @@ def main():
         bebida = d.get("estilo") == "blanco"
         lado = lado_para(b, ocupacion, ancho, MARGEN_BEBIDA if bebida else MARGEN_MIN, d.get("corte", False))
         lz, mz = recorte(img, m, b, lado)
-        final = estilo_blanco(lz, mz, d.get("cenital"), d.get("pie", False)) if bebida else pr.estilo_d(lz, mz)
+        final = estilo_blanco(lz, mz, d.get("cenital"), d.get("pie", False)) if bebida else estilo_d(lz, mz)
         final.resize((LADO_FINAL, LADO_FINAL), Image.LANCZOS).save(SALIDA / f"{id_}.jpg", quality=92)
         x0, y0, x1, y1 = b
         occ = np.sqrt((x1 - x0) * (y1 - y0)) / lado
