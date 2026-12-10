@@ -68,7 +68,7 @@ window.CARTA = {
     {
       id: "desayunos", pagina: "desayunos.html", nav: "Desayunos",
       titulo: "Desayunos", cursiva: "& brunch",
-      intro: "Tres fórmulas para empezar el día, todas con bebida, y nuestro yogur con granola.",
+      intro: "Cuatro fórmulas para empezar el día, todas con bebida, y nuestro yogur con granola.",
       platos: [
         {
           id: "ftor", nombre: "Ftor (desayuno marroquí)", precio: 5.95,
@@ -88,6 +88,15 @@ window.CARTA = {
           alergenos: ["gluten", "lacteos"], revisar: true
         },
         {
+          id: "mini-brunch-jana", nombre: "Mini Brunch Jana", precio: 9.50,
+          descripcion: "Lo justo para empezar bien el día.",
+          incluye: ["2 tostadas a elegir", "Zumo de naranja (pequeño)", "Aceitunas"],
+          bebida: "café o té marroquí",
+          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
+          alergenos: [], alergenosPendientes: true,
+          webp: true, alt: "Mini Brunch Jana: tabla de madera con dos tostadas y aceitunas, un vaso de zumo de naranja y té marroquí en tetera"
+        },
+        {
           id: "brunch-jana", nombre: "Brunch Jana", precio: 15.00,
           descripcion: "Nuestro brunch completo.",
           incluye: [
@@ -105,14 +114,14 @@ window.CARTA = {
           id: "yogur-granola", nombre: "Yogur con granola", precio: 9.00,
           descripcion: "Yogur, granola y frutos rojos.",
           alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true,
-          webp: true, alt: "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"
+          webp: true, alt: "Yogur con granola, arándanos, fresas y frambuesas en un cuenco sobre un plato blanco, con plátano y un vaso de zumo de naranja"
         }
       ]
     },
     {
       id: "tostadas", pagina: "tostadas.html", nav: "Tostadas",
       titulo: "Nuestras", cursiva: "tostadas",
-      intro: "Las cuatro tostadas de nuestro Brunch Jana, también sueltas.",
+      intro: "Las tostadas de nuestro Brunch Jana, también sueltas, y la tostada francesa.",
       platos: [
         {
           id: "tostada-chocolate-platano", nombre: "Chocolate y plátano", precio: 4.50, pendiente: true,
@@ -136,6 +145,12 @@ window.CARTA = {
           descripcion: "Atún, tomate cherry y brotes verdes.",
           alergenos: ["gluten", "pescado"], revisar: true,
           webp: true, alt: "Tostada con atún, tomates cherry, aceitunas y rúcula sobre una tabla de madera"
+        },
+        {
+          id: "tostada-francesa", nombre: "Tostada francesa", precio: 6.95,
+          descripcion: "Dos tostadas de brioche dorado con plátano, frutos rojos, miel y pistacho.",
+          alergenos: [], alergenosPendientes: true,
+          webp: true, alt: "Dos tostadas francesas de brioche con fresas, plátano, arándanos, frambuesas, miel y pistacho en un plato blanco"
         }
       ]
     },
@@ -148,7 +163,8 @@ window.CARTA = {
           id: "msemen", nombre: "Msemen", precio: 2.50, pendiente: true,
           explica: "Torta hojaldrada a la plancha.",
           descripcion: "Doblada en cuadrado.",
-          alergenos: ["gluten", "lacteos"], revisar: true
+          alergenos: ["gluten", "lacteos"], revisar: true,
+          webp: true, alt: "Msemen doblados en cuadrado, dorados a la plancha, apilados en una cesta"
         },
         {
           id: "harcha", nombre: "Harcha", precio: 2.50, pendiente: true,
@@ -165,7 +181,8 @@ window.CARTA = {
       platos: [
         {
           id: "bocadillo", nombre: "Bocadillo", precio: 6.50,
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true, alt: "Bocadillo envuelto en papel en un plato blanco con ensalada de pepino, tomate, remolacha y naranja, y dos salsas"
         },
         {
           id: "bikini", nombre: "Bikini", precio: 4.80,
@@ -217,6 +234,12 @@ window.CARTA = {
           descripcion: "Tortitas con crema de pistacho y pistacho picado.",
           alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Tortitas apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás"
+        },
+        {
+          id: "minidulces", nombre: "Minidulces", precio: 1.65,
+          descripcion: "Surtido de minidulces. Precio por unidad.",
+          alergenos: [], alergenosPendientes: true,
+          webp: true, alt: "Surtido de minidulces: pastelitos redondos con almendra y rollitos de hojaldre con pétalos de rosa en bandejas de madera"
         }
       ]
     },
@@ -240,9 +263,9 @@ window.CARTA = {
         },
         {
           id: "batidos-cremosos", nombre: "Batido cremoso", precio: 5.50, pendiente: true, bloque: "calientes",
-          opciones: ["Frappé", "Matcha", "Limón"],
+          opciones: ["Frappé", "Matcha", "Cúrcuma"],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tres batidos cremosos en vasos ondulados: frappé de café, matcha y limón"
+          webp: true, alt: "Tres batidos cremosos en vasos ondulados: frappé de café, matcha y cúrcuma"
         },
         {
           id: "cafe", nombre: "Café solo", precio: 1.50, bloque: "calientes",
@@ -325,7 +348,7 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "zumo-naranja", nombre: "Zumo de naranja", precio: 3.00, pendiente: true, bloque: "naturales",
+          id: "zumo-naranja", nombre: "Zumo de naranja", precio: 4.80, bloque: "naturales",
           alergenos: [], revisar: true,
           webp: true, alt: "Zumo de naranja natural en copa alta con pajita, una rodaja de naranja en el borde y un gajo al pie"
         },

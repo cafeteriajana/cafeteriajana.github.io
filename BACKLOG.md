@@ -1,6 +1,13 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Entrega 2026-12-11 (rama `opciones` juntada en `main`; push lo hace Adam).**
+- Zumo de naranja 4,80 € (confirmado). Batido cremoso: Frappé · Matcha · Cúrcuma.
+- Fotos nuevas: Yogur con granola, Mini Brunch Jana, Msemen, Bocadillo, Tostada francesa, Minidulces. No se usa `3a870f4c-….JPG` (tres bebidas con hielo en vasos con el logo de Jana): no encaja con ningún producto; **preguntar a Adam** si es un producto nuevo.
+- Mini Brunch Jana vuelve (9,50 €, datos de antes de la entrega v1), con alérgenos sin confirmar (antes tenía gluten estimado). Nuevos: Tostada francesa 6,95 €, Minidulces 1,65 € (por unidad).
+- Fotos que no caben enteras en 5:4 (la foto original no da para más): Yogur, Mini Brunch (punta de la tetera), Msemen (cesta), Tostada francesa (plato), Minidulces (bandejas), Bocadillo (plato ya cortado en la original).
+- Pendiente: foto nueva de Tostada tomate y huevo; fotos de Beldi, Bikini, Mini-pizzas, Pastela, Bizcocho; Baghrir en el Beldi y en el texto del local; precios por confirmar y alérgenos con Jana.
+
 **Brunch Jana alejado (2026-12-10):** se ve plato + tabla (zumo, yogur, aceitunas) con toda la foto (`caja` a mano). En 5:4 no cabe entero: se corta un poco el borde de abajo del plato y la punta de arriba de la tabla. Para que salga entero, foto con algo más de mesa arriba y abajo.
 
 **Tostadas con foto y Baghrir fuera (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**

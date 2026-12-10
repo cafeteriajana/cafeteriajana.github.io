@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-10 · Fase: **solo fotos aprobadas** en la rama `opciones` (sin merge ni push hasta el OK de Adam): fotos de `aprobadas/` y `retocadas/` (más yogur y tortitas), el resto sin foto; «Para acompañar» eliminada (yogur a Desayunos); bloque «Refrescos y otras bebidas»; 6 secciones, 62 platos. Antes: fotos con su fondo original en 5:4 al 85 % del arco, precios sin sello. Copas de IMG_9103 recortadas enteras (máscara de la foto entera + `zona`); bebidas al 86 % del alto; Refrescos con opciones. Tostadas chocolate, salmón y atún con foto de la clienta; tomate y huevo sin foto (pendiente); Baghrir fuera de Panes. Brunch Jana alejado (plato + tabla, `caja` a mano). Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-11 · Fase: **entrega** (rama `opciones` juntada en `main`; push lo hace Adam): solo fotos aprobadas (`aprobadas/` y `retocadas/`), encuadre 5:4 con su fondo; Mini Brunch Jana de vuelta; Tostada francesa y Minidulces nuevos; Zumo 4,80 €; Batido cremoso con Cúrcuma; 6 secciones, 65 platos. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |

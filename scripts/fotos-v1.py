@@ -58,8 +58,13 @@ DECISIONES = {
              "alt": "Ftor visto desde arriba: dos huevos en sartén de hierro sobre un plato negro, con pan, aceitunas y aceite de oliva"},
     # Brunch: el producto es el plato Y la tabla (zumo, yogur, aceitunas); la máscara solo coge el plato: caja a mano.
     "brunch-jana": {"foto": "aprobadas/brunch-jana.jpg", "aprobada": True, "modelo": "birefnet", "caja": [0.02, 0.03, 0.97, 0.99]},
-    "yogur-granola": {"foto": "bowl-jana_45_1.jpg", "giro": 90, "modelo": "u2net", "casco": True,
-                      "alt": "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"},
+    "yogur-granola": {"foto": "aprobadas/yogur-granola.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet", "caja": [0.0, 0.03, 1.0, 0.97]},   # JanaBowl.JPG
+    # Mini Brunch: tabla con dos tostadas y aceitunas, zumo y la tetera de la bebida: toda la escena (caja a mano).
+    "mini-brunch-jana": {"foto": "aprobadas/mini-brunch-jana.jpg", "aprobada": True, "modelo": "birefnet", "caja": [0.0, 0.0, 1.0, 1.0]},
+    "msemen": {"foto": "aprobadas/msemen.jpg", "aprobada": True, "modelo": "birefnet"},
+    "bocadillo": {"foto": "aprobadas/bocadillo.png", "aprobada": True, "modelo": "birefnet"},
+    "tostada-francesa": {"foto": "aprobadas/tostada-francesa.jpg", "aprobada": True, "modelo": "birefnet"},
+    "minidulces": {"foto": "aprobadas/minidulces.jpg", "aprobada": True, "modelo": "birefnet"},
     # Tostada tomate y huevo: sin foto hasta que Adam mande la nueva (2026-12-10).
     # Tostadas: capturas del móvil (aprobadas/<id>.png); <id>-foto.jpg es solo la foto, sin barras ni botones.
     "tostada-chocolate-platano": {"foto": "aprobadas/tostada-chocolate-platano-foto.jpg", "aprobada": True, "modelo": "birefnet", "alejar": 0.08},
