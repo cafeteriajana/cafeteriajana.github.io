@@ -24,7 +24,7 @@
  */
 window.CARTA = {
   config: {
-    url: "https://kasrawiiibit.github.io/jana-carta/",
+    url: "https://cafeteriajana.github.io/",
     moneda: "€"
   },
 

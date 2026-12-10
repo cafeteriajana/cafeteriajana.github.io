@@ -1,6 +1,6 @@
 // Mide en capturas reales qué parte del arco (la foto visible en la ficha) ocupa cada producto.
 // Uso: node scripts/medir-ocupacion.mjs [--cajas fotos-originales/auto/decisiones.json] [--vistas 390x844,768x1024,1280x800,1440x900]
-//      [--salida capturas/ocupacion.json] [--url http://127.0.0.1:8080/jana-carta/]
+//      [--salida capturas/ocupacion.json] [--url http://127.0.0.1:8080/]
 // La caja del producto (caja_rel, fracción del ancho y del alto de la foto exportada) la escribe scripts/fotos-v1.py en
 // decisiones.json. Con object-fit: cover se calcula la parte de la foto que se ve y, dentro de ella, el % de ancho y de
 // alto que ocupa el producto y si queda cortado. Necesita el servidor (npm run servir).
@@ -11,7 +11,7 @@ import { cargar } from "./cargar-carta.mjs";
 const arg = (n, d) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : d);
 const cajas = JSON.parse(fs.readFileSync(arg("--cajas", "fotos-originales/auto/decisiones.json"), "utf8"));
 const vistas = arg("--vistas", "390x844,768x1024,1280x800,1440x900").split(",").map((v) => v.split("x").map(Number));
-const url = arg("--url", "http://127.0.0.1:8080/jana-carta/");
+const url = arg("--url", "http://127.0.0.1:8080/");
 const salida = arg("--salida", "capturas/ocupacion.json");
 const C = cargar().CARTA;
 const res = [];

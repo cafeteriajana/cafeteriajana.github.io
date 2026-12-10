@@ -1,4 +1,4 @@
-// Servidor estático mínimo bajo /jana-carta/, como GitHub Pages. Lo usan capturas.mjs y servir.mjs.
+// Servidor estático mínimo en la raíz (/), como GitHub Pages en https://cafeteriajana.github.io/. Lo usan capturas.mjs y servir.mjs.
 // No sirve carpetas privadas o de trabajo (fotos originales, node_modules, .git, capturas, .claude).
 import http from "node:http";
 import fs from "node:fs";
@@ -58,12 +58,12 @@ export function crearServidor({ estilos = false, archivoSeleccion = path.join(ra
       res.writeHead(200, { "content-type": TIPOS[path.extname(f)] || "application/octet-stream" });
       return fs.createReadStream(f).pipe(res);
     }
-    if (url === "/" || url === "/jana-carta") { res.writeHead(302, { location: "/jana-carta/" }); return res.end(); }
-    if (!url.startsWith("/jana-carta/")) { res.writeHead(404); return res.end(); }
-    const relativa = url.slice("/jana-carta/".length) || "index.html";
+    // Enlaces viejos de la prueba local (/jana-carta/...): a la raíz.
+    if (url === "/jana-carta" || url.startsWith("/jana-carta/")) { res.writeHead(301, { location: url.slice("/jana-carta".length) || "/" }); return res.end(); }
+    const relativa = url.slice(1) || "index.html";
     const f = path.join(raiz, relativa);
     const primera = path.relative(raiz, f).split(path.sep)[0];
-    // Con separador: /jana-carta/../jana-carta-x/ no debe llegar a una carpeta hermana.
+    // Con separador: /../jana-carta-x/ no debe llegar a una carpeta hermana.
     if (!f.startsWith(raiz + path.sep) || PRIVADAS.includes(primera) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { "content-type": TIPOS[path.extname(f)] || "application/octet-stream" });
     fs.createReadStream(f).pipe(res);

@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**URL nueva (2026-12-11):** repo transferido a la organización `cafeteriajana` y renombrado `cafeteriajana.github.io`; la carta está en **`https://cafeteriajana.github.io/`** (raíz). `config.url`, QR (`img/qr.svg`), servidor local, capturas, medir-ocupacion, `package.json` y README al día. **Antes de imprimir los QR: comprobar que `https://cafeteriajana.github.io/` abre la carta tras el push** (Settings → Pages: rama `main`, carpeta `/`).
+
 **Jana Bowl (2026-12-11):** «Yogur con granola» pasa a llamarse «Jana Bowl»; foto sin girar (plátano a la derecha). En 5:4 no cabe todo: bowl entero, se corta un poco la parte de arriba del zumo y la punta del plátano.
 
 **Entrega 2026-12-11 (rama `opciones` juntada en `main`; push lo hace Adam).**
@@ -270,7 +272,7 @@ window.CARTA = {
 6. README.md, verificación con capturas, revisión del diff, actualizar memoria.
 
 ### 8. Decisiones del dueño (2026-11-30)
-- Usuario de GitHub: `kAsrAWiiibit` (dado por Adam el 30/11) → `config.url = "https://kasrawiiibit.github.io/jana-carta/"`, en minúsculas como lo sirve GitHub Pages. `img/qr.svg` generado con esa URL. Salvaguarda que se mantiene: si falta `img/qr.svg` o `config.url` lleva `TU_USUARIO`, `qr.html` muestra "QR pendiente" sin botón Imprimir.
+- (Histórico; desde el 2026-12-11 la URL es `https://cafeteriajana.github.io/`) Usuario de GitHub: `kAsrAWiiibit` (dado por Adam el 30/11) → `config.url = "https://kasrawiiibit.github.io/jana-carta/"`, en minúsculas como lo sirve GitHub Pages. `img/qr.svg` generado con esa URL. Salvaguarda que se mantiene: si falta `img/qr.svg` o `config.url` lleva `TU_USUARIO`, `qr.html` muestra "QR pendiente" sin botón Imprimir.
 - Precios: precios orientativos aprobados por Adam el 30/11, a confirmar con Jana antes de imprimir los QR. Son los de `data/carta.js` y siguen con `pendiente: true`.
 - Horario: pendiente (lo confirma Adam el 2026-12-01). En datos: `horario` con los 7 días vacíos y `horarioPendiente: true`. Mientras esté pendiente no se muestra "Abierto hoy…" ni el horario semanal (campo vacío = no se muestra).
 - Té marroquí: dos fichas, `te-vaso` y `te-tetera`.

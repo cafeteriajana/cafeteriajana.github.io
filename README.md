@@ -2,7 +2,7 @@
 
 Carta web estática que se abre desde el QR de la mesa. HTML, CSS y JavaScript sin frameworks ni paso de build: los archivos se suben tal cual a GitHub Pages. También funciona abriendo `index.html` directamente desde el disco.
 
-Dirección: `https://kasrawiiibit.github.io/jana-carta/`
+Dirección: `https://cafeteriajana.github.io/` (repositorio `cafeteriajana/cafeteriajana.github.io`; la web vive en la raíz).
 
 ## Cambiar la carta
 
@@ -34,14 +34,14 @@ Necesitan Node.js. La primera vez: `npm install` y, para las capturas, `npx play
 
 ## Imprimir el QR
 
-1. `config.url` en `data/carta.js` ya apunta a `https://kasrawiiibit.github.io/jana-carta/` y `img/qr.svg` está generado. Si cambia la dirección, edita `config.url` (en minúsculas).
+1. `config.url` en `data/carta.js` ya apunta a `https://cafeteriajana.github.io/` y `img/qr.svg` está generado. Si cambia la dirección, edita `config.url` (en minúsculas).
 2. Ejecuta `npm run qr` y sube el cambio.
 3. Abre `qr.html`, pulsa **Imprimir** y elige papel A6 (105 × 148 mm) sin márgenes.
 
 ## Publicar en GitHub Pages
 
-1. Sube el repositorio a GitHub con el nombre `jana-carta`.
+1. El repositorio es `cafeteriajana/cafeteriajana.github.io` (página de la organización: se sirve en la raíz).
 2. En **Settings → Pages**, elige *Deploy from a branch*, rama `main`, carpeta `/ (root)`.
-3. A los pocos minutos estará en `https://<usuario>.github.io/jana-carta/`.
+3. A los pocos minutos estará en `https://cafeteriajana.github.io/`.
 
-`.nojekyll` evita que GitHub procese los archivos. Todas las rutas son relativas, así que la web funciona dentro de `/jana-carta/`.
+`.nojekyll` evita que GitHub procese los archivos. Todas las rutas son relativas: la web funciona en la raíz, en una subcarpeta o abriendo el archivo en local.

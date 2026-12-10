@@ -33,7 +33,7 @@ const VISTAS = vistasArg ? vistasArg.split(",").map((v) => { const [width, heigh
 ];
 const servidor = crearServidor();
 await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
-const base = `http://127.0.0.1:${servidor.address().port}/jana-carta/`;
+const base = `http://127.0.0.1:${servidor.address().port}/`;
 
 fs.mkdirSync(salida, { recursive: true });
 const navegador = await chromium.launch();
