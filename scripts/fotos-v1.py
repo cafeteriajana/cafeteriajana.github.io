@@ -51,35 +51,24 @@ BLANCO = np.array([252, 251, 249], np.float32) / 255
 # alejar (fracción: aleja el zoom, p. ej. 0.04, si la curva del arco roza la bandeja; nunca más allá de la foto), giro (grados, solo cenitales verticales: así caben apaisadas sin cortar el plato), aprobada (foto de retocadas/: sin LUT ni ganancia ni enfoque), estilo "tal-cual" (sin madera ni blanco: recorte),
 # quitar (cajas del fondo que salen de la máscara: otro plato, pared; nunca comida ni el plato del producto)
 DECISIONES = {
-    # Foto principal: la de 45° o frontal; la cenital solo si no hay otra o si la de 45° sale cortada o es peor.
-    "ftor": {"foto": "ftor-desayuno-marroqui_45_1.jpg", "modelo": "birefnet"},
-    # beldi_45_1: el aro del mango de la sartén se solapa con otro plato del fondo y sale cortado: se queda la cenital,
-    # ahora sin "corte" (bandeja entera).
-    "desayuno-beldi": {"foto": "beldi_cenital_1.jpg", "bandeja": True},
-    # brunch-jana_45_1 solo enseña el tarro, el zumo y las aceitunas (no el plato): se queda la cenital.
-    "brunch-jana": {"foto": "brunch-jana_cenital_1.jpg", "modelo": "isnet-general-use", "casco": True},
-    # magdalenas_45_1 (bandeja de 10): la máscara rompe la bandeja y el precio es por unidad; detalle_1 es frontal.
-    "magdalenas": {"foto": "magdalenas_detalle_1.jpg", "modelo": "birefnet", "blanco": True,
-                   "alt": "Magdalena casera con trocitos de nuez en su cápsula dorada, en un plato blanco"},
-    # A = aprobada: foto de fotos-originales/retocadas/ aprobada por Adam y la clienta; se usa tal cual (sin LUT, sin
-    # ganancia ni enfoque): solo recorte, tamaño y fondo.
-    "magdalenas-integrales": {"foto": "retocadas/IMG_9105.jpg", "aprobada": True, "giro": 90, "estilo": "tal-cual", "modelo": "birefnet",
-                              "alt": "Cuatro magdalenas integrales con semillas de girasol, calabaza y sésamo en una bandeja de madera"},
-    # Tortitas: el plato sale cortado en la foto; tal cual (decisión de Adam), sin madera.
-    "tortitas-pistacho": {"foto": "nuevas/tortitas-pistacho.jpg", "modelo": "u2net", "estilo": "tal-cual", "aprobada": True,
-                          "alt": "Tortitas apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás"},
-    "roll-nutella-pistacho": {"foto": "roll-de-nutella-o-pistacho_45_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True},
-    "bizcocho-chocolate": {"foto": "bizcocho-de-chocolate_frontal_1.jpg", "modelo": "u2net", "casco": True, "enderezar": "auto"},
-    # mini-pizzas_45_1 sale cortada por los lados: se queda la cenital.
-    "mini-pizzas": {"foto": "mini-pizzas_cenital_1.jpg", "bandeja": True,
-                    "alt": "Tres mini-pizzas de verduras asadas con queso fundido en una tabla de madera, vistas desde arriba"},
-    "bocadillo": {"foto": "bocadillo_cenital_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True},
-    "bikini": {"foto": "bikini_cenital_1.jpg", "bandeja": True},
-    "pastela-brewat": {"foto": "pastela-y-brewat_cenital_1.jpg", "bandeja": True, "alejar": 0.04},  # la curva del arco rozaba la bandeja
-    "huevos-sarten": {"foto": "retocadas/IMG_9107.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet"},
-    "tostada-tomate-huevo": {"foto": "retocadas/IMG_9106.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet", "casco": True},
+    # Solo fotos aprobadas (regla de Adam, 2026-12-10): fotos-originales/aprobadas/ (las que manda la clienta) y
+    # retocadas/. Ninguna foto de la sesión de fotos (salvo el yogur, que Adam mantiene). Producto sin foto aprobada =
+    # sin foto. Todas sin LUT, ganancia ni enfoque ("aprobada"); solo encuadre y tamaño.
+    "ftor": {"foto": "aprobadas/ftor.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet",   # = retocadas/IMG_9107
+             "alt": "Ftor visto desde arriba: dos huevos en sartén de hierro sobre un plato negro, con pan, aceitunas y aceite de oliva"},
+    "brunch-jana": {"foto": "aprobadas/brunch-jana.jpg", "aprobada": True, "modelo": "birefnet"},
     "yogur-granola": {"foto": "bowl-jana_45_1.jpg", "giro": 90, "modelo": "u2net", "casco": True,
                       "alt": "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"},
+    "tostada-tomate-huevo": {"foto": "retocadas/IMG_9106.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet", "casco": True},
+    # Bandeja con muchas magdalenas que sigue fuera de la foto por los lados: se ve un trozo.
+    "magdalenas": {"foto": "aprobadas/magdalena.jpg", "aprobada": True, "modelo": "birefnet"},
+    "magdalenas-integrales": {"foto": "retocadas/IMG_9105.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet",
+                              "alt": "Cuatro magdalenas integrales con semillas de girasol, calabaza y sésamo en una bandeja de madera"},
+    "tortitas-pistacho": {"foto": "nuevas/tortitas-pistacho.jpg", "modelo": "u2net", "aprobada": True,
+                          "alt": "Tortitas apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás"},
+    # Roll.PNG era una captura del móvil: aprobadas/roll-foto.jpg es solo la foto (sin barras ni botones). Tabla
+    # vertical: girada para que quepa apaisada.
+    "roll-nutella-pistacho": {"foto": "aprobadas/roll-foto.jpg", "aprobada": True, "giro": 90, "bandeja": True},
     # bebidas: fondo blanco
     "te-marroqui": {"foto": "retocadas/IMG_9101.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
     # cafe-con-leche: sin foto (decisión de Adam, 2026-12-10); su sitio junto al té lo ocupan los batidos cremosos.

@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-10 · Fase: **fotos grandes con su fondo** en la rama `opciones` (sin merge ni push hasta el OK de Adam): platos con la foto original y su fondo (sin recorte ni madera D), encuadre 5:4 con el producto al 85 % del ancho o 94 % del alto (`scripts/medir-ocupacion.mjs`); fichas con la foto arriba a todo el ancho; portadas 5:4; "El local" oculto sin fotos del local. Antes: precios sin sello (Bebas Neue/Anton por elegir), Café con leche sin foto, Batido cremoso junto al té, IMG_9103 en tres fichas. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-10 · Fase: **solo fotos aprobadas** en la rama `opciones` (sin merge ni push hasta el OK de Adam): fotos de `aprobadas/` y `retocadas/` (más yogur y tortitas), el resto sin foto; «Para acompañar» eliminada (yogur a Desayunos); bloque «Refrescos y otras bebidas»; 6 secciones, 63 platos. Antes: fotos con su fondo original en 5:4 al 85 % del arco, precios sin sello. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |

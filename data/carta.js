@@ -68,7 +68,7 @@ window.CARTA = {
     {
       id: "desayunos", pagina: "desayunos.html", nav: "Desayunos",
       titulo: "Desayunos", cursiva: "& brunch",
-      intro: "Tres fórmulas para empezar el día. Todas incluyen bebida.",
+      intro: "Tres fórmulas para empezar el día, todas con bebida, y nuestro yogur con granola.",
       platos: [
         {
           id: "ftor", nombre: "Ftor (desayuno marroquí)", precio: 5.95,
@@ -77,7 +77,7 @@ window.CARTA = {
           bebida: "café o té de la casa",
           opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té de la casa"],
           alergenos: ["gluten", "huevo"], revisar: true,
-          webp: true, alt: "Ftor: sartén con dos huevos, aceitunas, cuenco de aceite de oliva y pan en un plato negro"
+          webp: true, alt: "Ftor visto desde arriba: dos huevos en sartén de hierro sobre un plato negro, con pan, aceitunas y aceite de oliva"
         },
         {
           id: "desayuno-beldi", nombre: "Beldi", precio: 9.50,
@@ -85,8 +85,7 @@ window.CARTA = {
           incluye: ["Msemen", "Harcha", "Baghrir", "Aceitunas", "Miel", "Mermelada", "Queso crema"],
           bebida: "café o té marroquí",
           opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
-          alergenos: ["gluten", "lacteos"], revisar: true,
-          webp: true, alt: "Desayuno Beldi en tabla de madera: huevo en sartén pequeña, msemen, harcha, miel, aceitunas y quesitos"
+          alergenos: ["gluten", "lacteos"], revisar: true
         },
         {
           id: "brunch-jana", nombre: "Brunch Jana", precio: 15.00,
@@ -100,7 +99,13 @@ window.CARTA = {
           bebida: "café o té marroquí",
           opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
           alergenos: ["gluten", "huevo", "pescado", "lacteos", "frutos-cascara"], revisar: true,
-          webp: true, alt: "Brunch Jana visto desde arriba: plato con cuatro tostadas variadas y tabla con zumo de naranja, aceitunas y yogur con granola"
+          webp: true, alt: "Brunch Jana visto desde arriba: plato blanco con cuatro tostadas (chocolate y plátano, atún, huevo, salmón y aguacate) junto a una tabla de madera con zumo de naranja"
+        },
+        {
+          id: "yogur-granola", nombre: "Yogur con granola", precio: 9.00,
+          descripcion: "Yogur, granola y frutos rojos.",
+          alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true,
+          webp: true, alt: "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"
         }
       ]
     },
@@ -164,13 +169,11 @@ window.CARTA = {
       platos: [
         {
           id: "bocadillo", nombre: "Bocadillo", precio: 6.50,
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Bocadillo envuelto en papel, cortado por la mitad, con ensalada de remolacha, pepino, tomate cherry, naranja y dos salsas"
+          alergenos: [], alergenosPendientes: true
         },
         {
           id: "bikini", nombre: "Bikini", precio: 4.80,
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Bikini cubierto de tortilla con un rollito de jamón, junto a rúcula, pepino y tomate cherry en un plato negro"
+          alergenos: [], alergenosPendientes: true
         },
         {
           id: "taco-frances", nombre: "Taco francés", precio: 7.95,
@@ -179,13 +182,11 @@ window.CARTA = {
         {
           id: "mini-pizzas", nombre: "Mini-pizzas", precio: 2.00,
           descripcion: "Mini-pizzas artesanales hechas a mano.",
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tres mini-pizzas de verduras asadas con queso fundido en una tabla de madera, vistas desde arriba"
+          alergenos: [], alergenosPendientes: true
         },
         {
           id: "pastela-brewat", nombre: "Pastela y brewat", precio: 3.50,
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tres pastelas de hojaldre con almendra laminada en un plato negro"
+          alergenos: [], alergenosPendientes: true
         }
       ]
     },
@@ -197,7 +198,7 @@ window.CARTA = {
         {
           id: "magdalenas", nombre: "Magdalenas", precio: 1.65,
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Magdalena casera con trocitos de nuez en su cápsula dorada, en un plato blanco"
+          webp: true, alt: "Magdalenas caseras con semillas y nueces en una bandeja de madera"
         },
         {
           id: "magdalenas-integrales", nombre: "Magdalenas integrales", precio: 1.95,
@@ -209,12 +210,11 @@ window.CARTA = {
           descripcion: "Roll especial de la casa, relleno de Nutella o de pistacho.",
           opciones: ["Nutella", "Pistacho"],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Roll de hojaldre cubierto de crema y trocitos de pistacho en un plato blanco cuadrado"
+          webp: true, alt: "Dos rolls de hojaldre con crema de pistacho y pistacho picado en una tabla de madera, vistos desde arriba"
         },
         {
           id: "bizcocho-chocolate", nombre: "Bizcocho de chocolate", precio: 4.80,
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tres porciones de bizcocho de chocolate con hilos de chocolate y media nuez, en una bandeja de madera"
+          alergenos: [], alergenosPendientes: true
         },
         {
           id: "tortitas-pistacho", nombre: "Tortitas de pistacho", precio: 4.90,
@@ -225,43 +225,15 @@ window.CARTA = {
       ]
     },
     {
-      id: "acompanar", pagina: "acompanar.html", nav: "Para acompañar",
-      titulo: "Para", cursiva: "acompañar",
-      intro: "Para completar tu desayuno.",
-      platos: [
-        {
-          id: "huevos-sarten", nombre: "Huevos a la sartén", precio: 4.50, pendiente: true,
-          descripcion: "Dos huevos en sartén de hierro con aceite de oliva.",
-          alergenos: ["huevo"], revisar: true,
-          webp: true, alt: "Dos huevos en sartén de hierro sobre un plato negro, con aceitunas, aceite de oliva y pan"
-        },
-        {
-          id: "yogur-granola", nombre: "Yogur con granola", precio: 9.00,
-          descripcion: "Yogur, granola y frutos rojos.",
-          alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true,
-          webp: true, alt: "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"
-        },
-        {
-          id: "miel-mermelada-queso", nombre: "Miel, mermelada y queso crema", precio: 2.50, pendiente: true,
-          descripcion: "Trío para untar.",
-          alergenos: ["lacteos"], revisar: true
-        },
-        {
-          id: "aceitunas", nombre: "Aceitunas", precio: 2.00, pendiente: true,
-          descripcion: "Verdes y moradas aliñadas.",
-          alergenos: [], revisar: true
-        }
-      ]
-    },
-    {
       id: "bebidas", pagina: "bebidas.html", nav: "Bebidas",
       titulo: "Para", cursiva: "beber",
-      intro: "Té marroquí, cafés, bebidas calientes y batidos naturales.",
+      intro: "Té marroquí, cafés, bebidas calientes, batidos naturales, refrescos y otras bebidas.",
       // Bloques dentro de la sección (carta oficial de Jana): cada plato dice el suyo en "bloque".
       bloques: [
         { id: "calientes", titulo: "Cafés y bebidas", cursiva: "calientes", nota: "Suplemento de hielo: +0,20 €" },
         { id: "naturales", titulo: "Batidos", cursiva: "naturales" },
-        { id: "especiales", titulo: "Batidos", cursiva: "especiales" }
+        { id: "especiales", titulo: "Batidos", cursiva: "especiales" },
+        { id: "otras", titulo: "Refrescos y", cursiva: "otras bebidas" }
       ],
       platos: [
         {
@@ -306,10 +278,6 @@ window.CARTA = {
         },
         {
           id: "cafe-con-leche", nombre: "Café con leche", precio: 1.90, bloque: "calientes",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "cacaolat", nombre: "Cacaolat", precio: 2.20, bloque: "calientes",
           alergenos: [], alergenosPendientes: true
         },
         {
@@ -412,6 +380,47 @@ window.CARTA = {
           id: "batido-proteinas-chocolate", nombre: "Batido de proteínas de chocolate", precio: 6.80, bloque: "especiales",
           alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Batido de proteínas de chocolate en copa alta con pajita y onzas de chocolate al pie"
+        },
+        {
+          id: "refrescos", nombre: "Refrescos", precio: 2.95, bloque: "otras",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "zumo-granini", nombre: "Zumo Granini", precio: 2.15, bloque: "otras",
+          opciones: ["Piña", "Melocotón"],
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "agua-pequena", nombre: "Agua pequeña", precio: 1.50, bloque: "otras",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "agua-grande", nombre: "Agua grande", precio: 2.50, bloque: "otras",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "cacaolat-cristal", nombre: "Cacaolat de cristal", precio: 2.75, bloque: "otras",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "cacaolat-pequeno", nombre: "Cacaolat pequeño", precio: 2.00, bloque: "otras",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "estrella-damm", nombre: "Estrella Damm", precio: 3.00, bloque: "otras",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "damm-lemon", nombre: "Damm Lemon", precio: 3.00, bloque: "otras",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "estrella-damm-quinto", nombre: "Estrella Damm 1/5", precio: 2.25, bloque: "otras",
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "copa-vino", nombre: "Copa de vino", precio: 3.00, bloque: "otras",
+          alergenos: [], alergenosPendientes: true
         }
       ]
     }

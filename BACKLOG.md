@@ -1,6 +1,12 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Solo fotos aprobadas, sin «Para acompañar», refrescos (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
+- Regla: solo fotos aprobadas (`aprobadas/` + `retocadas/`; yogur y tortitas se mantienen). Fotos nuevas: Ftor, Brunch Jana, Magdalenas, Roll. Sin foto: Beldi, Bocadillo, Bikini, Mini-pizzas, Pastela, Bizcocho (faltan fotos de la clienta).
+- «Para acompañar» eliminada: Yogur con granola a Desayunos; Huevos a la sartén, Miel/mermelada/queso crema y Aceitunas eliminados (decisión de Adam).
+- Bebidas: bloque «Refrescos y otras bebidas» (10 productos, Granini con Piña · Melocotón, alérgenos sin confirmar). Cacaolat 2,20 € de calientes eliminado.
+- Avisos: Ftor (la bandeja casi llena la foto: en 5:4 se corta un poco arriba y abajo, mango de la sartén); Magdalenas (la bandeja sigue fuera de la foto por los lados y la foto es pequeña, 1157×651: a 1200 px se ve algo blanda; mejor una foto más grande).
+
 **Fotos grandes y con su fondo (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
 - Regla nueva: platos con la foto ORIGINAL y su fondo real (sin recorte ni madera D); solo encuadre, tamaño y LUT (no en `retocadas/`). Bebidas en blanco.
 - Encuadre 5:4 (el del arco): producto al 85 % del ancho o 94 % del alto. Medido en capturas con `scripts/medir-ocupacion.mjs` (390/768/1280/1440): todos ≥ 75 % por ancho o por alto.
