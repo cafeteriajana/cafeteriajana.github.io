@@ -383,6 +383,7 @@ window.CARTA = {
         },
         {
           id: "refrescos", nombre: "Refrescos", precio: 2.95, bloque: "otras",
+          opciones: ["Coca-Cola", "Coca-Cola Zero", "Fanta naranja", "Fanta limón", "Vichy Catalan", "Fuze Tea", "Tónica"],
           alergenos: [], alergenosPendientes: true
         },
         {
