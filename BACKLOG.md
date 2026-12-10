@@ -1,7 +1,7 @@
 # BACKLOG
 
 ## >RESUME HERE
-**Bebidas con la carta oficial (2026-12-10), rama `bebidas` desde `main`: sin merge ni push hasta el OK de Adam.** Hecho:
+**Bebidas con la carta oficial (2026-12-10), fusionada en `main` (OK de Adam); push lo lanza Adam.** Hecho:
 - 3 bloques en Bebidas: Cafés y bebidas calientes (13 de la lista oficial + Té marroquí; nota "Suplemento de hielo: +0,20 €"), Batidos naturales (9) y Batidos especiales (8, Tropical solo aquí). Nombres y precios de la lista oficial (Café solo baja a 1,50 €, ya no orientativo).
 - "Batido de fruta del dragón" → **Dragón rojo** (6,25 €, misma foto; id `dragon-rojo`, WebP renombradas). **Zah zah** pasa de Dulces a Batidos especiales con su foto y la descripción oficial.
 - Fotos solo en Té, Café con leche, Zumo, Dragón rojo, Zah zah y Batido de proteínas; el resto, lista compacta de precios (precio a la derecha; en ordenador, dos columnas).
@@ -11,7 +11,7 @@
 - **Confirmar con la dueña** (no salen en la lista oficial; se dejan sin tocar): **Té marroquí** (2,50 €, en el bloque de calientes), **Zumo de naranja** (3,00 €, en Batidos naturales) y **Batido de proteínas de chocolate** (6,80 €, en Batidos especiales); como llevan foto, salen arriba de su bloque, con las fichas con foto.
 - **Confirmar que el Cortado especial cuesta 1,50 €** (menos que el cortado normal, 1,60 €); lleva `pendiente: true`.
 - Alérgenos de todas las bebidas nuevas.
-- OK de Adam a la rama `bebidas` → merge en `main` y push (lo lanza Adam).
+- `bebidas` fusionada en `main` (2026-12-10); push lo lanza Adam.
 
 **Entrega v1 (2026-12-10), fusionada en `main` (OK de Adam); push lo lanza Adam.** Hecho:
 - Fotos con el mismo tamaño y centrado que Ftor (`npm run fotos-v1` + `node scripts/procesar-fotos.mjs --estilo auto`). Beldi igualada (los extremos de la bandeja casi enteros); Bikini alejada sobre mesa D; Bizcocho enderezado y centrado; Magdalenas con otra foto (`magdalenas_detalle_1`: una magdalena en plato blanco).

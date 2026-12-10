@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-10 · Fase: **bebidas oficiales** en la rama `bebidas` (sin merge ni push hasta el OK de Adam): Bebidas con la carta oficial de Jana en 3 bloques (Cafés y bebidas calientes, Batidos naturales, Batidos especiales), lista compacta de precios para los que no tienen foto. Antes: entrega v1 en `main` y publicada. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-10 · Fase: **bebidas oficiales** en `main` (rama `bebidas` fusionada; push lo lanza Adam): Bebidas con la carta oficial de Jana en 3 bloques (Cafés y bebidas calientes, Batidos naturales, Batidos especiales), lista compacta de precios para los que no tienen foto. Antes: entrega v1 en `main` y publicada. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |
