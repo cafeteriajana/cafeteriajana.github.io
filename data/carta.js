@@ -36,7 +36,7 @@ window.CARTA = {
     instagram: "",
     wifi: null,      // true / false; null = no se muestra
     terraza: null,   // true / false; null = no se muestra
-    fotos: ["fachada", "interior-1", "interior-2", "barra"],
+    fotos: [],   // fotos del local: pendientes (img/local/<nombre>.jpg); vacío = no se muestra el apartado
     // Varios tramos por día: [["08:00","13:00"],["17:00","20:00"]]; [] = cerrado.
     horarioPendiente: true,
     horario: { lun: [], mar: [], mie: [], jue: [], vie: [], sab: [], dom: [] }
@@ -63,7 +63,7 @@ window.CARTA = {
     {
       id: "desayunos", pagina: "desayunos.html", nav: "Desayunos",
       titulo: "Desayunos", cursiva: "& brunch",
-      intro: "Cuatro fórmulas para empezar el día. Todas incluyen bebida.",
+      intro: "Tres fórmulas para empezar el día. Todas incluyen bebida.",
       platos: [
         {
           id: "ftor", nombre: "Ftor (desayuno marroquí)", precio: 5.95,
@@ -80,13 +80,6 @@ window.CARTA = {
           bebida: "café o té marroquí",
           alergenos: ["gluten", "lacteos"], revisar: true,
           webp: true, alt: "Desayuno Beldi en tabla de madera: huevo en sartén pequeña, msemen, harcha, miel, aceitunas y quesitos"
-        },
-        {
-          id: "mini-brunch-jana", nombre: "Mini Brunch Jana", precio: 9.50,
-          descripcion: "Lo justo para empezar bien el día.",
-          incluye: ["2 tostadas a elegir", "Zumo de naranja (pequeño)", "Aceitunas"],
-          bebida: "café o té marroquí",
-          alergenos: ["gluten"], revisar: true
         },
         {
           id: "brunch-jana", nombre: "Brunch Jana", precio: 15.00,
@@ -195,7 +188,7 @@ window.CARTA = {
         {
           id: "magdalenas", nombre: "Magdalenas", precio: 1.65,
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Magdalenas caseras en cápsulas doradas sobre una tabla de madera, vistas desde arriba"
+          webp: true, alt: "Magdalena casera con trocitos de nuez en su cápsula dorada, en un plato blanco"
         },
         {
           id: "magdalenas-integrales", nombre: "Magdalenas integrales", precio: 1.95,
@@ -233,7 +226,8 @@ window.CARTA = {
         {
           id: "yogur-granola", nombre: "Yogur con granola", precio: 4.00, pendiente: true,
           descripcion: "Yogur, granola y frutos rojos.",
-          alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true
+          alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true,
+          webp: true, alt: "Bowl de yogur con granola, frutos rojos y plátano en un plato blanco, con un vasito de zumo de naranja"
         },
         {
           id: "miel-mermelada-queso", nombre: "Miel, mermelada y queso crema", precio: 2.50, pendiente: true,
@@ -253,15 +247,10 @@ window.CARTA = {
       intro: "Té marroquí, café, zumos y batidos.",
       platos: [
         {
-          id: "te-vaso", nombre: "Té marroquí", precio: 2.50,
-          descripcion: "Té verde con hierbabuena fresca.",
+          id: "te-marroqui", nombre: "Té marroquí", precio: 2.50,
+          descripcion: "Té verde con hierbabuena fresca, servido en tetera.",
           alergenos: [], revisar: true,
-          webp: true, alt: "Tetera plateada y vaso de té marroquí con hierbabuena sobre un tapete bordado y bandeja plateada"
-        },
-        {
-          id: "te-tetera", nombre: "Té marroquí (tetera)", precio: 4.50, pendiente: true,
-          descripcion: "Tetera para compartir.",
-          alergenos: [], revisar: true
+          webp: true, alt: "Tetera plateada de té marroquí con un vaso de té con hierbabuena sobre una bandeja plateada"
         },
         {
           id: "cafe", nombre: "Café solo", precio: 1.60, pendiente: true,
