@@ -1,13 +1,14 @@
 # BACKLOG
 
 ## >RESUME HERE
-**Fotos automáticas (2026-12-10), rama `fotos-auto`, sin merge ni push: esperar el OK de Adam a la carta de prueba** (`npm run servir -- --estilos` → `/estilos/carta-prueba/`). Regenerar: `npm run fotos-auto && npm run carta-prueba`.
-- Elegidas (todas enteras y centradas, revisadas a 390 y 1280): Ftor cenital_2 (D), Beldi cenital_1 (mesa real reflejada), Brunch Jana cenital_1 (D), Bowl Jana 45_1 (D, no está en la carta), Magdalenas cenital_1 girada (mesa real), Magdalenas integrales 45_1 (D, una en plato blanco), Roll cenital_2 (D), Bizcocho frontal_1 (D), Mini-pizzas cenital_1 (D con la tabla: no había mesa para reflejar), Bocadillo cenital_1 (D), Pastela cenital_1 (mesa real), Té frontal_1 (A, con tetera), Café con leche 45_1 (cenital: D con el plato; la taza vista desde arriba no transparenta mesa), Zumo, batidos y Zah zah frontal (A; Zah zah frontal_2).
-- `alt` nuevo en la carta de prueba para Mini-pizzas, Magdalenas integrales y Té; al aplicar a la carta real, copiarlos a `data/carta.js` (están en `DECISIONES`).
-- **Repetir**: Bikini (el plato negro toca el borde en las dos fotos; se queda la foto actual).
-- Margen justo por la foto: Pastela (8 %). Magdalenas y Beldi salen pequeñas (bandeja muy alargada; Magdalenas es además portada de "Algo dulce").
-- En ordenador el sello de precio tapa la esquina superior derecha de las bandejas anchas (ya pasaba en la carta real); decidir si se mueve el sello.
-- Al aprobar: aplicar a `img/platos/` (procesar-fotos `--estilo auto` sin `--destino`), copiar los `alt`, capturas y commit.
+**Fotos automáticas aplicadas (2026-12-10), en `main` (fusionada `fotos-auto`); push lo lanza Adam.** `img/platos/` con las fotos de `npm run fotos-auto` (`procesar-fotos --estilo auto`), `alt` nuevos en Mini-pizzas, Magdalenas integrales y Té; Café con leche en D (decidido por Adam). Sello de precio en ordenador abajo a la derecha, fuera de la foto. `check.sh` y capturas 390/1280 (y 1100) revisadas.
+**Después del push**, cuando Adam confirme que se ve bien: borrar los `.jpg` que ya no se usan: `img/platos/{brunch-jana,desayuno-beldi,ftor,te-vaso,zumo-naranja}.jpg` (comprobar antes con el script de `cargar-carta.mjs` que siguen sin usarse).
+
+**Pendiente:**
+- Fotos por repetir: **Bikini** (el plato negro toca el borde en las dos fotos; sigue la foto anterior), **Taco francés** (sin foto). **Magdalenas** y **Beldi** en un plato o tabla más corta (ahora salen pequeñas por lo alargado de la bandeja). Tras repetir: copiar a `fotos-originales/`, ajustar `DECISIONES` en `scripts/fotos-auto.py`, `npm run fotos-auto -- --solo <id>` y `node scripts/procesar-fotos.mjs --estilo auto --solo <id>`.
+- **Alérgenos** sin confirmar (ver lista abajo).
+- **Precios** por confirmar (ver abajo).
+- **Secciones** Salados y Dulces: confirmar con la dueña.
 
 **Edición con open source (2026-12-10), rama `prueba-estilos`, sin merge ni push.** Hecho:
 - BiRefNet en local sustituye a rembg en 5 de los 7 platos D (mismas máscaras: son los mismos pesos). Brunch Jana y Bowl Jana se quedan con rembg (BiRefNet pierde la tabla y el plato blanco). BiRefNet_HR no cabe en 16 GB.

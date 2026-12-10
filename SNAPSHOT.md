@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-10 · Fase: **fotos v1** en `main`; en la rama `fotos-auto` (sale de `prueba-estilos`), **fotos automáticas**: foto, encuadre entero y estilo decididos por `scripts/fotos-auto.py`; carta de prueba en `/estilos/carta-prueba/` esperando el OK de Adam (la carta real no cambia). Sesión de fotos incompleta: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-10 · Fase: **fotos automáticas** en `main` (rama `fotos-auto` fusionada; push pendiente de Adam): 17 platos con foto nueva elegida y encuadrada por `scripts/fotos-auto.py` (producto entero centrado, estilo D para sólidos y A cálida para bebidas); sello de precio en ordenador bajado a la esquina inferior. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |

@@ -178,7 +178,7 @@ window.CARTA = {
           id: "mini-pizzas", nombre: "Mini-pizzas", precio: 2.00,
           descripcion: "Mini-pizzas artesanales hechas a mano.",
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Mini-pizza de verduras asadas con queso fundido en un plato blanco cuadrado"
+          webp: true, alt: "Tres mini-pizzas de verduras asadas con queso fundido en una tabla de madera, vistas desde arriba"
         },
         {
           id: "pastela-brewat", nombre: "Pastela y brewat", precio: 3.50,
@@ -200,7 +200,7 @@ window.CARTA = {
         {
           id: "magdalenas-integrales", nombre: "Magdalenas integrales", precio: 1.95,
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Cuatro magdalenas integrales con semillas de sésamo, girasol y calabaza en una tabla de madera"
+          webp: true, alt: "Magdalena integral con semillas de girasol y calabaza en un plato blanco"
         },
         {
           id: "roll-nutella-pistacho", nombre: "Roll de Nutella o pistacho", precio: 4.80,
@@ -256,7 +256,7 @@ window.CARTA = {
           id: "te-vaso", nombre: "Té marroquí", precio: 2.50,
           descripcion: "Té verde con hierbabuena fresca.",
           alergenos: [], revisar: true,
-          webp: true, alt: "Vaso de té marroquí con hojas de hierbabuena sobre un tapete bordado y bandeja plateada"
+          webp: true, alt: "Tetera plateada y vaso de té marroquí con hierbabuena sobre un tapete bordado y bandeja plateada"
         },
         {
           id: "te-tetera", nombre: "Té marroquí (tetera)", precio: 4.50, pendiente: true,
