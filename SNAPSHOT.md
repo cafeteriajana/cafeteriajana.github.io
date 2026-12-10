@@ -1,6 +1,6 @@
 # SNAPSHOT · estado actual
 
-Fecha: 2026-12-10 · Fase: **solo fotos aprobadas** en la rama `opciones` (sin merge ni push hasta el OK de Adam): fotos de `aprobadas/` y `retocadas/` (más yogur y tortitas), el resto sin foto; «Para acompañar» eliminada (yogur a Desayunos); bloque «Refrescos y otras bebidas»; 6 secciones, 63 platos. Antes: fotos con su fondo original en 5:4 al 85 % del arco, precios sin sello. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
+Fecha: 2026-12-10 · Fase: **solo fotos aprobadas** en la rama `opciones` (sin merge ni push hasta el OK de Adam): fotos de `aprobadas/` y `retocadas/` (más yogur y tortitas), el resto sin foto; «Para acompañar» eliminada (yogur a Desayunos); bloque «Refrescos y otras bebidas»; 6 secciones, 63 platos. Antes: fotos con su fondo original en 5:4 al 85 % del arco, precios sin sello. Copas de IMG_9103 recortadas enteras (máscara de la foto entera + `zona`); bebidas al 86 % del alto; Refrescos con opciones. Pendiente: ver `>RESUME HERE` de `BACKLOG.md`.
 
 ## Archivos
 | Archivo | Qué hace |

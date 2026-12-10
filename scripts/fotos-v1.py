@@ -73,13 +73,14 @@ DECISIONES = {
     "te-marroqui": {"foto": "retocadas/IMG_9101.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
     # cafe-con-leche: sin foto (decisión de Adam, 2026-12-10); su sitio junto al té lo ocupan los batidos cremosos.
     # Dragón rojo, zumo de naranja y proteínas de chocolate en una ficha (variantes), con la foto de las tres.
-    # IMG_9103 (tres copas) en tres franjas: retocadas/recortes/IMG_9103-<copa>.jpg (solo recorte, sin tocar píxeles).
+    # IMG_9103 (tres copas): retocadas/recortes/IMG_9103-<copa>.jpg es solo un recorte (sin tocar píxeles) alrededor de la
+    # copa entera con su adorno (caja de su trozo de IMG_9103-mascara.png, BiRefNet sobre la foto entera, + 3 %); "zona"
+    # (IMG_9103-<copa>-zona.png) deja fuera de la máscara lo que asoma de las copas de al lado.
     # Cada copa conserva el adorno de la mesa que tapa parte de su pie (frutos rojos, gajo de naranja, chocolate):
     # quitarlo dejaría el pie con un agujero y no se inventa.
-    "dragon-rojo": {"foto": "retocadas/recortes/IMG_9103-dragon.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
-    "zumo-naranja": {"foto": "retocadas/recortes/IMG_9103-naranja.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet",
-                     "quitar": [[0.9, 0, 1, 0.162], [0.95, 0.15, 1, 0.2]]},  # pajita del batido de chocolate que entra en la franja
-    "batido-proteinas-chocolate": {"foto": "retocadas/recortes/IMG_9103-chocolate.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
+    "dragon-rojo": {"foto": "retocadas/recortes/IMG_9103-dragon.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet", "zona": "retocadas/recortes/IMG_9103-dragon-zona.png"},
+    "zumo-naranja": {"foto": "retocadas/recortes/IMG_9103-naranja.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet", "zona": "retocadas/recortes/IMG_9103-naranja-zona.png"},
+    "batido-proteinas-chocolate": {"foto": "retocadas/recortes/IMG_9103-chocolate.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet", "zona": "retocadas/recortes/IMG_9103-chocolate-zona.png"},
     "zah-zah": {"foto": "retocadas/IMG_9102.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
     # Junto al té (no es portada de sección): basta con que quepa en la ficha (ancho 0,87), así sale más grande.
     "batidos-cremosos": {"foto": "retocadas/IMG_9098.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet",
@@ -92,12 +93,16 @@ OCUPACION = 0.587          # medida en ftor-desayuno-marroqui_cenital_2.jpg (ent
 # (lo que llegue antes), centrado y sin cortar. Platos: foto original con su fondo; bebidas: fondo blanco.
 ASPECTO = 0.8
 OBJ_ANCHO, OBJ_ALTO = 0.85, 0.94
+OBJ_ALTO_BEBIDA = 0.86   # bebidas: más aire arriba para que la pajita no toque la curva del arco
 
 
 def mascara(d, img):
     """Máscara (PIL L, tamaño de img) del producto entero con su plato o bandeja. "quitar": cajas [x0, y0, x1, y1]
     en fracción de la foto que se sacan de la máscara (objetos del fondo, nunca comida ni el plato del producto)."""
     m = _mascara(d, img)
+    if d.get("zona"):   # máscara de la foto entera (PNG del tamaño de la foto): solo cuenta lo que cae dentro
+        z = np.asarray(Image.open(pr.ORIG / d["zona"]).convert("L").resize(img.size, Image.NEAREST))
+        m = Image.fromarray(np.minimum(np.asarray(m), z))
     if d.get("quitar"):
         a = np.asarray(m).copy()
         for x0, y0, x1, y1 in d["quitar"]:
@@ -274,7 +279,8 @@ def main():
         toca = bool(x0 <= 3 or y0 <= 3 or x1 >= img.width - 3 or y1 >= img.height - 3)
         avisos = ["el producto toca el borde de la foto original"] if toca else []
         # Encuadre 5:4 (lo que enseña el arco): el producto llena OBJ_ANCHO del ancho o OBJ_ALTO del alto.
-        cw = max(pw / OBJ_ANCHO, ph / (OBJ_ALTO * ASPECTO)) * (1 + d.get("alejar", 0))
+        alto_obj = OBJ_ALTO_BEBIDA if d.get("estilo") == "blanco" else OBJ_ALTO
+        cw = max(pw / OBJ_ANCHO, ph / (alto_obj * ASPECTO)) * (1 + d.get("alejar", 0))
         if bebida:   # fondo blanco: el lienzo puede ser mayor que la foto (el fondo se sustituye)
             lado = int(np.ceil(cw))
             lz, mz = recorte(img, m, b, lado)

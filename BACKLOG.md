@@ -1,6 +1,10 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Copas de IMG_9103 enteras y refrescos con opciones (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
+- Batido de proteínas: la franja anterior cortaba el borde izquierdo de la copa (en la original está entera). Ahora los tres recortes salen de la máscara de la foto entera; ninguna copa está cortada ni tapada en la original. Bebidas al 86 % del alto (pajitas lejos de la curva del arco).
+- Refrescos: opciones Coca-Cola · Coca-Cola Zero · Fanta naranja · Fanta limón · Vichy Catalan · Fuze Tea · Tónica.
+
 **Solo fotos aprobadas, sin «Para acompañar», refrescos (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
 - Regla: solo fotos aprobadas (`aprobadas/` + `retocadas/`; yogur y tortitas se mantienen). Fotos nuevas: Ftor, Brunch Jana, Magdalenas, Roll. Sin foto: Beldi, Bocadillo, Bikini, Mini-pizzas, Pastela, Bizcocho (faltan fotos de la clienta).
 - «Para acompañar» eliminada: Yogur con granola a Desayunos; Huevos a la sartén, Miel/mermelada/queso crema y Aceitunas eliminados (decisión de Adam).
