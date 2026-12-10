@@ -1,11 +1,18 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Fotos aprobadas, batidos y tortitas (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
+- Regla nueva: las fotos de `fotos-originales/retocadas/` están aprobadas por Adam y la clienta y van tal cual (sin LUT): solo recorte, tamaño y fondo.
+- Té marroquí (IMG_9101) y Zah zah (IMG_9102) en blanco; Huevos a la sartén (IMG_9107) y Tostada tomate y huevo (IMG_9106) en madera D; Magdalenas integrales (IMG_9105) **tal cual** (la bandeja sale cortada en la foto). IMG_9099 no se usa.
+- **Grupo** «Dragón rojo, zumo de naranja y proteínas» (IMG_9103) en Batidos especiales: una ficha con la foto de las tres y su precio en cada línea (6,25 / 3,00 orientativo / 6,80). El Zumo de naranja sale de «Batidos naturales» (decisión de Adam).
+- **Bloque nuevo «Batidos cremosos»** (IMG_9098): «Batido cremoso», Frappé · Matcha · Limón, **5,50 € orientativo** (`pendiente`), alérgenos sin confirmar. **Confirmar precio con Jana.**
+- **Tortitas de pistacho** en Dulces a 4,90 € (precio de Adam), foto tal cual; descripción orientativa ("Tortitas con crema de pistacho y pistacho picado."), alérgenos sin confirmar. La rama `fotos-nuevas` queda superada (su zumo nuevo ya no se usa).
+- La foto de Huevos a la sartén (IMG_9107) enseña también aceitunas, aceite y pan, como el Ftor.
+
 **Opciones y foto principal (2026-12-10), rama `opciones` desde `retoque`: sin merge ni push hasta el OK de Adam.**
 - Opciones como etiquetas visibles bajo el nombre (sin desplegables): Ftor "Incluye bebida: Café · Té de la casa", Beldi y Brunch "Café · Té marroquí", Roll "Nutella · Pistacho" (sin foto del de Nutella: cuando la haya, se pone), Batido al gusto "Base: Leche · Zumo de naranja" (las frutas no se listan: no están en la carta oficial).
 - Foto principal a 45° o frontal: **Ftor** y **Roll** pasan a 45°. Siguen igual: Magdalenas integrales, Yogur (45°), Bizcocho, Magdalenas (detalle frontal) y bebidas (frontal).
 - **Avisos (se queda la cenital):** Beldi (en la de 45° el aro del mango de la sartén se solapa con otro plato del fondo y sale cortado); Brunch (la de 45° solo enseña el tarro, el zumo y las aceitunas); Mini-pizzas (la de 45° sale cortada por los lados). Magdalenas: la de 45° (bandeja de 10) se descarta porque la máscara rompe la bandeja y el precio es por unidad; sigue la frontal de detalle. Bocadillo, Bikini y Pastela solo tienen cenital.
-- **Fotos de `fotos-originales/retocadas/` (IMG_9098–9107) NO usadas**: las 8 llevan credencial C2PA de Claude ("may have created or modified") y tienen comida y objetos añadidos (granos de café en el plato, frutas y chocolate en la mesa de los batidos), contra la regla de no usar IA generativa sobre la comida. Pendiente de que Adam decida. IMG_9098 son tres bebidas que no están en la carta.
 - Mejora futura: galería de varias fotos por producto (deslizable), cuando Adam lo pida.
 
 **Retoque de color (2026-12-10), rama `retoque` desde `main`: sin merge ni push hasta el OK de Adam.**

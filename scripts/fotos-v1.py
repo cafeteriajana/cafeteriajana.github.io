@@ -48,6 +48,7 @@ BLANCO = np.array([252, 251, 249], np.float32) / 255
 
 # id: foto, estilo (D | blanco), mascara (modelo), zona (bandeja con GrabCut), blanco/casco (retoques de máscara),
 # enderezar ("auto" = eje largo de la bandeja en horizontal), corte (prioriza el tamaño), cenital (bebida vista desde arriba),
+# aprobada (foto de retocadas/: sin LUT ni ganancia ni enfoque), estilo "tal-cual" (sin madera ni blanco: recorte),
 # quitar (cajas del fondo que salen de la máscara: otro plato, pared; nunca comida ni el plato del producto)
 DECISIONES = {
     # Foto principal: la de 45° o frontal; la cenital solo si no hay otra o si la de 45° sale cortada o es peor.
@@ -60,8 +61,13 @@ DECISIONES = {
     # magdalenas_45_1 (bandeja de 10): la máscara rompe la bandeja y el precio es por unidad; detalle_1 es frontal.
     "magdalenas": {"foto": "magdalenas_detalle_1.jpg", "modelo": "birefnet", "blanco": True,
                    "alt": "Magdalena casera con trocitos de nuez en su cápsula dorada, en un plato blanco"},
-    "magdalenas-integrales": {"foto": "magdalenas-integrales_45_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True,
-                              "alt": "Magdalena integral con semillas de girasol y calabaza en un plato blanco"},
+    # A = aprobada: foto de fotos-originales/retocadas/ aprobada por Adam y la clienta; se usa tal cual (sin LUT, sin
+    # ganancia ni enfoque): solo recorte, tamaño y fondo.
+    "magdalenas-integrales": {"foto": "retocadas/IMG_9105.jpg", "aprobada": True, "estilo": "tal-cual", "modelo": "birefnet",
+                              "alt": "Cuatro magdalenas integrales con semillas de girasol, calabaza y sésamo en una bandeja de madera"},
+    # Tortitas: el plato sale cortado en la foto; tal cual (decisión de Adam), sin madera.
+    "tortitas-pistacho": {"foto": "nuevas/tortitas-pistacho.jpg", "modelo": "u2net", "estilo": "tal-cual", "aprobada": True,
+                          "alt": "Tortitas apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás"},
     "roll-nutella-pistacho": {"foto": "roll-de-nutella-o-pistacho_45_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True},
     "bizcocho-chocolate": {"foto": "bizcocho-de-chocolate_frontal_1.jpg", "modelo": "u2net", "casco": True, "enderezar": "auto"},
     # mini-pizzas_45_1 sale cortada por los lados: se queda la cenital.
@@ -70,16 +76,18 @@ DECISIONES = {
     "bocadillo": {"foto": "bocadillo_cenital_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True},
     "bikini": {"foto": "bikini_cenital_1.jpg", "bandeja": True},
     "pastela-brewat": {"foto": "pastela-y-brewat_cenital_1.jpg", "bandeja": True},
+    "huevos-sarten": {"foto": "retocadas/IMG_9107.jpg", "aprobada": True, "modelo": "birefnet"},
+    "tostada-tomate-huevo": {"foto": "retocadas/IMG_9106.jpg", "aprobada": True, "modelo": "birefnet", "casco": True},
     "yogur-granola": {"foto": "bowl-jana_45_1.jpg", "modelo": "u2net", "casco": True,
                       "alt": "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"},
     # bebidas: fondo blanco
-    "te-marroqui": {"foto": "te-marroqui_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet",
-                    "alt": "Tetera plateada de té marroquí con un vaso de té con hierbabuena sobre una bandeja plateada"},
+    "te-marroqui": {"foto": "retocadas/IMG_9101.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
     "cafe-con-leche": {"foto": "cafe-con-leche_45_1.jpg", "estilo": "blanco", "modelo": "isnet-general-use", "cenital": True},
-    "zumo-naranja": {"foto": "zumo-de-naranja_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet", "pie": True},
-    "dragon-rojo": {"foto": "batido-de-fruta-del-dragon_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet", "pie": True},
-    "batido-proteinas-chocolate": {"foto": "batido-de-proteinas-de-chocolate_frontal_1.jpg", "estilo": "blanco", "modelo": "birefnet", "pie": True},
-    "zah-zah": {"foto": "zah-zah_frontal_2.jpg", "estilo": "blanco", "modelo": "birefnet"},
+    # Dragón rojo, zumo de naranja y proteínas de chocolate en una ficha (variantes), con la foto de las tres.
+    "batidos-dragon-naranja-chocolate": {"foto": "retocadas/IMG_9103.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
+    "zah-zah": {"foto": "retocadas/IMG_9102.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
+    "batidos-cremosos": {"foto": "retocadas/IMG_9098.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
+    # retocadas/IMG_9099 (café): no se usa (decisión de Adam).
 }
 REFERENCIA = "ftor"
 OCUPACION = 0.587          # medida en ftor-desayuno-marroqui_cenital_2.jpg (entrega v1)
@@ -195,7 +203,7 @@ def aclarar_cristal(arr, a, pie=False):
     return arr * (1 - parecido[..., None] * 0.85) + claro * (parecido[..., None] * 0.85)
 
 
-def estilo_blanco(lz, mz, cenital, pie=False):
+def estilo_blanco(lz, mz, cenital, pie=False, enfoque=True):
     lado = lz.size[0]
     a = np.asarray(mz).astype(np.float32) / 255
     if cenital:   # vista desde arriba: sombra de contacto como en D, más suave
@@ -208,10 +216,10 @@ def estilo_blanco(lz, mz, cenital, pie=False):
     prod = arr if RETOQUE else pm.tono(np.clip(arr * pm.ganancia(arr, a > 0.5, fuerza=0.6), 0, 1))
     fondo = BLANCO * (1 - s[..., None] * 0.55)
     out = prod * a[..., None] + fondo * (1 - a[..., None])
-    return pm.enfocar(pe.a_img(out))
+    return pm.enfocar(pe.a_img(out)) if enfoque else pe.a_img(out)
 
 
-def estilo_d(img, m):
+def estilo_d(img, m, enfoque=True):
     """Estilo D con el producto ya retocado: la madera y su sombra pasan por el tono de siempre (igual que antes);
     el producto no, porque ya lleva el retoque de Jana."""
     if not RETOQUE:
@@ -221,14 +229,15 @@ def estilo_d(img, m):
     s = pr.sombras(alfa, min(w, h) / 1200)[..., None]
     fondo = pm.tono(pr.madera(w, h) * (1 - s * 0.62))
     a = (np.asarray(alfa).astype(np.float32) / 255)[..., None]
-    return pm.enfocar(pe.a_img(pe.a_np(img) * a + fondo * (1 - a)))
+    out = pe.a_img(pe.a_np(img) * a + fondo * (1 - a))
+    return pm.enfocar(out) if enfoque else out
 
 
 def preparar(d):
     """Foto a LARGO px, máscara y caja del producto (enderezados si hace falta)."""
     img = pr.a_largo(pr.abrir(d["foto"], d.get("giro", 0)), LARGO)
     m = mascara(d, img)                     # la máscara se calcula sobre la foto sin retocar
-    if RETOQUE:                              # ganancia (mismo blanco de partida) y retoque de Jana, antes del recorte
+    if RETOQUE and not d.get("aprobada"):    # ganancia (mismo blanco de partida) y retoque de Jana, antes del recorte
         arr = pe.a_np(img)
         zona = np.asarray(m.resize(img.size)) > 128
         g = pm.ganancia(arr, zona, fuerza=0.6 if d.get("estilo") == "blanco" else 0.7)
@@ -254,10 +263,19 @@ def main():
         if solo and id_ not in solo:
             continue
         img, m, b, giro = preparar(d)
+        if d.get("estilo") == "tal-cual":   # sin madera ni blanco: el cuadrado más grande de la foto, centrado en el producto
+            lado = min(img.size)
+            cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+            X = int(min(max(round(cx - lado / 2), 0), img.width - lado)); Y = int(min(max(round(cy - lado / 2), 0), img.height - lado))
+            img.crop((X, Y, X + lado, Y + lado)).resize((LADO_FINAL, LADO_FINAL), Image.LANCZOS).save(SALIDA / f"{id_}.jpg", quality=92)
+            informe[id_] = {**d, "estado": "ok", "estilo": "tal cual"}
+            print(f"✓ {id_}: tal cual (recorte de la foto)", flush=True)
+            continue
         bebida = d.get("estilo") == "blanco"
         lado = lado_para(b, ocupacion, ancho, MARGEN_BEBIDA if bebida else MARGEN_MIN, d.get("corte", False))
         lz, mz = recorte(img, m, b, lado)
-        final = estilo_blanco(lz, mz, d.get("cenital"), d.get("pie", False)) if bebida else estilo_d(lz, mz)
+        enf = not d.get("aprobada")
+        final = estilo_blanco(lz, mz, d.get("cenital"), d.get("pie", False), enf) if bebida else estilo_d(lz, mz, enf)
         final.resize((LADO_FINAL, LADO_FINAL), Image.LANCZOS).save(SALIDA / f"{id_}.jpg", quality=92)
         x0, y0, x1, y1 = b
         occ = np.sqrt((x1 - x0) * (y1 - y0)) / lado

@@ -193,7 +193,8 @@
   function ficha(p, i) {
     return '<article class="ficha" id="' + esc(p.id) + '">' +
       '<figure class="ficha-foto">' + fotoPlato(p, p.alt || p.nombre, { sizes: SIZES_FICHA, marcador: p.nombre }) +
-      '<figcaption class="sello">' + I.sello() + '<span class="sello-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</span></figcaption></figure>" +
+      (vacio(p.variantes) ? '<figcaption class="sello">' + I.sello() + '<span class="sello-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</span></figcaption>" : "") +
+      "</figure>" +
       '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" +
       "<h2>" + esc(p.nombre) + "</h2>" + opciones(p) + cuerpoFicha(p) + "</div></article>";
   }
@@ -207,6 +208,11 @@
   }
   // Opciones o sabores: etiquetas pequeñas bajo el nombre, siempre visibles ("Nutella · Pistacho").
   function opciones(p) {
+    if (!vacio(p.variantes)) {   // varios productos en una ficha: cada etiqueta con su precio
+      return '<p class="opciones opciones-precio">' + p.variantes.map(function (v) {
+        return '<span class="opcion">' + esc(v.nombre) + ' <span class="opcion-precio"><span class="sr">: </span>' + precio(v.precio) + "</span></span>";
+      }).join("") + "</p>";
+    }
     if (vacio(p.opciones)) return "";
     return '<p class="opciones">' + (vacio(p.opcionesTitulo) ? '<span class="sr">Opciones: </span>' :
       '<span class="opciones-titulo">' + esc(p.opcionesTitulo) + "</span>") +
@@ -282,6 +288,7 @@
     var pend = [], rev = [];
     todosLosPlatos().forEach(function (x) {
       if (x.plato.pendiente) pend.push(x.plato.nombre + " (" + precio(x.plato.precio) + ")");
+      (x.plato.variantes || []).forEach(function (v) { if (v.pendiente) pend.push(v.nombre + " (" + precio(v.precio) + ")"); });
       if (x.plato.revisar) rev.push(x.plato.nombre);
     });
     if (pend.length && window.console) console.warn("[Jana] Precios pendientes de confirmar (" + pend.length + "): " + pend.join(", "));

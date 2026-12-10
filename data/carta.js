@@ -10,6 +10,8 @@
  * - opciones: ["Nutella", "Pistacho"] → etiquetas pequeñas bajo el nombre, siempre visibles
  *   ("Nutella · Pistacho"); opcionesTitulo (opcional) va delante ("Incluye bebida:").
  *   Si el plato tiene opciones, no se pinta además la pastilla de "bebida".
+ * - variantes: [{ nombre, precio, pendiente }] → una sola ficha (una foto) para varios productos
+ *   con precios distintos: cada etiqueta lleva su precio y la ficha no lleva sello ni "precio".
  * - alergenosPendientes: true → alérgenos sin confirmar: alergenos va vacío y la web
  *   muestra "Consulta los alérgenos al personal" (nunca alérgenos estimados).
  * - webp: true → foto nueva img/platos/<id>-600.webp y <id>-1200.webp (npm run procesar-fotos);
@@ -117,7 +119,8 @@ window.CARTA = {
         {
           id: "tostada-tomate-huevo", nombre: "Tomate y huevo", precio: 6.95,
           descripcion: "Tomate, hojas verdes y huevo a la plancha.",
-          alergenos: ["gluten", "huevo"], revisar: true
+          alergenos: ["gluten", "huevo"], revisar: true,
+          webp: true, alt: "Tostada con huevo y semillas en un plato negro, con aceitunas, pepino, ensalada con tomates cherry y rodajas de naranja"
         },
         {
           id: "tostada-salmon-aguacate", nombre: "Salmón y aguacate", precio: 6.95,
@@ -201,7 +204,7 @@ window.CARTA = {
         {
           id: "magdalenas-integrales", nombre: "Magdalenas integrales", precio: 1.95,
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Magdalena integral con semillas de girasol y calabaza en un plato blanco"
+          webp: true, alt: "Cuatro magdalenas integrales con semillas de girasol, calabaza y sésamo en una bandeja de madera"
         },
         {
           id: "roll-nutella-pistacho", nombre: "Roll de Nutella o pistacho", precio: 4.80,
@@ -214,6 +217,12 @@ window.CARTA = {
           id: "bizcocho-chocolate", nombre: "Bizcocho de chocolate", precio: 4.80,
           alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Tres porciones de bizcocho de chocolate con hilos de chocolate y media nuez, en una bandeja de madera"
+        },
+        {
+          id: "tortitas-pistacho", nombre: "Tortitas de pistacho", precio: 4.90,
+          descripcion: "Tortitas con crema de pistacho y pistacho picado.",
+          alergenos: [], alergenosPendientes: true,
+          webp: true, alt: "Tortitas apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás"
         }
       ]
     },
@@ -225,7 +234,8 @@ window.CARTA = {
         {
           id: "huevos-sarten", nombre: "Huevos a la sartén", precio: 4.50, pendiente: true,
           descripcion: "Dos huevos en sartén de hierro con aceite de oliva.",
-          alergenos: ["huevo"], revisar: true
+          alergenos: ["huevo"], revisar: true,
+          webp: true, alt: "Dos huevos en sartén de hierro sobre un plato negro, con aceitunas, aceite de oliva y pan"
         },
         {
           id: "yogur-granola", nombre: "Yogur con granola", precio: 9.00,
@@ -253,14 +263,15 @@ window.CARTA = {
       bloques: [
         { id: "calientes", titulo: "Cafés y bebidas", cursiva: "calientes", nota: "Suplemento de hielo: +0,20 €" },
         { id: "naturales", titulo: "Batidos", cursiva: "naturales" },
-        { id: "especiales", titulo: "Batidos", cursiva: "especiales" }
+        { id: "especiales", titulo: "Batidos", cursiva: "especiales" },
+        { id: "cremosos", titulo: "Batidos", cursiva: "cremosos" }
       ],
       platos: [
         {
           id: "te-marroqui", nombre: "Té marroquí", precio: 2.50, bloque: "calientes",
           descripcion: "Té verde con hierbabuena fresca, servido en tetera.",
           alergenos: [], revisar: true,
-          webp: true, alt: "Tetera plateada de té marroquí con un vaso de té con hierbabuena sobre una bandeja plateada"
+          webp: true, alt: "Tetera plateada de té marroquí y vaso de té con hierbabuena sobre un tapete bordado y una bandeja plateada"
         },
         {
           id: "cafe-con-leche", nombre: "Café con leche", precio: 1.90, bloque: "calientes",
@@ -352,11 +363,6 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "zumo-naranja", nombre: "Zumo de naranja", precio: 3.00, pendiente: true, bloque: "naturales",
-          alergenos: [], revisar: true,
-          webp: true, alt: "Zumo de naranja natural en copa alta con pajita y una rodaja de naranja"
-        },
-        {
           id: "tropical", nombre: "Tropical", precio: 5.75, bloque: "especiales",
           descripcion: "Fresa, piña y naranja.",
           alergenos: [], alergenosPendientes: true
@@ -377,16 +383,21 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "dragon-rojo", nombre: "Dragón rojo", precio: 6.25, bloque: "especiales",
-          descripcion: "Pitaya, mango, piña y naranja.",
+          id: "batidos-dragon-naranja-chocolate", nombre: "Dragón rojo, zumo de naranja y proteínas", bloque: "especiales",
+          descripcion: "Dragón rojo: pitaya, mango, piña y naranja.",
+          variantes: [
+            { nombre: "Dragón rojo", precio: 6.25 },
+            { nombre: "Zumo de naranja", precio: 3.00, pendiente: true },
+            { nombre: "Proteínas de chocolate", precio: 6.80 }
+          ],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Batido Dragón rojo de pitaya, de color fucsia, en copa alta con pajita"
+          webp: true, alt: "Tres bebidas en copas altas con pajita: Dragón rojo fucsia, zumo de naranja con rodaja y batido de proteínas de chocolate"
         },
         {
           id: "zah-zah", nombre: "Zah zah", precio: 7.95, bloque: "especiales",
           descripcion: "Aguacate y frutos secos con toppings de Kit Kat, Oreo, Kinder Bueno y fruta fresca.",
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Zah zah en jarra de cristal con hilos de chocolate, nata, fresa, mango, frutos secos y una barrita de chocolate"
+          webp: true, alt: "Zah zah en jarra de cristal con hilos de chocolate, nata, fresa, mango, plátano, frutos secos y una barrita de chocolate"
         },
         {
           id: "valenciano", nombre: "Valenciano", precio: 4.75, bloque: "especiales",
@@ -400,9 +411,10 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "batido-proteinas-chocolate", nombre: "Batido de proteínas de chocolate", precio: 6.80, bloque: "especiales",
+          id: "batidos-cremosos", nombre: "Batido cremoso", precio: 5.50, pendiente: true, bloque: "cremosos",
+          opciones: ["Frappé", "Matcha", "Limón"],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Batido de proteínas de chocolate en copa alta con pajita"
+          webp: true, alt: "Tres batidos cremosos en vasos ondulados: frappé de café, matcha y limón"
         }
       ]
     }

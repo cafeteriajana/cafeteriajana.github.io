@@ -163,6 +163,12 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 .opcion { font-weight: 500; white-space: nowrap; }
 .opcion + .opcion::before { content: "·"; margin: 0 .45em; color: var(--tinta-suave); font-weight: 400; }
 .linea .opciones { margin: .2rem 0 0; font-size: .85rem; }
+.opcion-precio { font-weight: 400; color: var(--tinta-suave); margin-left: .25em; font-variant-numeric: tabular-nums; }
+/* Varios productos en una ficha: uno por línea, nombre a la izquierda y precio a la derecha. */
+.opciones-precio { flex-direction: column; align-items: stretch; gap: .25rem; font-size: .95rem; margin-bottom: .7rem; }
+.opciones-precio .opcion { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; white-space: normal; }
+.opciones-precio .opcion + .opcion::before { content: none; }
+.opciones-precio .opcion-precio { margin-left: 0; white-space: nowrap; color: var(--chocolate); font-weight: 500; }
 .ficha-desc { color: var(--tinta-suave); }
 
 .incluye { margin-top: 1rem; }
