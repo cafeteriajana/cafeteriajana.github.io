@@ -48,7 +48,7 @@ BLANCO = np.array([252, 251, 249], np.float32) / 255
 
 # id: foto, estilo (D | blanco), mascara (modelo), zona (bandeja con GrabCut), blanco/casco (retoques de máscara),
 # enderezar ("auto" = eje largo de la bandeja en horizontal), corte (prioriza el tamaño), cenital (bebida vista desde arriba),
-# giro (grados, solo cenitales verticales: así caben apaisadas sin cortar el plato), aprobada (foto de retocadas/: sin LUT ni ganancia ni enfoque), estilo "tal-cual" (sin madera ni blanco: recorte),
+# alejar (fracción: aleja el zoom, p. ej. 0.04, si la curva del arco roza la bandeja; nunca más allá de la foto), giro (grados, solo cenitales verticales: así caben apaisadas sin cortar el plato), aprobada (foto de retocadas/: sin LUT ni ganancia ni enfoque), estilo "tal-cual" (sin madera ni blanco: recorte),
 # quitar (cajas del fondo que salen de la máscara: otro plato, pared; nunca comida ni el plato del producto)
 DECISIONES = {
     # Foto principal: la de 45° o frontal; la cenital solo si no hay otra o si la de 45° sale cortada o es peor.
@@ -75,7 +75,7 @@ DECISIONES = {
                     "alt": "Tres mini-pizzas de verduras asadas con queso fundido en una tabla de madera, vistas desde arriba"},
     "bocadillo": {"foto": "bocadillo_cenital_1.jpg", "modelo": "birefnet", "blanco": True, "casco": True},
     "bikini": {"foto": "bikini_cenital_1.jpg", "bandeja": True},
-    "pastela-brewat": {"foto": "pastela-y-brewat_cenital_1.jpg", "bandeja": True},
+    "pastela-brewat": {"foto": "pastela-y-brewat_cenital_1.jpg", "bandeja": True, "alejar": 0.04},  # la curva del arco rozaba la bandeja
     "huevos-sarten": {"foto": "retocadas/IMG_9107.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet"},
     "tostada-tomate-huevo": {"foto": "retocadas/IMG_9106.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet", "casco": True},
     "yogur-granola": {"foto": "bowl-jana_45_1.jpg", "giro": 90, "modelo": "u2net", "casco": True,
@@ -285,7 +285,7 @@ def main():
         toca = bool(x0 <= 3 or y0 <= 3 or x1 >= img.width - 3 or y1 >= img.height - 3)
         avisos = ["el producto toca el borde de la foto original"] if toca else []
         # Encuadre 5:4 (lo que enseña el arco): el producto llena OBJ_ANCHO del ancho o OBJ_ALTO del alto.
-        cw = max(pw / OBJ_ANCHO, ph / (OBJ_ALTO * ASPECTO))
+        cw = max(pw / OBJ_ANCHO, ph / (OBJ_ALTO * ASPECTO)) * (1 + d.get("alejar", 0))
         if bebida:   # fondo blanco: el lienzo puede ser mayor que la foto (el fondo se sustituye)
             lado = int(np.ceil(cw))
             lz, mz = recorte(img, m, b, lado)
