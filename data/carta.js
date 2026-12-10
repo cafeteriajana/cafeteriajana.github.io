@@ -10,8 +10,6 @@
  * - opciones: ["Nutella", "Pistacho"] → etiquetas pequeñas bajo el nombre, siempre visibles
  *   ("Nutella · Pistacho"); opcionesTitulo (opcional) va delante ("Incluye bebida:").
  *   Si el plato tiene opciones, no se pinta además la pastilla de "bebida".
- * - variantes: [{ nombre, precio, pendiente }] → una sola ficha (una foto) para varios productos
- *   con precios distintos: cada etiqueta lleva su precio y la ficha no lleva sello ni "precio".
  * - alergenosPendientes: true → alérgenos sin confirmar: alergenos va vacío y la web
  *   muestra "Consulta los alérgenos al personal" (nunca alérgenos estimados).
  * - webp: true → foto nueva img/platos/<id>-600.webp y <id>-1200.webp (npm run procesar-fotos);
@@ -263,8 +261,7 @@ window.CARTA = {
       bloques: [
         { id: "calientes", titulo: "Cafés y bebidas", cursiva: "calientes", nota: "Suplemento de hielo: +0,20 €" },
         { id: "naturales", titulo: "Batidos", cursiva: "naturales" },
-        { id: "especiales", titulo: "Batidos", cursiva: "especiales" },
-        { id: "cremosos", titulo: "Batidos", cursiva: "cremosos" }
+        { id: "especiales", titulo: "Batidos", cursiva: "especiales" }
       ],
       platos: [
         {
@@ -274,9 +271,10 @@ window.CARTA = {
           webp: true, alt: "Tetera plateada de té marroquí y vaso de té con hierbabuena sobre un tapete bordado y una bandeja plateada"
         },
         {
-          id: "cafe-con-leche", nombre: "Café con leche", precio: 1.90, bloque: "calientes",
+          id: "batidos-cremosos", nombre: "Batido cremoso", precio: 5.50, pendiente: true, bloque: "calientes",
+          opciones: ["Frappé", "Matcha", "Limón"],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Café con leche espolvoreado con cacao en una taza de cristal sobre un plato negro"
+          webp: true, alt: "Tres batidos cremosos en vasos ondulados: frappé de café, matcha y limón"
         },
         {
           id: "cafe", nombre: "Café solo", precio: 1.50, bloque: "calientes",
@@ -307,7 +305,7 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "affogato", nombre: "Affogato de la casa", precio: 4.50, bloque: "calientes",
+          id: "cafe-con-leche", nombre: "Café con leche", precio: 1.90, bloque: "calientes",
           alergenos: [], alergenosPendientes: true
         },
         {
@@ -363,6 +361,11 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
+          id: "zumo-naranja", nombre: "Zumo de naranja", precio: 3.00, pendiente: true, bloque: "naturales",
+          alergenos: [], revisar: true,
+          webp: true, alt: "Zumo de naranja natural en copa alta con pajita, una rodaja de naranja en el borde y un gajo al pie"
+        },
+        {
           id: "tropical", nombre: "Tropical", precio: 5.75, bloque: "especiales",
           descripcion: "Fresa, piña y naranja.",
           alergenos: [], alergenosPendientes: true
@@ -383,15 +386,10 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "batidos-dragon-naranja-chocolate", nombre: "Dragón rojo, zumo de naranja y proteínas", bloque: "especiales",
-          descripcion: "Dragón rojo: pitaya, mango, piña y naranja.",
-          variantes: [
-            { nombre: "Dragón rojo", precio: 6.25 },
-            { nombre: "Zumo de naranja", precio: 3.00, pendiente: true },
-            { nombre: "Proteínas de chocolate", precio: 6.80 }
-          ],
+          id: "dragon-rojo", nombre: "Dragón rojo", precio: 6.25, bloque: "especiales",
+          descripcion: "Pitaya, mango, piña y naranja.",
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tres bebidas en copas altas con pajita: Dragón rojo fucsia, zumo de naranja con rodaja y batido de proteínas de chocolate"
+          webp: true, alt: "Batido Dragón rojo de pitaya, de color fucsia, en copa alta con pajita y frutos rojos con hierbabuena al pie"
         },
         {
           id: "zah-zah", nombre: "Zah zah", precio: 7.95, bloque: "especiales",
@@ -411,10 +409,9 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "batidos-cremosos", nombre: "Batido cremoso", precio: 5.50, pendiente: true, bloque: "cremosos",
-          opciones: ["Frappé", "Matcha", "Limón"],
+          id: "batido-proteinas-chocolate", nombre: "Batido de proteínas de chocolate", precio: 6.80, bloque: "especiales",
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tres batidos cremosos en vasos ondulados: frappé de café, matcha y limón"
+          webp: true, alt: "Batido de proteínas de chocolate en copa alta con pajita y onzas de chocolate al pie"
         }
       ]
     }

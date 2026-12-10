@@ -1,6 +1,13 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Diseño limpio y bebidas (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
+- Precios sin sello: texto a la derecha del nombre en todas las fichas, letra Bebas Neue. **Adam elige entre Bebas Neue y Anton** (`/estilos/precios/`).
+- Affogato fuera; Café con leche 1,90 € sin foto en su lugar (lista de calientes). Batido cremoso (IMG_9098) junto al té en «calientes»; el bloque «Batidos cremosos» desaparece.
+- IMG_9103 en tres fichas: Dragón rojo (especiales), Zumo de naranja (naturales), Batido de proteínas (especiales). Los adornos (frutos rojos, gajo de naranja, chocolate) tapan el pie de cada copa: se quedan, porque quitarlos dejaría el pie con un agujero. En el zumo se quitó la punta de la pajita del batido de chocolate que entraba en su franja.
+- Rama `fotos-nuevas` borrada.
+- **Pendiente con Jana:** precio del Batido cremoso (5,50 € orientativo), descripción de las Tortitas de pistacho, alérgenos (todos los productos con "Consulta los alérgenos al personal" y los marcados `revisar`).
+
 **Fotos aprobadas, batidos y tortitas (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
 - Regla nueva: las fotos de `fotos-originales/retocadas/` están aprobadas por Adam y la clienta y van tal cual (sin LUT): solo recorte, tamaño y fondo.
 - Té marroquí (IMG_9101) y Zah zah (IMG_9102) en blanco; Huevos a la sartén (IMG_9107) y Tostada tomate y huevo (IMG_9106) en madera D; Magdalenas integrales (IMG_9105) **tal cual** (la bandeja sale cortada en la foto). IMG_9099 no se usa.

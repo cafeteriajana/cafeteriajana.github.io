@@ -82,11 +82,19 @@ DECISIONES = {
                       "alt": "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"},
     # bebidas: fondo blanco
     "te-marroqui": {"foto": "retocadas/IMG_9101.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
-    "cafe-con-leche": {"foto": "cafe-con-leche_45_1.jpg", "estilo": "blanco", "modelo": "isnet-general-use", "cenital": True},
+    # cafe-con-leche: sin foto (decisión de Adam, 2026-12-10); su sitio junto al té lo ocupan los batidos cremosos.
     # Dragón rojo, zumo de naranja y proteínas de chocolate en una ficha (variantes), con la foto de las tres.
-    "batidos-dragon-naranja-chocolate": {"foto": "retocadas/IMG_9103.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
+    # IMG_9103 (tres copas) en tres franjas: retocadas/recortes/IMG_9103-<copa>.jpg (solo recorte, sin tocar píxeles).
+    # Cada copa conserva el adorno de la mesa que tapa parte de su pie (frutos rojos, gajo de naranja, chocolate):
+    # quitarlo dejaría el pie con un agujero y no se inventa.
+    "dragon-rojo": {"foto": "retocadas/recortes/IMG_9103-dragon.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
+    "zumo-naranja": {"foto": "retocadas/recortes/IMG_9103-naranja.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet",
+                     "quitar": [[0.9, 0, 1, 0.162], [0.95, 0.15, 1, 0.2]]},  # pajita del batido de chocolate que entra en la franja
+    "batido-proteinas-chocolate": {"foto": "retocadas/recortes/IMG_9103-chocolate.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
     "zah-zah": {"foto": "retocadas/IMG_9102.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
-    "batidos-cremosos": {"foto": "retocadas/IMG_9098.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
+    # Junto al té (no es portada de sección): basta con que quepa en la ficha (ancho 0,87), así sale más grande.
+    "batidos-cremosos": {"foto": "retocadas/IMG_9098.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet",
+                         "ancho": ANCHO_FICHA},
     # retocadas/IMG_9099 (café): no se usa (decisión de Adam).
 }
 REFERENCIA = "ftor"
@@ -101,6 +109,10 @@ def mascara(d, img):
         a = np.asarray(m).copy()
         for x0, y0, x1, y1 in d["quitar"]:
             a[round(y0 * a.shape[0]):round(y1 * a.shape[0]), round(x0 * a.shape[1]):round(x1 * a.shape[1])] = 0
+        etiquetas, n = ndimage.label(a > 12)      # restos sueltos que deja la caja (motas de lo quitado)
+        if n:
+            tam = ndimage.sum(np.ones_like(a), etiquetas, range(1, n + 1))
+            a[np.isin(etiquetas, [i + 1 for i in range(n) if tam[i] < a.size * 0.003])] = 0
         m = Image.fromarray(a)
     return m
 
@@ -272,7 +284,7 @@ def main():
             print(f"✓ {id_}: tal cual (recorte de la foto)", flush=True)
             continue
         bebida = d.get("estilo") == "blanco"
-        lado = lado_para(b, ocupacion, ancho, MARGEN_BEBIDA if bebida else MARGEN_MIN, d.get("corte", False))
+        lado = lado_para(b, ocupacion, d.get("ancho", ancho), MARGEN_BEBIDA if bebida else MARGEN_MIN, d.get("corte", False))
         lz, mz = recorte(img, m, b, lado)
         enf = not d.get("aprobada")
         final = estilo_blanco(lz, mz, d.get("cenital"), d.get("pie", False), enf) if bebida else estilo_d(lz, mz, enf)

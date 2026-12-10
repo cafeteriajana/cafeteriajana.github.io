@@ -88,17 +88,7 @@ for (const s of CARTA.secciones) {
     idsPlato.add(p.id);
     if (!p.nombre) errores.push(`${donde}: falta nombre`);
     const esPrecio = (x) => typeof x === "number" && Number.isFinite(x) && x >= 0;
-    if (p.variantes !== undefined) {   // varios productos en una ficha: cada uno con su precio; la ficha no lleva precio
-      if (!Array.isArray(p.variantes) || p.variantes.length < 2) errores.push(`${donde}: variantes debe ser una lista de al menos 2`);
-      else for (const v of p.variantes) {
-        if (!v || typeof v.nombre !== "string" || !v.nombre.trim()) errores.push(`${donde}: variante sin nombre`);
-        if (!esPrecio(v?.precio)) errores.push(`${donde}: variante "${v?.nombre}" sin precio numérico`);
-        if (v?.pendiente) pendientes.push(`${p.id}/${v.nombre}`);
-      }
-      if (p.precio !== undefined) errores.push(`${donde}: con variantes no lleva precio (va en cada variante)`);
-      if (p.opciones !== undefined) errores.push(`${donde}: variantes y opciones a la vez`);
-      if (!p.webp) errores.push(`${donde}: variantes solo en fichas con foto`);
-    } else if (!esPrecio(p.precio)) errores.push(`${donde}: precio no es un número (${JSON.stringify(p.precio)})`);
+    if (!esPrecio(p.precio)) errores.push(`${donde}: precio no es un número (${JSON.stringify(p.precio)})`);
     if (!Array.isArray(p.alergenos)) errores.push(`${donde}: alergenos debe ser una lista (aunque esté vacía)`);
     else for (const a of p.alergenos) if (!idsAlergeno.has(a)) errores.push(`${donde}: alérgeno desconocido "${a}"`);
     if (p.incluye !== undefined && !Array.isArray(p.incluye)) errores.push(`${donde}: incluye debe ser una lista`);

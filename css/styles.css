@@ -12,6 +12,7 @@
   --f-logo: "Great Vibes", cursive;
   --f-titulo: "Cormorant Garamond", Georgia, serif;
   --f-texto: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-precio: "Bebas Neue", "Arial Narrow", sans-serif-condensed, sans-serif;   /* prueba: "Anton" */
 
   --sombra-ficha: 0 1px 2px rgba(34, 21, 12, 0.06), 0 10px 28px -14px rgba(34, 21, 12, 0.22);
 
@@ -138,23 +139,13 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   position: relative; font-family: var(--f-titulo); font-style: italic;
   font-size: 1.5rem; color: var(--tinta-suave);
 }
-.sello {
-  position: absolute; right: .5rem; bottom: -1.1rem;
-  width: 5.2rem; height: 5.2rem;
-  display: grid; place-items: center;
-}
-.sello-forma { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sello-precio {
-  position: relative; color: var(--papel);
-  font-family: var(--f-titulo); font-weight: 600; font-size: 1.2rem; white-space: nowrap;
-}
 .ficha-cuerpo { padding: 0 .75rem; }
 .ficha-num {
   display: flex; align-items: center; gap: .6rem;
   font-family: var(--f-titulo); font-size: .95rem; color: var(--tinta-suave);
 }
 .ficha-num::after { content: ""; flex: 0 0 2.5rem; height: 1px; background: var(--dorado); }
-.ficha h2 { font-size: 1.7rem; margin: .35rem 0 .45rem; padding-right: 4.75rem; text-wrap: balance; }
+.ficha h2 { font-size: 1.7rem; margin: .35rem 0 .45rem; text-wrap: balance; }
 .ficha-desc, .ficha-explica { text-wrap: pretty; }
 .ficha-explica { font: italic 500 1.15rem/1.3 var(--f-titulo); margin: 0 0 .3rem; }
 /* Opciones o sabores: etiquetas pequeñas bajo el nombre, siempre visibles ("Nutella · Pistacho"). */
@@ -163,12 +154,6 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 .opcion { font-weight: 500; white-space: nowrap; }
 .opcion + .opcion::before { content: "·"; margin: 0 .45em; color: var(--tinta-suave); font-weight: 400; }
 .linea .opciones { margin: .2rem 0 0; font-size: .85rem; }
-.opcion-precio { font-weight: 400; color: var(--tinta-suave); margin-left: .25em; font-variant-numeric: tabular-nums; }
-/* Varios productos en una ficha: uno por línea, nombre a la izquierda y precio a la derecha. */
-.opciones-precio { flex-direction: column; align-items: stretch; gap: .25rem; font-size: .95rem; margin-bottom: .7rem; }
-.opciones-precio .opcion { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; white-space: normal; }
-.opciones-precio .opcion + .opcion::before { content: none; }
-.opciones-precio .opcion-precio { margin-left: 0; white-space: nowrap; color: var(--chocolate); font-weight: 500; }
 .ficha-desc { color: var(--tinta-suave); }
 
 .incluye { margin-top: 1rem; }
@@ -201,9 +186,10 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 .ficha-texto { padding: 1.35rem .75rem 1.5rem; }
 .ficha-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .ficha-texto h2 { padding-right: 0; margin-bottom: .45rem; }
+/* Precio en texto (sin sello ni caja), misma letra y alineación en fichas, tarjetas y lista */
 .ficha-precio {
-  flex: none; font-family: var(--f-titulo); font-weight: 600; font-size: 1.35rem;
-  color: var(--chocolate); white-space: nowrap;
+  flex: none; margin: 0; font-family: var(--f-precio); font-weight: 400; font-size: 1.75rem; line-height: 1;
+  letter-spacing: .02em; color: var(--chocolate); white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 
 /* Bloques dentro de una sección (Bebidas): título, fichas con foto y lista compacta de precios */
@@ -223,7 +209,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 .linea h3 { font-family: var(--f-titulo); font-weight: 500; font-size: 1.3rem; line-height: 1.2; margin: 0; }
 .linea-aviso { color: var(--tinta-suave); font-size: .9em; margin-left: .1em; }
 .linea-precio {
-  flex: none; margin: 0; font-family: var(--f-titulo); font-weight: 600; font-size: 1.2rem;
+  flex: none; margin: 0; font-family: var(--f-precio); font-weight: 400; font-size: 1.4rem; line-height: 1; letter-spacing: .02em;
   color: var(--chocolate); white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .linea-desc { margin: .2rem 0 0; font-size: .92rem; line-height: 1.4; color: var(--tinta-suave); text-wrap: pretty; }
@@ -519,20 +505,16 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
     display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
     padding: .85rem; align-items: start;
   }
-  /* Sello abajo a la derecha, casi entero bajo la foto: no tapa bandejas ni platos (las fotos dejan margen abajo) */
-  .ficha-foto { margin: 0 0 3.6rem; }
+  .ficha-foto { margin: 0; }
   .ficha-foto .foto, .ficha-foto .foto-vacia { aspect-ratio: 4 / 4.6; height: auto; }
-  .sello { right: -1.5rem; top: auto; bottom: -3.4rem; }
   .ficha-cuerpo { padding: 1.75rem .5rem 1rem 3.25rem; }
-  .ficha h2 { font-size: 1.75rem; padding-right: 0; }
+  .ficha h2 { font-size: 1.75rem; }
 
   /* Secciones de 3 platos: fichas verticales en 3 columnas cuando hay sitio */
   .rejilla-3 .ficha { display: block; padding: .75rem .75rem 1.5rem; }
   .rejilla-3 .ficha-foto { margin-bottom: 1.25rem; }
   .rejilla-3 .ficha-foto .foto, .rejilla-3 .ficha-foto .foto-vacia { aspect-ratio: 4 / 4.2; height: auto; }
-  .rejilla-3 .sello { right: .5rem; top: auto; bottom: -1.1rem; }
   .rejilla-3 .ficha-cuerpo { padding: 0 .75rem; }
-  .rejilla-3 .ficha h2 { padding-right: 4.5rem; }
 
   /* Lista de precios de los bloques: dos columnas con raya central */
   .bloque + .bloque { margin-top: 4rem; }
@@ -586,11 +568,9 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 @media (min-width: 960px) and (max-width: 1279px) {
   .ficha, .rejilla-3 .ficha { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
   .rejilla-3 .ficha { display: grid; padding: .85rem; }
-  .rejilla-3 .ficha-foto { margin: 0 0 3.6rem; }
+  .rejilla-3 .ficha-foto { margin: 0; }
   .rejilla-3 .ficha-foto .foto, .rejilla-3 .ficha-foto .foto-vacia { aspect-ratio: 4 / 4.6; height: auto; }
-  .rejilla-3 .sello { right: -1.5rem; top: auto; bottom: -3.4rem; }
   .rejilla-3 .ficha-cuerpo { padding: 1.25rem 1rem 1rem 3.25rem; }
-  .rejilla-3 .ficha h2 { padding-right: 0; }
 }
 
 @page { margin: 12mm; }

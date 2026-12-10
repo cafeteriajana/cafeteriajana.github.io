@@ -54,19 +54,6 @@
       interior + "</svg>";
   }
 
-  // Sello de precio festoneado: círculo con n ondas.
-  function sello() {
-    var n = 18, cx = 50, cy = 50, r = 44, a = 3.2, pasos = 180, d = "";
-    for (var i = 0; i <= pasos; i++) {
-      var t = (i / pasos) * Math.PI * 2;
-      var rr = r + a * Math.cos(n * t);
-      d += (i ? "L" : "M") + (cx + rr * Math.cos(t)).toFixed(2) + " " + (cy + rr * Math.sin(t)).toFixed(2);
-    }
-    return '<svg class="sello-forma" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
-      '<path d="' + d + 'Z" fill="var(--chocolate)"/>' +
-      '<circle cx="50" cy="50" r="37" fill="none" stroke="var(--dorado)" stroke-width="1.2"/></svg>';
-  }
-
   // Arco de marca para fotos ausentes.
   function arco() {
     return '<svg class="arco" viewBox="0 0 200 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
@@ -84,7 +71,6 @@
     alergeno: function (id, clase) { return ALERGENOS[id] ? svg(ALERGENOS[id], "icono-alergeno " + (clase || "")) : ""; },
     ui: function (id, clase) { return svg(UI[id], clase); },
     existe: function (id) { return Object.prototype.hasOwnProperty.call(ALERGENOS, id); },
-    sello: sello,
     arco: arco,
     separador: separador
   };
