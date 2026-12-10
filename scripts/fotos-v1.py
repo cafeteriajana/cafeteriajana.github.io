@@ -49,14 +49,15 @@ BLANCO = np.array([252, 251, 249], np.float32) / 255
 # id: foto, estilo (D | blanco), mascara (modelo), zona (bandeja con GrabCut), blanco/casco (retoques de máscara),
 # enderezar ("auto" = eje largo de la bandeja en horizontal), corte (prioriza el tamaño), cenital (bebida vista desde arriba),
 # alejar (fracción: aleja el zoom, p. ej. 0.04, si la curva del arco roza la bandeja; nunca más allá de la foto), giro (grados, solo cenitales verticales: así caben apaisadas sin cortar el plato), aprobada (foto de retocadas/: sin LUT ni ganancia ni enfoque), estilo "tal-cual" (sin madera ni blanco: recorte),
-# quitar (cajas del fondo que salen de la máscara: otro plato, pared; nunca comida ni el plato del producto)
+# caja [x0, y0, x1, y1] (fracción: zona del producto a mano si la máscara no lo coge entero), quitar (cajas del fondo que salen de la máscara: otro plato, pared; nunca comida ni el plato del producto)
 DECISIONES = {
     # Solo fotos aprobadas (regla de Adam, 2026-12-10): fotos-originales/aprobadas/ (las que manda la clienta) y
     # retocadas/. Ninguna foto de la sesión de fotos (salvo el yogur, que Adam mantiene). Producto sin foto aprobada =
     # sin foto. Todas sin LUT, ganancia ni enfoque ("aprobada"); solo encuadre y tamaño.
     "ftor": {"foto": "aprobadas/ftor.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet",   # = retocadas/IMG_9107
              "alt": "Ftor visto desde arriba: dos huevos en sartén de hierro sobre un plato negro, con pan, aceitunas y aceite de oliva"},
-    "brunch-jana": {"foto": "aprobadas/brunch-jana.jpg", "aprobada": True, "modelo": "birefnet"},
+    # Brunch: el producto es el plato Y la tabla (zumo, yogur, aceitunas); la máscara solo coge el plato: caja a mano.
+    "brunch-jana": {"foto": "aprobadas/brunch-jana.jpg", "aprobada": True, "modelo": "birefnet", "caja": [0.02, 0.03, 0.97, 0.99]},
     "yogur-granola": {"foto": "bowl-jana_45_1.jpg", "giro": 90, "modelo": "u2net", "casco": True,
                       "alt": "Yogur con granola, frutos rojos y plátano en un cuenco sobre un plato blanco, con plátano con chocolate y un vasito de zumo de naranja"},
     # Tostada tomate y huevo: sin foto hasta que Adam mande la nueva (2026-12-10).
@@ -277,6 +278,9 @@ def main():
         if solo and id_ not in solo:
             continue
         img, m, b, _ = preparar(d)
+        if d.get("caja"):   # caja del producto a mano (fracción de la foto), cuando la máscara no coge todo
+            c = d["caja"]
+            b = (round(c[0] * img.width), round(c[1] * img.height), round(c[2] * img.width), round(c[3] * img.height))
         x0, y0, x1, y1 = b
         pw, ph = x1 - x0, y1 - y0
         bebida = d.get("estilo") == "blanco"

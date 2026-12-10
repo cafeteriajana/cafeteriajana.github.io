@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Brunch Jana alejado (2026-12-10):** se ve plato + tabla (zumo, yogur, aceitunas) con toda la foto (`caja` a mano). En 5:4 no cabe entero: se corta un poco el borde de abajo del plato y la punta de arriba de la tabla. Para que salga entero, foto con algo más de mesa arriba y abajo.
+
 **Tostadas con foto y Baghrir fuera (2026-12-10), rama `opciones`: sin merge ni push hasta el OK de Adam.**
 - Fotos nuevas de la clienta (capturas del móvil, recortadas): Chocolate y plátano, Salmón y aguacate, Atún. Tostada tomate y huevo sin foto: **Adam mandará la nueva**.
 - Avisos: Salmón y aguacate no cabe entera en 5:4 (la tostada llena el alto de la foto: ~2 % cortado arriba y abajo); en las tres, la curva del arco tapa un poco las esquinas de arriba de la tostada (las fotos no dan para alejar más).
