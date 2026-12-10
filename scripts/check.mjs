@@ -13,8 +13,9 @@ const existe = (r) => fs.existsSync(path.join(raiz, r));
 function listar(dir, ext) {
   const out = [];
   for (const e of fs.readdirSync(path.join(raiz, dir), { withFileTypes: true })) {
-    if (["node_modules", ".git", "capturas", ".claude"].includes(e.name)) continue;
+    if (["node_modules", ".git", "capturas", ".claude", ".venv", ".venv-iopaint", "fotos-originales"].includes(e.name)) continue;
     const r = path.join(dir, e.name);
+    if (r === path.join("scripts", "revision")) continue; // herramienta interna de revisión de fotos: no es página de la carta ni se publica
     if (e.isDirectory()) out.push(...listar(r, ext));
     else if (ext.includes(path.extname(e.name))) out.push(path.join(raiz, r));
   }

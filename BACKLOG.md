@@ -1,6 +1,31 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Fotos automáticas aplicadas (2026-12-10), en `main` (fusionada `fotos-auto`); push lo lanza Adam.** `img/platos/` con las fotos de `npm run fotos-auto` (`procesar-fotos --estilo auto`), `alt` nuevos en Mini-pizzas, Magdalenas integrales y Té; Café con leche en D (decidido por Adam). Sello de precio en ordenador abajo a la derecha, fuera de la foto. `check.sh` y capturas 390/1280 (y 1100) revisadas.
+**Después del push**, cuando Adam confirme que se ve bien: borrar los `.jpg` que ya no se usan: `img/platos/{brunch-jana,desayuno-beldi,ftor,te-vaso,zumo-naranja}.jpg` (comprobar antes con el script de `cargar-carta.mjs` que siguen sin usarse).
+
+**Pendiente:**
+- Fotos por repetir: **Bikini** (el plato negro toca el borde en las dos fotos; sigue la foto anterior), **Taco francés** (sin foto). **Magdalenas** y **Beldi** en un plato o tabla más corta (ahora salen pequeñas por lo alargado de la bandeja). Tras repetir: copiar a `fotos-originales/`, ajustar `DECISIONES` en `scripts/fotos-auto.py`, `npm run fotos-auto -- --solo <id>` y `node scripts/procesar-fotos.mjs --estilo auto --solo <id>`.
+- **Alérgenos** sin confirmar (ver lista abajo).
+- **Precios** por confirmar (ver abajo).
+- **Secciones** Salados y Dulces: confirmar con la dueña.
+
+**Edición con open source (2026-12-10), rama `prueba-estilos`, sin merge ni push.** Hecho:
+- BiRefNet en local sustituye a rembg en 5 de los 7 platos D (mismas máscaras: son los mismos pesos). Brunch Jana y Bowl Jana se quedan con rembg (BiRefNet pierde la tabla y el plato blanco). BiRefNet_HR no cabe en 16 GB.
+- IOPaint (LaMa) instalado en `.venv-iopaint/`. Para retocar a mano: ver CLAUDE.md; lo retocado va a `fotos-originales/retocadas/`.
+- Ampliar mesa con LaMa: 5 ampliadas (Beldi 45_1 y cenital_1, Roll 45_1 y cenital_1, Magdalenas cenital_1). La mesa que pinta LaMa en franjas grandes queda borrosa, así que solo vale con D, donde se sustituye. **Repetir** (completarlas sería inventar plato o comida): Beldi cenital_2, Bikini cenital_1 y cenital_2 (el plato negro toca el borde), Roll detalle_1, Magdalenas 45_1 (fondo oscuro en el borde; conservador) y cenital_2.
+- Antes/después en `/estilos/revision/antes-despues.html`.
+Sigue pendiente el `seleccion.json` de Adam (bloque de abajo).
+
+**Revisión de fotos (2026-12-09), rama `prueba-estilos`, sin merge ni push: esperar a que Adam elija en la herramienta y pase `seleccion.json`.**
+1. `npm run revision-fotos` (ya hecho; repetir si cambian las fotos): estiliza todas las candidatas (D platos, A cálida bebidas) y calcula el centrado automático.
+2. Adam en el móvil: `npm run servir -- --estilos` → `/estilos/revision/`. Elige foto principal, ajusta el recorte, marca OK / Repetir foto con nota y pulsa Guardar (se descarga y, servida así, se guarda directamente en `fotos-originales/seleccion.json`).
+3. Cuando llegue `seleccion.json`: `npm run revision-fotos` (para que la herramienta la recoja), `npm run carta-prueba`, `sh scripts/check.sh`, Playwright/capturas de `/estilos/carta-prueba/` y enseñársela. Apuntar en este archivo las marcadas "Repetir foto" con su nota. La carta real (`img/platos/`) no se toca hasta su OK.
+
+**Prueba de MEZCLA (2026-12-09), rama `prueba-estilos`, sin merge ni push: Adam eligió D para platos y A (cálida) para bebidas; esperar su OK a la mezcla antes de aplicarla a toda la carta.** Página: `/estilos/mezcla/` y vista de ficha en `/estilos/carta/desayunos.html` (copia de la carta solo en `capturas/`). Regenerar: `.venv/bin/python scripts/prueba-mezcla.py`. Detalle en § "Prueba de mezcla".
+
+**Prueba de estilos de foto (2026-12-09): hecha; Adam eligió D para platos, A para bebidas.** No tocar la carta hasta entonces. Página: `capturas/estilos/index.html` (no se sube); verla con `npm run servir -- --estilos` → `/estilos/`. Regenerar: `.venv/bin/python scripts/prueba-estilos.py`. Detalle en § "Prueba de estilos de foto".
+
 **Fotos v1 lista para publicar (2026-12-09).** Rama `fotos-v1` fusionada en `main`; push lo lanza Adam. Sesión de fotos INCOMPLETA: 17 platos con WebP nuevo (más el de Bowl Jana preparado, sin usar). Revisión de las 51 fotos en `fotos-originales/revision.md` (no se sube). `check.sh` pasa; capturas 390/1280 y 390/375/1440 sin problemas.
 **Después del push**, cuando Adam confirme que todo se ve bien: borrar los `.jpg` antiguos de `img/platos/` que ya tienen WebP (`ftor`, `desayuno-beldi`, `brunch-jana`, `te-vaso`, `zumo-naranja`).
 
@@ -219,6 +244,32 @@ Prioridad (P1 = antes de la reunión, P2 = este pase, P3 = si da tiempo):
 15. **[P3] Sin transición entre páginas**: cada clic es un salto en blanco. → View Transitions entre documentos (fundido corto, la barra lateral quieta).
 
 Lo que ya está bien: tokens de color en `:root` y comprobados por `check.sh`; contraste AA de `--tinta-suave`; foco visible; `aria-current`; skip link; objetivos de 44 px; fotos con `width/height` y `loading="lazy"`; tabla de alérgenos con cabecera fija y nombres girados.
+
+## Prueba de mezcla (2026-12-09)
+Platos y dulces con D mejorado, bebidas de cristal con A cálida, un solo tono para todas (`scripts/prueba-mezcla.py`):
+- Tono común: neutraliza los blancos de cada foto (del plato en D, de toda la foto en bebidas) y aplica la misma curva, el mismo calor (×1,035 / 1 / 0,94) y la misma saturación.
+- Madera de D: la mesa real, ajustada para que tras el tono tenga el color medio de la mesa en las originales (RGB ≈ 195/156/116).
+- Sombra: contacto oscura y pegada + media + ambiente amplia, con luz de arriba a la izquierda.
+- Máscaras revisadas una a una (modelo por foto en `PLATOS_D`): casco convexo por pieza en platos redondos (arregla la mella del bowl) y máscara propia de "plato blanco" en mini pizzas y bocadillo, porque ningún modelo ve el plato blanco sobre la mesa clara. Bizcocho y magdalenas integrales salen sin tabla ni bandeja.
+- Sirven para D: Ftor, Brunch Jana, Bowl Jana, Mini pizzas, Bocadillo, Bizcocho, Magdalenas integrales.
+- **No sirven para D (plato cortado en la foto), repetir**: Beldi (tabla y cazo salen por la izquierda y arriba), Magdalenas (bandeja más larga que la foto), Roll (plato cuadrado sale por los dos lados), Bikini (plato negro sale por derecha y abajo), Pastela y brewat (plato sale por la izquierda; faltan los brewat).
+- **Bebidas, para repetir y que encajen con D**: desde arriba o a 45° como mucho (no de frente), sobre la misma mesa clara, sin tapete ni bandeja plateada (té), sin pared detrás, luz de ventana desde arriba a la izquierda, vaso entero con aire alrededor. Mantener el plato oscuro solo si se repite con todo en cenital.
+
+## Prueba de estilos de foto (2026-12-09)
+4 fotos (Brunch Jana, Bowl Jana, Té marroquí, Bizcocho de chocolate) × original + 4 estilos, mismo encuadre que la carta:
+- **A · Limpia y luminosa**: balance de blancos (gray world a medias sobre los claros), más luz, sombras abiertas, saturación +10 %, enfoque.
+- **B · Cálida de cafetería**: tono cálido, contraste suave, viñeta; fondo desenfocado y oscurecido con la máscara de rembg (sin halo).
+- **C · Fondo uniforme**: rembg + crema de la carta (`--crema`) + sombra suave; sujeto al 86 % del lienzo.
+- **D · Madera común**: rembg + la mesa real de la cafetería (franja limpia de `roll-de-nutella-o-pistacho_cenital_2.jpg`, estirada en el sentido de la veta) + sombra de contacto.
+Modelo de rembg por foto (cada uno falla en algo): isnet para el brunch, u2net para el bowl (birefnet pierde el plato), birefnet para el bizcocho (isnet/u2net mezclan la tabla con la mesa; birefnet deja solo las porciones, sin tabla).
+
+Resultado:
+- A y B valen para todas las fotos.
+- C y D **no valen para vasos ni tazas de cristal** (té, zumo, batidos, zah zah, café con leche): a través del cristal se sigue viendo la pared y el tapete originales y queda pegado. Para C/D habría que repetirlas sobre el fondo final.
+- C y D tampoco valen para fotos con el plato o la bandeja cortados por el borde (Beldi, Bikini, Ftor con el mango, café con leche): el recorte deja un plato "mordido".
+- Bowl Jana: la máscara tiene una mella pequeña en el borde del plato, junto al zumo.
+
+Si se elige un estilo: llevar su receta a `scripts/procesar-fotos.mjs` (o pasar el procesado a Python) para que salga igual en todas, y para C/D decidir antes qué se repite.
 
 ## Fotos v1: diferencias con productos.json (2026-12-09)
 Emparejado por nombre. Alérgenos: no se publican estimados (ver `>RESUME HERE`); los dudosos los decidió Adam (té → vaso; café con leche aparte y el café de la carta es el solo; Bowl Jana sustituye a Yogur con granola; "Tostadas saladas" es el grupo de las tres saladas). Campos vacíos en `productos.json` no borran lo que ya había. Ortografía corregida al pasar a la carta (tildes, "traducional", punto final).
