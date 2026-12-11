@@ -68,13 +68,14 @@ DECISIONES = {
     #              "comida": [0.05, 0.09, 0.87, 0.80],
     #              "alt": "Ftor visto desde arriba: dos huevos en sartén de hierro sobre una bandeja negra, con pan, aceitunas y aceite de oliva"},
     # Brunch: el producto es el plato Y la tabla (zumo, yogur, aceitunas); la máscara solo coge el plato: caja a mano.
-    "brunch-jana": {"foto": "aprobadas/brunch-jana.jpg", "comida": [0.02, 0.03, 0.95, 0.96], "aprobada": True, "modelo": "birefnet", "caja": [0.02, 0.03, 0.97, 0.99]},
+    # 2026-12-11 (clienta): foto nueva aprobadas/brunch-jana-nueva.jpg (janabrunchnueava.jpg): bandeja redonda vertical; girada 90° para que quepa apaisada.
+    "brunch-jana": {"foto": "aprobadas/brunch-jana-nueva.jpg", "comida": [0.0, 0.07, 1.0, 0.99], "aprobada": True, "giro": 90, "modelo": "birefnet"},
     "yogur-granola": {"foto": "aprobadas/yogur-granola.jpg", "comida": [0.08, 0.01, 0.82, 0.84], "aprobada": True, "modelo": "birefnet", "caja": [0.0, 0.11, 1.0, 0.81]},   # JanaBowl.JPG
     # Mini Brunch: tabla con dos tostadas y aceitunas, zumo y la tetera de la bebida: toda la escena (caja a mano).
     "mini-brunch-jana": {"foto": "aprobadas/mini-brunch-jana.jpg", "comida": [0.07, 0.06, 0.94, 0.83], "aprobada": True, "modelo": "birefnet", "caja": [0.0, 0.0, 1.0, 1.0]},
     "msemen": {"foto": "aprobadas/msemen.jpg", "comida": [0.02, 0.0, 0.98, 0.95], "aprobada": True, "modelo": "birefnet"},
     "bocadillo": {"foto": "aprobadas/bocadillo.png", "comida": [0.09, 0.0, 0.96, 0.93], "aprobada": True, "modelo": "birefnet"},
-    "tostada-francesa": {"foto": "aprobadas/tostada-francesa.jpg", "comida": [0.09, 0.0, 0.93, 0.80], "aprobada": True, "modelo": "birefnet"},
+    # "tostada-francesa": {"foto": "aprobadas/tostada-francesa.jpg", "comida": [0.09, 0.0, 0.93, 0.80], "aprobada": True, "modelo": "birefnet"},
     # Nuevos (2026-12-11), fotos de la clienta: crepe (plato blanco con crepe, plátano, nata y frutos rojos) y cheesecake
     # (cuatro: uno de chocolate y tres de frutos rojos; ocupan toda la foto: en 5:4 se cortan un poco arriba y abajo).
     "crepe": {"foto": "aprobadas/crepe.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.10, 0.11, 0.90, 0.84]},
@@ -85,20 +86,18 @@ DECISIONES = {
     # por reflejo se probó (2026-12-11): con la veta en diagonal sale una espiga en la costura. Se deja tal cual.
     #     "desayuno-beldi": {"foto": "aprobadas/beldi.jpg", "comida": [0.09, 0.17, 0.98, 0.72], "aprobada": True, "modelo": "birefnet"},
     # Tostada tomate y huevo: sin foto hasta que Adam mande la nueva (2026-12-10).
-    # Tostadas: capturas del móvil (aprobadas/<id>.png); <id>-foto.jpg es solo la foto, sin barras ni botones.
-    "tostada-chocolate-platano": {"foto": "aprobadas/tostada-chocolate-platano-foto.jpg", "comida": [0.09, 0.14, 0.86, 0.82], "aprobada": True, "modelo": "birefnet", "alejar": 0.08},
-    "tostada-salmon-aguacate": {"foto": "aprobadas/tostada-salmon-aguacate-foto.jpg", "comida": [0.09, 0.12, 0.90, 0.88], "aprobada": True, "modelo": "birefnet"},
-    "tostada-atun": {"foto": "aprobadas/tostada-atun-foto.jpg", "comida": [0.04, 0.14, 0.93, 0.82], "aprobada": True, "modelo": "birefnet"},
+    # Tostadas SIN FOTO desde 2026-12-11 (clienta, hasta que lleguen las nuevas); entradas comentadas. Antes: capturas del móvil (aprobadas/<id>.png); <id>-foto.jpg es solo la foto, sin barras ni botones.
+    # "tostada-chocolate-platano": {"foto": "aprobadas/tostada-chocolate-platano-foto.jpg", "comida": [0.09, 0.14, 0.86, 0.82], "aprobada": True, "modelo": "birefnet", "alejar": 0.08},
+    # "tostada-salmon-aguacate": {"foto": "aprobadas/tostada-salmon-aguacate-foto.jpg", "comida": [0.09, 0.12, 0.90, 0.88], "aprobada": True, "modelo": "birefnet"},
+    # "tostada-atun": {"foto": "aprobadas/tostada-atun-foto.jpg", "comida": [0.04, 0.14, 0.93, 0.82], "aprobada": True, "modelo": "birefnet"},
     # Bandeja con muchas magdalenas que sigue fuera de la foto por los lados: se ve un trozo.
     # Ampliar la mesa por reflejo (ampliar) se probó el 2026-12-11 (arriba 70 px y abajo 60 px, y solo arriba): con zoom
     # se notaban las costuras del reflejo y las bandas repetidas, y solo bajaba el corte del arco de 5,3 % a 3,0 % (los
     # lados no se pueden ampliar: las magdalenas tocan el borde). Se deja tal cual (decisión de Adam: si se nota, no).
     # 2026-12-11 (Adam): zoom a 4 magdalenas en cuadrícula 2×2 (las dos del centro de cada fila), centradas; las de los
     # lados asoman cortadas (la foto no da para más alto).
-    "magdalenas": {"foto": "aprobadas/magdalena.jpg", "aprobada": True, "modelo": "birefnet",
-                   "comida": [0.20, 0.03, 0.66, 0.90], "caja": [0.20, 0.03, 0.66, 0.90]},
     # 2026-12-11 (Adam): girada 3° a la izquierda para que las 4 queden en cuadrícula recta (borde de la bandeja vertical).
-    "magdalenas-integrales": {"foto": "retocadas/IMG_9105.jpg", "aprobada": True, "giro": 90, "rotar": 3, "modelo": "birefnet",
+    "magdalenas": {"foto": "retocadas/IMG_9105.jpg", "aprobada": True, "giro": 90, "rotar": 3, "modelo": "birefnet",
                               "comida": [0.0, 0.0, 1.0, 1.0],
                               "alt": "Cuatro magdalenas integrales con semillas de girasol, calabaza y sésamo en una bandeja de madera"},
     "tortitas-pistacho": {"foto": "nuevas/tortitas-pistacho.jpg", "modelo": "u2net", "comida": [0.04, 0.18, 0.90, 0.86], "aprobada": True,

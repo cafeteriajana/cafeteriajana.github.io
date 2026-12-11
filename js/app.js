@@ -7,12 +7,31 @@
 
   var C = window.CARTA;
   var I = window.ICONOS;
+  var TX = window.TEXTOS;
   var app = document.getElementById("app");
   var pagina = document.body.getAttribute("data-page");
-  if (!C || !I || !app) return;
+  // Visita ya empezada: la pantalla de carga de la portada (index.html) solo sale si se abre la web por la portada.
+  try { sessionStorage.setItem("jana-visto", "1"); } catch (e) { /* sin sessionStorage: nada */ }
+  if (!C || !I || !TX || !app) return;
+
+  /* ---------- idioma (catalán por defecto, castellano, inglés) ---------- */
+  // Todo texto de la carta es una cadena (igual en los tres idiomas) o {ca, es, en} (data/carta.js, t(...)); los textos
+  // de la interfaz están en data/textos.js. El idioma elegido se recuerda en localStorage (con try/catch: puede no haber).
+  var IDIOMAS = C.config.idiomas || ["ca", "es", "en"];
+  var lang = IDIOMAS[0];
+  try { var guardado = localStorage.getItem("jana-idioma"); if (IDIOMAS.indexOf(guardado) >= 0) lang = guardado; } catch (e) { /* sin localStorage: el de por defecto */ }
+  function tr(v) {
+    if (v && typeof v === "object" && !Array.isArray(v)) return v[lang] || v.es || "";
+    return v == null ? "" : v;
+  }
+  // Texto de la interfaz (puede ser una función con datos); si falta en un idioma, el castellano.
+  function X(clave) {
+    var v = (TX[lang] || {})[clave];
+    if (v === undefined) v = TX.es[clave];
+    return typeof v === "function" ? v.apply(null, [].slice.call(arguments, 1)) : v;
+  }
 
   var DIAS = ["dom", "lun", "mar", "mie", "jue", "vie", "sab"];
-  var DIAS_NOMBRE = { lun: "lunes", mar: "martes", mie: "miércoles", jue: "jueves", vie: "viernes", sab: "sábado", dom: "domingo" };
   var DIAS_ORDEN = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"];
 
   /* ---------- utilidades ---------- */
@@ -27,18 +46,23 @@
   function num(i) { return (i < 9 ? "0" : "") + (i + 1); }
   // null = aún sin precio (lo dirá Jana): se muestra "Consultar".
   function precio(p) {
-    if (p === null || p === undefined) return "Consultar";
+    if (p === null || p === undefined) return X("consultar");
     return p.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + C.config.moneda;
   }
+  // Producto con varios tipos y su precio (variantes: Magdalenas «Normal 1,65 € · Integral 1,95 €»): texto plano.
+  function precioTexto(p) {
+    if (vacio(p.variantes)) return precio(p.precio);
+    return p.variantes.map(function (v) { return tr(v.nombre) + " " + precio(v.precio); }).join(" · ");
+  }
   function alergeno(id) {
-    for (var i = 0; i < C.alergenos.length; i++) if (C.alergenos[i].id === id) return C.alergenos[i];
+    for (var i = 0; i < C.alergenos.length; i++) if (C.alergenos[i].id === id) return { id: id, nombre: tr(C.alergenos[i].nombre) };
     return { id: id, nombre: id };
   }
   // Logo (2026-12-11): vector negro de la marca (letras JANA con la taza), sin el lema de abajo. El nombre va en el alt.
   function logo(clase) {
     return '<img class="logo-img' + (clase ? " " + clase : "") + '" src="img/logo-jana.svg" alt="' + esc(C.local.nombre) + '" width="1136" height="639">';
   }
-  function titulo(sec) { return esc(sec.titulo) + " <em>" + esc(sec.cursiva) + "</em>"; }
+  function titulo(sec) { return esc(tr(sec.titulo)) + (tr(sec.cursiva) ? " <em>" + esc(tr(sec.cursiva)) + "</em>" : ""); }
   function todosLosPlatos() {
     var out = [];
     C.secciones.forEach(function (s) { s.platos.forEach(function (p) { out.push({ seccion: s, plato: p }); }); });
@@ -83,7 +107,7 @@
     div.className = "foto-vacia " + img.className.replace(/\bfoto\b/, "").trim();
     if (img.alt) {
       div.setAttribute("role", "img");
-      div.setAttribute("aria-label", img.alt + " (foto próximamente)");
+      div.setAttribute("aria-label", img.alt + X("fotoProx"));
     } else {
       div.setAttribute("aria-hidden", "true");
     }
@@ -95,8 +119,7 @@
   // QR que falta (o con TU_USUARIO en config.url): aviso en su sitio y sin botón Imprimir,
   // para que nadie imprima un QR que lleve a un 404.
   function qrPendienteHtml() {
-    return '<div class="qr-pendiente" role="status"><p>QR pendiente</p>' +
-      "<small>Pon el usuario de GitHub en config.url y ejecuta npm run&nbsp;qr.</small></div>";
+    return '<div class="qr-pendiente" role="status"><p>' + esc(X("qrPend")) + "</p><small>" + esc(X("qrPendSmall")) + "</small></div>";
   }
   function qrPendiente(img) {
     img.insertAdjacentHTML("afterend", qrPendienteHtml());
@@ -108,7 +131,7 @@
 
   /* ---------- horario ---------- */
   function tramosTexto(tramos) {
-    return tramos.map(function (t) { return t[0] + " a " + t[1]; }).join(" y de ");
+    return tramos.map(function (t) { return t[0] + X("tramoA") + t[1]; }).join(X("tramoY"));
   }
   function hayHorario() {
     var h = C.local.horario;
@@ -118,10 +141,10 @@
   function horarioHoy() {
     if (!hayHorario()) return "";
     var h = C.local.horario, hoy = new Date().getDay();
-    if (!vacio(h[DIAS[hoy]])) return "Abierto hoy de " + tramosTexto(h[DIAS[hoy]]);
+    if (!vacio(h[DIAS[hoy]])) return X("abierto", X("de") + tramosTexto(h[DIAS[hoy]]));
     for (var i = 1; i < 7; i++) {
       var d = DIAS[(hoy + i) % 7];
-      if (!vacio(h[d])) return "Hoy cerrado · abrimos " + (i === 1 ? "mañana" : "el " + DIAS_NOMBRE[d]) + " a las " + h[d][0][0];
+      if (!vacio(h[d])) return X("cerradoHoy", i === 1 ? X("manana") : X("elDia", X("dias")[d]), h[d][0][0]);
     }
     return "";
   }
@@ -129,12 +152,20 @@
   /* ---------- piezas comunes ---------- */
   function navItems() {
     var items = C.secciones.map(function (s, i) {
-      return { href: s.pagina, id: s.id, texto: s.nav, num: num(i) };
+      return { href: s.pagina, id: s.id, texto: tr(s.nav), num: num(i) };
     });
-    items.push({ href: "alergenos.html", id: "alergenos", texto: "Alérgenos", aparte: true });
+    items.push({ href: "alergenos.html", id: "alergenos", texto: X("navAlergenos"), aparte: true });
     // "El local" no sale en el menú mientras no haya fotos del local (decisión de la clienta, 2026-12-10).
-    if (!vacio(C.local.fotos)) items.push({ href: "local.html", id: "local", texto: "El local", aparte: true });
+    if (!vacio(C.local.fotos)) items.push({ href: "local.html", id: "local", texto: X("navLocal"), aparte: true });
     return items;
+  }
+  // Selector de idioma «CA · ES · EN» (en la cabecera; móvil y ordenador). Recuerda la elección y cambia <html lang>.
+  function selectorIdioma() {
+    return '<div class="idiomas" role="group" aria-label="' + esc(X("idiomaAria")) + '">' + IDIOMAS.map(function (l, k) {
+      return (k ? '<span class="idiomas-sep" aria-hidden="true">·</span>' : "") +
+        '<button type="button" class="idioma" data-idioma="' + l + '" lang="' + l + '" aria-label="' + esc(TX[l].enlaceIdioma[l]) + '"' +
+        (l === lang ? ' aria-pressed="true"' : ' aria-pressed="false"') + ">" + l.toUpperCase() + "</button>";
+    }).join("") + "</div>";
   }
   function cabecera() {
     var hoy = horarioHoy();
@@ -146,15 +177,15 @@
     }).join("");
     return '<header class="cabecera">' +
       '<div class="cabecera-marca"><a class="logo" href="index.html"' + (pagina === "inicio" ? ' aria-current="page"' : "") + ">" +
-      logo() + '</a><p class="cabecera-lema">' + esc(C.local.lema) + "</p></div>" +
+      logo() + '</a><p class="cabecera-lema">' + esc(tr(C.local.lema)) + "</p>" + selectorIdioma() + "</div>" +
       I.separador() +
-      '<nav aria-label="Secciones de la carta"><ul class="nav-lista">' + lis + "</ul></nav>" +
-      (hoy ? '<div class="cabecera-horario"><p>' + esc(hoy) + '</p><a href="local.html#horario">Ver horario</a></div>' : "") +
+      '<nav aria-label="' + esc(X("navAria")) + '"><ul class="nav-lista">' + lis + "</ul></nav>" +
+      (hoy ? '<div class="cabecera-horario"><p>' + esc(hoy) + '</p><a href="local.html#horario">' + esc(X("verHorario")) + '</a></div>' : "") +
       "</header>";
   }
   function pie() {
-    return '<footer class="pie"><p>Si tienes alguna alergia o intolerancia, consulta a nuestro personal.</p>' +
-      (pagina === "alergenos" ? "" : '<p><a href="alergenos.html">Ver tabla de alérgenos</a></p>') + "</footer>";
+    return '<footer class="pie"><p>' + esc(X("pie")) + "</p>" +
+      (pagina === "alergenos" ? "" : '<p><a href="alergenos.html">' + esc(X("pieTabla")) + "</a></p>") + "</footer>";
   }
   function marco(contenido) {
     app.innerHTML = '<div class="marco">' + cabecera() +
@@ -162,6 +193,31 @@
     centrarPestana();
     animar();
     zoom();
+  }
+  // Cambio de idioma: se guarda, se pone <html lang>, título y descripción, y se repinta la misma página (sin recargar ni
+  // volver a animar las entradas). El foco vuelve al botón del idioma elegido.
+  function cambiarIdioma(l) {
+    if (l === lang || IDIOMAS.indexOf(l) < 0) return;
+    lang = l;
+    try { localStorage.setItem("jana-idioma", l); } catch (e) { /* sin localStorage: vale para esta visita */ }
+    repintado = true;
+    pintar();
+    var b = app.querySelector('[data-idioma="' + l + '"]');
+    if (b) b.focus({ preventScroll: true });
+  }
+  var repintado = false;
+  app.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-idioma]");
+    if (b) cambiarIdioma(b.getAttribute("data-idioma"));
+  });
+  // <html lang>, <title>, descripción y enlace «saltar» en el idioma elegido.
+  function ponerIdioma(titulo, descripcion) {
+    document.documentElement.lang = lang;
+    if (titulo) document.title = titulo;
+    var m = document.querySelector('meta[name="description"]');
+    if (m && descripcion) m.setAttribute("content", descripcion);
+    var sk = document.querySelector(".skip");
+    if (sk) sk.textContent = X("salta");
   }
   function centrarPestana() {
     var lista = app.querySelector(".nav-lista");
@@ -177,7 +233,7 @@
   // Con prefers-reduced-motion (o sin IntersectionObserver) no se anima nada.
   function animar() {
     var reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducir || !("IntersectionObserver" in window)) return;
+    if (reducir || repintado || !("IntersectionObserver" in window)) return;
     document.documentElement.classList.add("anima");
     var titulos = [].slice.call(app.querySelectorAll(".titular, .bloque-titulo, .indice-titulo"));
     var grupo = [].slice.call(app.querySelectorAll(".ficha, .secciones > li"));
@@ -203,15 +259,17 @@
   // sobre un velo oscuro, con nombre y precio. Se cierra tocando fuera, con la X, deslizando hacia abajo
   // (móvil) o con Esc. Abre con escala desde la ficha (280 ms) y cierra hacia ella (200 ms); con Esc o con
   // prefers-reduced-motion, sin animación. Bloquea el scroll de fondo; el foco va a la X y vuelve a la foto.
+  var zoomListo = false;
   function zoom() {
-    if (!app.querySelector("[data-zoom]")) return;
+    if (zoomListo || !app.querySelector("[data-zoom]")) return;   // al cambiar de idioma no se vuelve a montar
+    zoomListo = true;
     var reducir = function () { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; };
     var capa = document.createElement("div");
     capa.className = "zoom";
     capa.hidden = true;
     capa.setAttribute("role", "dialog");
     capa.setAttribute("aria-modal", "true");
-    capa.innerHTML = '<div class="zoom-velo"></div><button class="zoom-cerrar" type="button" aria-label="Cerrar foto">' + I.ui("cerrar") + "</button>" +
+    capa.innerHTML = '<div class="zoom-velo"></div><button class="zoom-cerrar" type="button">' + I.ui("cerrar") + "</button>" +
       '<figure class="zoom-figura">' + enArco('<img class="zoom-foto" alt="" width="1200" height="960" decoding="async">') +
       '<figcaption class="zoom-pie"><span class="zoom-nombre"></span><span class="zoom-precio"></span></figcaption></figure>';
     // Solo está en el DOM mientras está abierto (sin <img> vacía en la página).
@@ -240,10 +298,11 @@
       var grande = new Image();
       grande.onload = function () { if (abierto && origen === boton) img.src = grande.src; };
       grande.src = "img/platos/" + p.id + "-1200.webp" + V;
-      img.alt = p.alt || p.nombre;
-      capa.setAttribute("aria-label", "Foto de " + p.nombre);
-      capa.querySelector(".zoom-nombre").textContent = p.nombre;
-      capa.querySelector(".zoom-precio").textContent = precio(p.precio);
+      img.alt = tr(p.alt) || tr(p.nombre);
+      cerrarBtn.setAttribute("aria-label", X("cerrarFoto"));
+      capa.setAttribute("aria-label", X("fotoDe", tr(p.nombre)));
+      capa.querySelector(".zoom-nombre").textContent = tr(p.nombre);
+      capa.querySelector(".zoom-precio").textContent = precioTexto(p);
       var ancho = window.innerWidth - document.documentElement.clientWidth;   // sin salto al quitar la barra de scroll
       document.documentElement.classList.add("sin-scroll");
       if (ancho > 0) document.documentElement.style.paddingRight = ancho + "px";
@@ -332,14 +391,14 @@
   }
 
   /* ---------- ficha de plato ---------- */
-  var CONSULTA = "Consulta los alérgenos al personal";
+  function consulta() { return X("consulta"); }
   // Alérgenos de la ficha: iconos, o el aviso si aún no están confirmados (nunca estimados).
   function alergenosFicha(p) {
-    return p.alergenosPendientes ? '<p class="alergenos-consulta">' + esc(CONSULTA) + "</p>" : iconosAlergenos(p.alergenos);
+    return p.alergenosPendientes ? '<p class="alergenos-consulta">' + esc(consulta()) + "</p>" : iconosAlergenos(p.alergenos);
   }
   function iconosAlergenos(ids) {
     if (vacio(ids)) return "";
-    return '<ul class="ficha-alergenos" aria-label="Alérgenos">' + ids.map(function (id) {
+    return '<ul class="ficha-alergenos" aria-label="' + esc(X("alergenosAria")) + '">' + ids.map(function (id) {
       var a = alergeno(id);
       return '<li title="' + esc(a.nombre) + '">' + I.alergeno(id) + "<span>" + esc(a.nombre) + "</span></li>";
     }).join("") + "</ul>";
@@ -348,8 +407,8 @@
   function ficha(p, i) {
     return '<article class="ficha" id="' + esc(p.id) + '">' +
       // La foto es un botón: al tocarla (o la ficha) se abre en grande (zoom(), abajo).
-      '<figure class="ficha-foto"><button class="foto-boton" type="button" data-zoom="' + esc(p.id) + '" aria-label="Ver foto de ' + esc(p.nombre) + '">' +
-      enArco(fotoPlato(p, p.alt || p.nombre, { sizes: SIZES_FICHA, marcador: p.nombre })) + "</button></figure>" +
+      '<figure class="ficha-foto"><button class="foto-boton" type="button" data-zoom="' + esc(p.id) + '" aria-label="' + esc(X("verFoto", tr(p.nombre))) + '">' +
+      enArco(fotoPlato(p, tr(p.alt) || tr(p.nombre), { sizes: SIZES_FICHA, marcador: tr(p.nombre) })) + "</button></figure>" +
       cabezaFicha(p, i) + '<div class="ficha-cuerpo">' + opciones(p) + cuerpoFicha(p) + "</div></article>";
   }
   // Plato aún sin foto de la sesión: tarjeta solo de texto, con el precio junto al nombre (nunca un hueco de foto).
@@ -364,25 +423,31 @@
   }
   // Nombre y precio en la misma línea (precio en texto, sin sello), igual en todas las fichas.
   function tituloPrecio(p) {
-    return '<div class="ficha-titulo"><h2>' + esc(p.nombre) + "</h2>" +
-      '<p class="ficha-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</p></div>";
+    return '<div class="ficha-titulo"><h2>' + esc(tr(p.nombre)) + "</h2>" + precioHtml(p, "ficha-precio") + "</div>";
+  }
+  // Precio en texto; con variantes (Magdalenas), una línea por tipo con su nombre («Normal 1,65 € / Integral 1,95 €»).
+  function precioHtml(p, clase) {
+    if (vacio(p.variantes)) return '<p class="' + clase + '"><span class="sr">' + esc(X("precio")) + "</span>" + precio(p.precio) + "</p>";
+    return '<div class="' + clase + ' precio-variantes"><span class="sr">' + esc(X("precio")) + "</span>" + p.variantes.map(function (v) {
+      return '<p><span class="variante-nombre">' + esc(tr(v.nombre)) + '</span> <span class="variante-precio">' + precio(v.precio) + "</span></p>";
+    }).join("") + "</div>";
   }
   // Opciones o sabores: etiquetas pequeñas bajo el nombre, siempre visibles ("Nutella · Pistacho").
   function opciones(p) {
     if (vacio(p.opciones)) return "";
-    return '<p class="opciones">' + (vacio(p.opcionesTitulo) ? '<span class="sr">Opciones: </span>' :
-      '<span class="opciones-titulo">' + esc(p.opcionesTitulo) + "</span>") +
-      p.opciones.map(function (o) { return '<span class="opcion">' + esc(o) + "</span>"; }).join("") + "</p>";
+    return '<p class="opciones">' + (vacio(p.opcionesTitulo) ? '<span class="sr">' + esc(X("opciones")) + "</span>" :
+      '<span class="opciones-titulo">' + esc(tr(p.opcionesTitulo)) + "</span>") +
+      p.opciones.map(function (o) { return '<span class="opcion">' + esc(tr(o)) + "</span>"; }).join("") + "</p>";
   }
   function cuerpoFicha(p) {
     var inc = vacio(p.incluye) ? "" :
-      '<div class="incluye"><h3>Incluye</h3><ul>' + p.incluye.map(function (x) {
-        return "<li>" + I.ui("check") + "<span>" + esc(x) + "</span></li>";
+      '<div class="incluye"><h3>' + esc(X("incluye")) + "</h3><ul>" + p.incluye.map(function (x) {
+        return "<li>" + I.ui("check") + "<span>" + esc(tr(x)) + "</span></li>";
       }).join("") + "</ul></div>";
-    return (vacio(p.explica) ? "" : '<p class="ficha-explica">' + esc(p.explica) + "</p>") +
-      (vacio(p.descripcion) ? "" : '<p class="ficha-desc">' + esc(p.descripcion) + "</p>") +
+    return (vacio(p.explica) ? "" : '<p class="ficha-explica">' + esc(tr(p.explica)) + "</p>") +
+      (vacio(p.descripcion) ? "" : '<p class="ficha-desc">' + esc(tr(p.descripcion)) + "</p>") +
       inc +
-      (vacio(p.bebida) || !vacio(p.opciones) ? "" : '<p class="pastilla">' + I.ui("taza") + "Incluye " + esc(p.bebida) + "</p>") +
+      (vacio(p.bebida) || !vacio(p.opciones) ? "" : '<p class="pastilla">' + I.ui("taza") + esc(X("incluyeBebida")) + esc(tr(p.bebida)) + "</p>") +
       alergenosFicha(p);
   }
   // Primer plato de una sección (o de toda la carta) con foto nueva.
@@ -402,31 +467,31 @@
     var botones = C.secciones.map(function (s, i) {
       var p = platoConFoto(s.platos), n = s.platos.length;
       return '<li><a class="boton-seccion" href="' + s.pagina + '">' +
-        (p ? '<span class="boton-seccion-foto">' + enArco(fotoPlato(p, "", { marcador: p.nombre, sizes: SIZES_BOTON })) + "</span>"
+        (p ? '<span class="boton-seccion-foto">' + enArco(fotoPlato(p, "", { marcador: tr(p.nombre), sizes: SIZES_BOTON })) + "</span>"
            : '<span class="boton-seccion-foto sin-foto" aria-hidden="true">' + I.arco() + "<span>" + num(i) + "</span></span>") +
         '<span class="boton-seccion-texto"><span class="boton-seccion-num" aria-hidden="true">' + num(i) + "</span>" +
         '<span class="boton-seccion-titulo">' + titulo(s) + "</span>" +
-        '<span class="boton-seccion-cuenta">' + n + " " + (s.id === "bebidas" ? (n === 1 ? "bebida" : "bebidas") : (n === 1 ? "plato" : "platos")) + "</span></span>" +
+        '<span class="boton-seccion-cuenta">' + n + " " + X(s.id === "bebidas" ? (n === 1 ? "bebida" : "bebidas") : (n === 1 ? "plato" : "platos")) + "</span></span>" +
         I.ui("flecha", "boton-seccion-flecha") + "</a></li>";
     }).join("");
     marco(
       '<section class="hero">' +
-        '<div class="hero-texto"><h1>' + logo() + '</h1><p class="hero-lema">' + esc(C.local.lema) + "</p>" +
+        '<div class="hero-texto"><h1>' + logo() + '</h1><p class="hero-lema">' + esc(tr(C.local.lema)) + "</p>" +
         (hoy ? '<p class="pastilla">' + I.ui("reloj") + esc(hoy) + "</p>" : "") +
         '<div class="hero-acciones">' +
-          (primera ? '<a class="boton" href="' + primera.pagina + '">Ver la carta' + I.ui("flecha") + "</a>" : "") +
-          '<a class="boton boton-claro" href="alergenos.html">Alérgenos</a>' +
+          (primera ? '<a class="boton" href="' + primera.pagina + '">' + esc(X("verCarta")) + I.ui("flecha") + "</a>" : "") +
+          '<a class="boton boton-claro" href="alergenos.html">' + esc(X("navAlergenos")) + "</a>" +
         "</div></div>" +
         (portada ? '<div class="hero-foto">' +
-          enArco(fotoPlato(portada, portada.alt || portada.nombre, { marcador: "", ansioso: true, sizes: "(min-width: 960px) 44rem, 100vw" })) +
+          enArco(fotoPlato(portada, tr(portada.alt) || tr(portada.nombre), { marcador: "", ansioso: true, sizes: "(min-width: 960px) 44rem, 100vw" })) +
         "</div>" : "") +
       "</section>" +
-      '<section class="indice" aria-labelledby="indice-titulo"><h2 id="indice-titulo" class="indice-titulo">Nuestra <em>carta</em></h2>' +
+      '<section class="indice" aria-labelledby="indice-titulo"><h2 id="indice-titulo" class="indice-titulo">' + X("nuestraCartaH") + "</h2>" +
       '<ul class="secciones">' + botones + "</ul></section>" +
       '<div class="destacados">' +
-        '<a class="destacado" href="alergenos.html"><span>Alérgenos<small>' + (todosLosPlatos().every(function (x) { return x.plato.alergenosPendientes; }) ? "Pendientes de confirmar: consulta al personal" : "Filtra lo que no puedes tomar") + '</small></span>' + I.ui("flecha") + "</a>" +
+        '<a class="destacado" href="alergenos.html"><span>' + esc(X("navAlergenos")) + "<small>" + esc(todosLosPlatos().every(function (x) { return x.plato.alergenosPendientes; }) ? X("pendientes") : X("filtra")) + '</small></span>' + I.ui("flecha") + "</a>" +
         (vacio(C.local.fotos) ? "" :   // sin fotos del local, "El local" no se enseña (como en el menú)
-          '<a class="destacado" href="local.html"><span>El local<small>' + esc(resumenLocal()) + "</small></span>" + I.ui("flecha") + "</a>") +
+          '<a class="destacado" href="local.html"><span>' + esc(X("navLocal")) + "<small>" + esc(resumenLocal()) + "</small></span>" + I.ui("flecha") + "</a>") +
       "</div>"
     );
     avisosConsola();
@@ -434,18 +499,18 @@
 
   // Subtítulo de "El local" según los datos que existan (no promete horario ni contacto vacíos).
   function resumenLocal() {
-    var L = C.local, partes = ["Nuestra historia"];
-    if (!vacio(L.fotos)) partes.push("fotos");
-    if (hayHorario()) partes.push("horario");
-    if (!vacio(L.direccion) || !vacio(L.telefono) || !vacio(L.mapsUrl) || instagram()) partes.push("contacto");
-    return partes.length === 1 ? partes[0] : partes.slice(0, -1).join(", ") + " y " + partes[partes.length - 1];
+    var L = C.local, partes = [X("hist")];
+    if (!vacio(L.fotos)) partes.push(X("fotos"));
+    if (hayHorario()) partes.push(X("horario"));
+    if (!vacio(L.direccion) || !vacio(L.telefono) || !vacio(L.mapsUrl) || instagram()) partes.push(X("contacto"));
+    return partes.length === 1 ? partes[0] : partes.slice(0, -1).join(", ") + X("y") + partes[partes.length - 1];
   }
 
   function avisosConsola() {
     var pend = [], rev = [];
     todosLosPlatos().forEach(function (x) {
-      if (x.plato.pendiente) pend.push(x.plato.nombre + " (" + precio(x.plato.precio) + ")");
-      if (x.plato.revisar) rev.push(x.plato.nombre);
+      if (x.plato.pendiente) pend.push(tr(x.plato.nombre) + " (" + precioTexto(x.plato) + ")");
+      if (x.plato.revisar) rev.push(tr(x.plato.nombre));
     });
     if (pend.length && window.console) console.warn("[Jana] Precios pendientes de confirmar (" + pend.length + "): " + pend.join(", "));
     if (rev.length && window.console) console.warn("[Jana] Alérgenos por revisar con cocina (" + rev.length + "): " + rev.join(", "));
@@ -454,24 +519,24 @@
   PAGINAS.alergenos = function () {
     var chips = C.alergenos.map(function (a) {
       return '<li><button type="button" class="chip" aria-pressed="false" data-id="' + esc(a.id) + '">' +
-        I.alergeno(a.id) + "<span>" + esc(a.nombre) + "</span></button></li>";
+        I.alergeno(a.id) + "<span>" + esc(tr(a.nombre)) + "</span></button></li>";
     }).join("");
 
-    var cabeza = '<tr><th scope="col" class="col-plato">Plato</th>' + C.alergenos.map(function (a) {
-      return '<th scope="col" class="col-alergeno" title="' + esc(a.nombre) + '">' +
-        '<span class="col-nombre">' + esc(a.nombre) + "</span>" + I.alergeno(a.id) + "</th>";
+    var cabeza = '<tr><th scope="col" class="col-plato">' + esc(X("alPlato")) + "</th>" + C.alergenos.map(function (a) {
+      return '<th scope="col" class="col-alergeno" title="' + esc(tr(a.nombre)) + '">' +
+        '<span class="col-nombre">' + esc(tr(a.nombre)) + "</span>" + I.alergeno(a.id) + "</th>";
     }).join("") + "</tr>";
     var cuerpo = C.secciones.map(function (s) {
       return '<tbody><tr class="fila-seccion"><th scope="colgroup" colspan="' + (C.alergenos.length + 1) + '">' + titulo(s) + "</th></tr>" +
         s.platos.map(function (p) {
           var fila = '<tr data-alergenos="' + esc(p.alergenos.join(" ")) + '"' + (p.alergenosPendientes ? ' data-consultar=""' : "") +
-            '><th scope="row">' + esc(p.nombre) + '<span class="estado" aria-live="off"></span></th>';
-          if (p.alergenosPendientes) return fila + '<td class="consultar" colspan="' + C.alergenos.length + '">' + esc(CONSULTA) + "</td></tr>";
+            '><th scope="row">' + esc(tr(p.nombre)) + '<span class="estado" aria-live="off"></span></th>';
+          if (p.alergenosPendientes) return fila + '<td class="consultar" colspan="' + C.alergenos.length + '">' + esc(consulta()) + "</td></tr>";
           return fila +
             C.alergenos.map(function (a) {
               var si = p.alergenos.indexOf(a.id) >= 0;
-              return si ? '<td class="si" data-id="' + esc(a.id) + '">' + I.alergeno(a.id) + '<span class="sr">Contiene ' + esc(a.nombre.toLowerCase()) + "</span></td>"
-                        : '<td><span class="sr">No</span></td>';
+              return si ? '<td class="si" data-id="' + esc(a.id) + '">' + I.alergeno(a.id) + '<span class="sr">' + esc(X("alSrContiene") + tr(a.nombre).toLowerCase()) + "</span></td>"
+                        : '<td><span class="sr">' + esc(X("alSrNo")) + "</span></td>";
             }).join("") + "</tr>";
         }).join("") + "</tbody>";
     }).join("");
@@ -479,9 +544,9 @@
     var lista = C.secciones.map(function (s) {
       return '<section class="grupo-alergenos"><h2>' + titulo(s) + "</h2><ul>" + s.platos.map(function (p) {
         return '<li class="plato-alergenos" data-alergenos="' + esc(p.alergenos.join(" ")) + '"' + (p.alergenosPendientes ? ' data-consultar=""' : "") +
-          '><div class="plato-alergenos-cab"><h3>' + esc(p.nombre) + '</h3><span class="estado"></span></div>' +
+          '><div class="plato-alergenos-cab"><h3>' + esc(tr(p.nombre)) + '</h3><span class="estado"></span></div>' +
           (p.alergenosPendientes ? alergenosFicha(p) :
-            vacio(p.alergenos) ? '<p class="sin-alergenos">Sin alérgenos declarados</p>' : iconosAlergenos(p.alergenos)) + "</li>";
+            vacio(p.alergenos) ? '<p class="sin-alergenos">' + esc(X("alSin")) + "</p>" : iconosAlergenos(p.alergenos)) + "</li>";
       }).join("") + "</ul></section>";
     }).join("");
 
@@ -490,21 +555,18 @@
     // por secciones con el aviso. En cuanto un plato tenga alérgenos confirmados, vuelven el filtro y la tabla.
     if (todosLosPlatos().every(function (x) { return x.plato.alergenosPendientes; })) {
       marco(
-        '<header class="titular"><h1>Tabla de <em>alérgenos</em></h1>' +
-        "<p>Los alérgenos de la carta están pendientes de confirmar. Si tienes alguna alergia o intolerancia, " +
-        "consulta al personal antes de pedir.</p></header>" +
+        '<header class="titular"><h1>' + X("alTituloH") + "</h1><p>" + esc(X("alPendientes")) + "</p></header>" +
         '<div class="lista-alergenos lista-sola">' + lista + "</div>"
       );
       return;
     }
     marco(
-      '<header class="titular"><h1>Tabla de <em>alérgenos</em></h1>' +
-      "<p>Marca lo que no puedes tomar y te indicamos qué platos son aptos para ti.</p></header>" +
-      '<section class="filtro" aria-labelledby="filtro-titulo"><h2 id="filtro-titulo">No puedo tomar…</h2>' +
+      '<header class="titular"><h1>' + X("alTituloH") + "</h1><p>" + esc(X("alFiltro")) + "</p></header>" +
+      '<section class="filtro" aria-labelledby="filtro-titulo"><h2 id="filtro-titulo">' + esc(X("alNoPuedo")) + "</h2>" +
       '<ul class="chips">' + chips + "</ul>" +
       '<div class="filtro-pie"><p class="resumen" role="status"></p>' +
-      '<button type="button" class="boton-borrar" hidden>Borrar selección</button></div></section>' +
-      '<div class="tabla-scroll"><table class="tabla-alergenos"><caption class="sr">Alérgenos de cada plato</caption>' +
+      '<button type="button" class="boton-borrar" hidden>' + esc(X("alBorrar")) + "</button></div></section>" +
+      '<div class="tabla-scroll"><table class="tabla-alergenos"><caption class="sr">' + esc(X("alTabla")) + "</caption>" +
       "<thead>" + cabeza + "</thead>" + cuerpo + "</table></div>" +
       '<div class="lista-alergenos">' + lista + "</div>"
     );
@@ -524,13 +586,13 @@
         if (el.hasAttribute("data-consultar")) {
           el.classList.toggle("no-apto", seleccion.length > 0);
           el.classList.remove("apto");
-          estado.textContent = seleccion.length ? "Consulta al personal" : "";
+          estado.textContent = seleccion.length ? X("alConsultaPers") : "";
           return;
         }
         el.classList.toggle("no-apto", seleccion.length > 0 && tiene.length > 0);
         el.classList.toggle("apto", seleccion.length > 0 && tiene.length === 0);
         estado.textContent = !seleccion.length ? "" :
-          tiene.length ? "Contiene: " + tiene.map(function (id) { return alergeno(id).nombre.toLowerCase(); }).join(", ") : "Apto";
+          tiene.length ? X("alContiene") + tiene.map(function (id) { return alergeno(id).nombre.toLowerCase(); }).join(", ") : X("alApto");
         if (el.tagName === "LI" && !tiene.length) aptos++;
       });
       app.querySelectorAll(".tabla-alergenos td[data-id]").forEach(function (td) {
@@ -540,9 +602,8 @@
         th.classList.toggle("marcado", seleccion.indexOf(C.alergenos[i].id) >= 0);
       });
       // Mientras ningún plato tenga los alérgenos confirmados no se cuenta "0 de N aptos": se remite al personal.
-      resumen.textContent = !seleccion.length ? "Puedes marcar varios." :
-        confirmados ? aptos + " de " + total + " platos aptos para ti." :
-        "Los alérgenos están pendientes de confirmar: consulta al personal.";
+      resumen.textContent = !seleccion.length ? X("alVarios") :
+        confirmados ? X("alAptos", aptos, total) : X("alResPend");
       borrar.hidden = !seleccion.length;
     }
     app.querySelectorAll(".chip").forEach(function (b) {
@@ -574,21 +635,21 @@
   PAGINAS.local = function () {
     var L = C.local, partes = [];
     var hist = L.historia && L.historia.texto;
-    partes.push('<header class="titular"><h1>Nuestra <em>historia</em></h1>' + (vacio(hist) ? "" : "<p>" + esc(hist) + "</p>") + "</header>");
+    partes.push('<header class="titular"><h1>' + X("histH") + "</h1>" + (vacio(hist) ? "" : "<p>" + esc(tr(hist)) + "</p>") + "</header>");
 
     if (!vacio(L.fotos)) {
-      partes.push('<section aria-label="Fotos del local"><ul class="galeria">' + L.fotos.map(function (f) {
-        return "<li>" + foto("img/local/" + f + ".jpg", nombreFoto(f) + " de " + L.nombre, { marcador: nombreFoto(f) }) + "</li>";
+      partes.push('<section aria-label="' + esc(X("fotosLocal")) + '"><ul class="galeria">' + L.fotos.map(function (f) {
+        return "<li>" + foto("img/local/" + f + ".jpg", X("fotoLocalDe", nombreFoto(f), L.nombre), { marcador: nombreFoto(f) }) + "</li>";
       }).join("") + "</ul></section>");
     }
 
     if (hayHorario()) {
       var hoy = DIAS[new Date().getDay()];
-      partes.push(I.separador() + '<section id="horario" class="bloque-local"><h2>Horario</h2><dl class="horario">' +
+      partes.push(I.separador() + '<section id="horario" class="bloque-local"><h2>' + esc(X("horarioT")) + '</h2><dl class="horario">' +
         DIAS_ORDEN.map(function (d) {
           var t = L.horario[d];
-          return '<div class="' + (d === hoy ? "hoy" : "") + '"><dt>' + esc(DIAS_NOMBRE[d]) + (d === hoy ? ' <span class="sr">(hoy)</span>' : "") +
-            "</dt><dd>" + (vacio(t) ? "Cerrado" : esc("de " + tramosTexto(t))) + "</dd></div>";
+          return '<div class="' + (d === hoy ? "hoy" : "") + '"><dt>' + esc(X("dias")[d]) + (d === hoy ? ' <span class="sr">' + esc(X("hoy")) + "</span>" : "") +
+            "</dt><dd>" + (vacio(t) ? esc(X("cerrado")) : esc(X("de") + tramosTexto(t))) + "</dd></div>";
         }).join("") + "</dl></section>");
     }
 
@@ -597,7 +658,7 @@
       contacto.push('<p class="dato">' + I.ui("mapa") + "<span>" + esc(L.direccion) + "</span></p>");
     }
     if (!vacio(L.mapsUrl)) {
-      contacto.push('<a class="boton" href="' + esc(L.mapsUrl) + '" target="_blank" rel="noopener">' + I.ui("mapa") + "Cómo llegar</a>");
+      contacto.push('<a class="boton" href="' + esc(L.mapsUrl) + '" target="_blank" rel="noopener">' + I.ui("mapa") + esc(X("llegar")) + "</a>");
     }
     if (!vacio(L.telefono)) {
       contacto.push('<a class="boton boton-claro" href="tel:' + esc(String(L.telefono).replace(/[^\d+]/g, "")) + '">' + I.ui("telefono") + esc(L.telefono) + "</a>");
@@ -607,13 +668,13 @@
       contacto.push('<a class="boton boton-claro" href="' + esc(ig.url) + '" target="_blank" rel="noopener">' + I.ui("instagram") + esc(ig.usuario) + "</a>");
     }
     var pastillas = [];
-    if (L.wifi === true) pastillas.push("Wifi"); else if (L.wifi === false) pastillas.push("Sin wifi");
-    if (L.terraza === true) pastillas.push("Terraza"); else if (L.terraza === false) pastillas.push("Sin terraza");
+    if (L.wifi === true) pastillas.push(X("wifi")); else if (L.wifi === false) pastillas.push(X("sinWifi"));
+    if (L.terraza === true) pastillas.push(X("terraza")); else if (L.terraza === false) pastillas.push(X("sinTerraza"));
     if (pastillas.length) {
       contacto.push('<ul class="pastillas">' + pastillas.map(function (p) { return '<li class="pastilla pastilla-clara">' + esc(p) + "</li>"; }).join("") + "</ul>");
     }
     if (contacto.length) {
-      partes.push(I.separador() + '<section class="bloque-local"><h2>Dónde <em>estamos</em></h2><div class="contacto">' + contacto.join("") + "</div></section>");
+      partes.push(I.separador() + '<section class="bloque-local"><h2>' + X("dondeH") + '</h2><div class="contacto">' + contacto.join("") + "</div></section>");
     }
     marco(partes.join(""));
   };
@@ -623,14 +684,14 @@
     var urlLista = !/TU_USUARIO/.test(String(C.config.url || ""));
     app.innerHTML = '<main id="contenido" class="qr-pagina" tabindex="-1"><div class="qr-hoja">' +
       '<p class="qr-logo">' + logo() + "</p>" +
-      '<p class="qr-lema">' + esc(C.local.lema) + "</p>" +
+      '<p class="qr-lema">' + esc(tr(C.local.lema)) + "</p>" +
       I.separador() +
-      (urlLista ? '<img class="qr-codigo" src="img/qr.svg" alt="Código QR de la carta digital" width="300" height="300" onerror="JANA.qrPendiente(this)">' : qrPendienteHtml()) +
-      '<h1 class="qr-texto">Escaneja i mira <em>la nostra carta</em></h1>' +
+      (urlLista ? '<img class="qr-codigo" src="img/qr.svg" alt="' + esc(X("qrAlt")) + '" width="300" height="300" onerror="JANA.qrPendiente(this)">' : qrPendienteHtml()) +
+      '<h1 class="qr-texto">' + X("qrTextoH") + "</h1>" +
       (ig ? '<p class="qr-ig">' + esc(ig.usuario) + "</p>" : "") +
       "</div>" +
-      '<div class="qr-acciones">' + (urlLista ? '<button type="button" class="boton" id="imprimir">' + I.ui("imprimir") + "Imprimir</button>" : "") +
-      '<a class="boton boton-claro" href="index.html">Volver a la carta</a></div></main>';
+      '<div class="qr-acciones">' + (urlLista ? '<button type="button" class="boton" id="imprimir">' + I.ui("imprimir") + esc(X("imprimir")) + "</button>" : "") +
+      '<a class="boton boton-claro" href="index.html">' + esc(X("volver")) + "</a></div></main>";
     var imprimir = document.getElementById("imprimir");
     if (imprimir) imprimir.addEventListener("click", function () { window.print(); });
   };
@@ -638,7 +699,7 @@
   function paginaSeccion(sec, i) {
     marco(
       '<header class="titular titular-seccion"><p class="titular-num" aria-hidden="true">' + num(i) + "</p>" +
-      "<h1>" + titulo(sec) + "</h1>" + (vacio(sec.intro) ? "" : '<p class="titular-intro">' + esc(sec.intro) + "</p>") + "</header>" +
+      "<h1>" + titulo(sec) + "</h1>" + (vacio(sec.intro) ? "" : '<p class="titular-intro">' + esc(tr(sec.intro)) + "</p>") + "</header>" +
       (vacio(sec.bloques) ? rejillas(sec.platos, sec.ordenFijo) : bloques(sec))
     );
   }
@@ -686,24 +747,31 @@
         con.map(function (p) { return ficha(p, n++); }).join("") + "</div>";
       if (sin.length) html += '<ul class="lista-precios' + (con.length ? " tras-fotos" : "") + '">' + sin.map(linea).join("") + "</ul>";
       if (!vacio(b.nota) || consultar) html += '<p class="bloque-pie">' +
-        (vacio(b.nota) ? "" : "<span>" + esc(b.nota) + "</span>") +
-        (consultar ? '<span><span aria-hidden="true">* </span>' + esc(CONSULTA) + "</span>" : "") + "</p>";
+        (vacio(b.nota) ? "" : "<span>" + esc(tr(b.nota)) + "</span>") +
+        (consultar ? '<span><span aria-hidden="true">* </span>' + esc(consulta()) + "</span>" : "") + "</p>";
       return html + "</section>";
     }).join("");
   }
   // Línea de la lista compacta. Alérgenos sin confirmar: asterisco y la nota al pie del bloque (nunca estimados).
   function linea(p) {
-    return '<li class="linea" id="' + esc(p.id) + '"><div class="linea-cab"><h3>' + esc(p.nombre) +
-      (p.alergenosPendientes ? '<span class="linea-aviso" aria-hidden="true">*</span><span class="sr"> (' + esc(CONSULTA.toLowerCase()) + ")</span>" : "") +
-      '</h3><p class="linea-precio"><span class="sr">Precio: </span>' + precio(p.precio) + "</p></div>" +
+    return '<li class="linea" id="' + esc(p.id) + '"><div class="linea-cab"><h3>' + esc(tr(p.nombre)) +
+      (p.alergenosPendientes ? '<span class="linea-aviso" aria-hidden="true">*</span><span class="sr"> (' + esc(consulta().toLowerCase()) + ")</span>" : "") +
+      "</h3>" + precioHtml(p, "linea-precio") + "</div>" +
       opciones(p) +
-      (vacio(p.descripcion) ? "" : '<p class="linea-desc">' + esc(p.descripcion) + "</p>") +
+      (vacio(p.descripcion) ? "" : '<p class="linea-desc">' + esc(tr(p.descripcion)) + "</p>") +
       (p.alergenosPendientes ? "" : iconosAlergenos(p.alergenos)) + "</li>";
   }
 
   /* ---------- arranque ---------- */
   var idxSeccion = -1;
   C.secciones.forEach(function (s, i) { if (s.id === pagina) idxSeccion = i; });
-  if (idxSeccion >= 0) paginaSeccion(C.secciones[idxSeccion], idxSeccion);
-  else if (PAGINAS[pagina]) PAGINAS[pagina]();
+  // Pinta la página en el idioma actual (la primera vez y cada vez que se cambia de idioma).
+  function pintar() {
+    var meta = PAGINAS_META[pagina] ? X("paginas")[pagina] : null, sec = idxSeccion >= 0 ? C.secciones[idxSeccion] : null;
+    ponerIdioma(sec ? tr(sec.nav) + " · " + C.local.nombre : meta && meta.t, sec ? tr(sec.meta) : meta && meta.d);
+    if (sec) paginaSeccion(sec, idxSeccion);
+    else if (PAGINAS[pagina]) PAGINAS[pagina]();
+  }
+  var PAGINAS_META = { inicio: 1, alergenos: 1, local: 1, qr: 1 };
+  pintar();
 })();
