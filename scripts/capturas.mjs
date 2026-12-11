@@ -2,6 +2,7 @@
 // Uso: npm run capturas  (requiere `npm install` y `npx playwright install chromium` una vez)
 //      npm run capturas -- --salida capturas/despues --todas   (5 tamaños: 390, 375, 768, 1440, 1920)
 //      npm run capturas -- --vistas 390x844,1280x800           (solo esos tamaños)
+//      npm run capturas -- --idioma es --paginas index,dulces  (idioma ca|es|en y solo esas páginas; por defecto ca y todas)
 // Escribe <salida>/<pagina>-<ancho>x<alto>.png y <salida>/informe.json. Exit 1 si hay problemas.
 import fs from "node:fs";
 import path from "node:path";
@@ -11,6 +12,9 @@ import { crearServidor } from "./servidor.mjs";
 
 const args = process.argv.slice(2);
 const iSalida = args.indexOf("--salida");
+const valor = (n) => (args.indexOf(n) >= 0 ? args[args.indexOf(n) + 1] : null);
+const idioma = valor("--idioma");
+const soloPaginas = valor("--paginas") ? valor("--paginas").split(",") : null;
 const salida = path.resolve(raiz, iSalida >= 0 ? args[iSalida + 1] : "capturas");
 // Páginas: inicio, una por sección de data/carta.js, las que pinta app.js sin sección
 // y cualquier otro .html de la raíz, para que una página nueva no se quede sin capturar
@@ -21,7 +25,7 @@ const PAGINAS = [...new Set([
   ...CARTA.secciones.map((s) => s.pagina.replace(/\.html$/, "")),
   "alergenos", "local", "qr",
   ...fs.readdirSync(raiz).filter((f) => f.endsWith(".html") && !INTERNAS.includes(f)).map((f) => f.slice(0, -5)).sort()
-])].filter((p) => fs.existsSync(path.join(raiz, p + ".html")));
+])].filter((p) => fs.existsSync(path.join(raiz, p + ".html")) && (!soloPaginas || soloPaginas.includes(p)));
 // --vistas 390x844,1280x800 sustituye a la lista por defecto.
 const vistasArg = args.indexOf("--vistas") >= 0 ? args[args.indexOf("--vistas") + 1] : null;
 const VISTAS = vistasArg ? vistasArg.split(",").map((v) => { const [width, height] = v.split("x").map(Number); return { width, height }; }) : [
@@ -43,6 +47,10 @@ let fallos = 0;
 
 for (const vista of VISTAS) {
   const ctx = await navegador.newContext({ viewport: vista, deviceScaleFactor: vista.width < 960 ? 2 : 1 });
+  // Idioma de la carta (se guarda en localStorage "jana-idioma"); sin --idioma, el de por defecto (catalán).
+  if (idioma) await ctx.addInitScript((l) => { try { localStorage.setItem("jana-idioma", l); } catch (e) {} }, idioma);
+  // La pantalla de carga solo sale la primera vez: las capturas no la quieren.
+  await ctx.addInitScript(() => { try { sessionStorage.setItem("jana-visto", "1"); } catch (e) {} });
   for (const p of PAGINAS) {
     const page = await ctx.newPage();
     const errores = [];

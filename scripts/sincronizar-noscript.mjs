@@ -12,8 +12,8 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 export function bloqueNoscript(CARTA) {
   const tel = String(CARTA.local.telefono || "").trim();
-  const lineas = ["<p>Activa JavaScript para ver la carta.</p>"];
-  if (tel) lineas.push(`<p>Si lo prefieres, llámanos: <a href="tel:${esc(tel.replace(/[^\d+]/g, ""))}">${esc(tel)}</a></p>`);
+  const lineas = ["<p>Activa JavaScript per veure la carta. · Activa JavaScript para ver la carta. · Turn on JavaScript to see the menu.</p>"];
+  if (tel) lineas.push(`<p>Si lo prefieres, llámanos / truca\u0027ns / call us: <a href="tel:${esc(tel.replace(/[^\d+]/g, ""))}">${esc(tel)}</a></p>`);
   return `<noscript>${lineas.join("")}</noscript>`;
 }
 

@@ -1,19 +1,26 @@
 /*
  * Cafetería Jana · contenido de la carta
  * ---------------------------------------------------------------
- * Este es el ÚNICO archivo que hay que tocar para cambiar la carta.
+ * Este es el ÚNICO archivo que hay que tocar para cambiar la carta (los textos de la interfaz están en data/textos.js).
+ *
+ * IDIOMAS (2026-12-11): catalán (por defecto), castellano e inglés, en este orden. Todo texto que se traduce se escribe
+ * con t("catalán", "castellano", "inglés") y va junto al producto, en un solo sitio. Un texto sin t(...) (una cadena
+ * normal) sale igual en los tres idiomas: así los nombres marroquíes (Ftor, Beldi, Msemen, Harcha, Zah zah, Pastela,
+ * Brewat) no se traducen. Los precios no cambian de idioma. Si falta un idioma, se usa el castellano.
  *
  * - Plato: id (minúsculas-con-guiones, igual que su foto), nombre, precio
  *   (número, con punto: 5.95) y alergenos (lista de ids de abajo).
  *   Opcionales: explica (qué es, en una línea; panes), descripcion, incluye (lista),
- *   bebida (texto), opciones, opcionesTitulo, pendiente, revisar, alergenosPendientes, webp, alt.
- * - opciones: ["Nutella", "Pistacho"] → etiquetas pequeñas bajo el nombre, siempre visibles
+ *   bebida (texto), opciones, opcionesTitulo, variantes, pendiente, revisar, alergenosPendientes, webp, alt.
+ * - opciones: [t(...), "Nutella"] → etiquetas pequeñas bajo el nombre, siempre visibles
  *   ("Nutella · Pistacho"); opcionesTitulo (opcional) va delante ("Incluye bebida:").
  *   Si el plato tiene opciones, no se pinta además la pastilla de "bebida".
+ * - variantes: [{ nombre: t(...), precio: 1.65 }, ...] → un producto con varios tipos y su precio ("Normal 1,65 € ·
+ *   Integral 1,95 €"); el plato lleva precio: null.
  * - alergenosPendientes: true → alérgenos sin confirmar: alergenos va vacío y la web
  *   muestra "Consulta los alérgenos al personal" (nunca alérgenos estimados).
- * - webp: true → foto nueva img/platos/<id>-600.webp y <id>-1200.webp (npm run procesar-fotos);
- *   sin webp, img/platos/<id>.jpg. alt: descripción de la foto (si falta, el nombre).
+ * - webp: true → foto nueva img/platos/<id>-600.webp y <id>-1200.webp (npm run procesar-fotos).
+ *   alt: descripción de la foto (obligatorio con webp, en los tres idiomas).
  * - Sección con bloques (Bebidas): bloques: [{ id, titulo, cursiva, nota }] y cada plato
  *   lleva bloque: "<id>"; la web los pinta en ese orden, con su título y su nota al final.
  * - pendiente: true  → precio orientativo; al cliente se le muestra igual,
@@ -23,19 +30,25 @@
  * - Campos del local vacíos ("", null, []) no se muestran.
  * Tras editar: ejecuta scripts/check.sh (y npm run noscript si cambias el teléfono).
  */
+var t = function (ca, es, en) { return { ca: ca, es: es, en: en }; };
+
 window.CARTA = {
   config: {
     url: "https://janacafeteria.com/",
     moneda: "€",
+    idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-11d"
+    fotos: "2026-12-11e"
   },
 
   local: {
     nombre: "Jana",
-    lema: "Café, brunch i molt més",
+    lema: t("Cafè, brunch i molt més", "Café, brunch y mucho más", "Coffee, brunch and much more"),
     historia: {
-      texto: "Jana es una cafetería de desayunos y brunch marroquí: msemen, harcha, baghrir y té con hierbabuena para empezar el día. Muy pronto os contaremos nuestra historia.",
+      texto: t(
+        "Jana és una cafeteria d'esmorzars i brunch marroquí: msemen, harcha, baghrir i te amb menta per començar el dia. Molt aviat us explicarem la nostra història.",
+        "Jana es una cafetería de desayunos y brunch marroquí: msemen, harcha, baghrir y té con hierbabuena para empezar el día. Muy pronto os contaremos nuestra historia.",
+        "Jana is a Moroccan breakfast and brunch café: msemen, harcha, baghrir and mint tea to start the day. Very soon we will tell you our story."),
       pendiente: true
     },
     direccion: "",
@@ -51,418 +64,466 @@ window.CARTA = {
   },
 
   alergenos: [
-    { id: "gluten", nombre: "Gluten" },
-    { id: "crustaceos", nombre: "Crustáceos" },
-    { id: "huevo", nombre: "Huevo" },
-    { id: "pescado", nombre: "Pescado" },
-    { id: "cacahuetes", nombre: "Cacahuetes" },
-    { id: "soja", nombre: "Soja" },
-    { id: "lacteos", nombre: "Lácteos" },
-    { id: "frutos-cascara", nombre: "Frutos de cáscara" },
-    { id: "apio", nombre: "Apio" },
-    { id: "mostaza", nombre: "Mostaza" },
-    { id: "sesamo", nombre: "Sésamo" },
-    { id: "sulfitos", nombre: "Sulfitos" },
-    { id: "altramuces", nombre: "Altramuces" },
-    { id: "moluscos", nombre: "Moluscos" }
+    { id: "gluten", nombre: t("Gluten", "Gluten", "Gluten") },
+    { id: "crustaceos", nombre: t("Crustacis", "Crustáceos", "Crustaceans") },
+    { id: "huevo", nombre: t("Ou", "Huevo", "Egg") },
+    { id: "pescado", nombre: t("Peix", "Pescado", "Fish") },
+    { id: "cacahuetes", nombre: t("Cacauets", "Cacahuetes", "Peanuts") },
+    { id: "soja", nombre: t("Soja", "Soja", "Soy") },
+    { id: "lacteos", nombre: t("Làctics", "Lácteos", "Dairy") },
+    { id: "frutos-cascara", nombre: t("Fruits de closca", "Frutos de cáscara", "Tree nuts") },
+    { id: "apio", nombre: t("Api", "Apio", "Celery") },
+    { id: "mostaza", nombre: t("Mostassa", "Mostaza", "Mustard") },
+    { id: "sesamo", nombre: t("Sèsam", "Sésamo", "Sesame") },
+    { id: "sulfitos", nombre: t("Sulfits", "Sulfitos", "Sulphites") },
+    { id: "altramuces", nombre: t("Tramussos", "Altramuces", "Lupin") },
+    { id: "moluscos", nombre: t("Mol·luscs", "Moluscos", "Molluscs") }
   ],
 
   secciones: [
     {
-      id: "desayunos", pagina: "desayunos.html", nav: "Desayunos",
-      titulo: "Desayunos", cursiva: "& brunch",
-      intro: "Cuatro fórmulas para empezar el día, todas con bebida, y nuestro Jana Bowl.",
+      id: "desayunos", pagina: "desayunos.html",
+      nav: t("Esmorzars", "Desayunos", "Breakfasts"),
+      titulo: t("Esmorzars", "Desayunos", "Breakfasts"), cursiva: t("& brunch", "& brunch", "& brunch"),
+      meta: t("Ftor, Beldi i Brunch Jana: esmorzars marroquins amb cafè o te inclòs.",
+              "Ftor, Beldi y Brunch Jana: desayunos marroquíes con café o té incluido.",
+              "Ftor, Beldi and Brunch Jana: Moroccan breakfasts with coffee or tea included."),
+      intro: t("Quatre fórmules per començar el dia, totes amb beguda, i el nostre Jana Bowl.",
+               "Cuatro fórmulas para empezar el día, todas con bebida, y nuestro Jana Bowl.",
+               "Four ways to start the day, all with a drink, and our Jana Bowl."),
       // Orden de Adam (2026-12-11): las cuatro fórmulas y Jana Bowl el último, aunque se mezclen fichas con foto y sin foto.
       ordenFijo: true,
       platos: [
         {
           id: "brunch-jana", nombre: "Brunch Jana", precio: 15.00,
-          descripcion: "Nuestro brunch completo.",
+          descripcion: t("El nostre brunch complet.", "Nuestro brunch completo.", "Our full brunch."),
           incluye: [
-            "4 tostadas variadas: chocolate y plátano, tomate y huevo, salmón y aguacate, atún",
-            "Yogur con granola y frutos rojos",
-            "Aceitunas",
-            "Mini zumo de naranja natural"
+            t("4 torrades variades: xocolata i plàtan, tomàquet i ou, salmó i alvocat, tonyina",
+              "4 tostadas variadas: chocolate y plátano, tomate y huevo, salmón y aguacate, atún",
+              "4 assorted toasts: chocolate and banana, tomato and egg, salmon and avocado, tuna"),
+            t("Iogurt amb granola i fruits vermells", "Yogur con granola y frutos rojos", "Yogurt with granola and red berries"),
+            t("Olives", "Aceitunas", "Olives"),
+            t("Mini suc de taronja natural", "Mini zumo de naranja natural", "Mini fresh orange juice")
           ],
-          bebida: "café o té marroquí",
-          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
+          bebida: t("cafè o te marroquí", "café o té marroquí", "coffee or Moroccan tea"),
+          opcionesTitulo: t("Inclou beguda:", "Incluye bebida:", "Drink included:"),
+          opciones: [t("Cafè", "Café", "Coffee"), t("Te marroquí", "Té marroquí", "Moroccan tea")],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Brunch Jana visto desde arriba: plato blanco con cuatro tostadas (chocolate y plátano, atún, huevo, salmón y aguacate) junto a una tabla de madera con zumo de naranja"
+          webp: true,
+          alt: t("Brunch Jana vist des de dalt: safata de fusta rodona amb quatre torrades (xocolata i plàtan, tonyina, ou, salmó i alvocat), iogurt amb fruits vermells, suc de taronja i olives",
+                 "Brunch Jana visto desde arriba: bandeja de madera redonda con cuatro tostadas (chocolate y plátano, atún, huevo, salmón y aguacate), yogur con frutos rojos, zumo de naranja y aceitunas",
+                 "Brunch Jana seen from above: round wooden board with four toasts (chocolate and banana, tuna, egg, salmon and avocado), yogurt with red berries, orange juice and olives")
         },
         {
           id: "mini-brunch-jana", nombre: "Mini Brunch Jana", precio: 9.95,
-          descripcion: "Lo justo para empezar bien el día.",
-          incluye: ["2 tostadas a elegir", "Zumo de naranja (pequeño)", "Aceitunas"],
-          bebida: "café o té marroquí",
-          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
+          descripcion: t("Just el que cal per començar bé el dia.", "Lo justo para empezar bien el día.", "Just enough to start the day right."),
+          incluye: [
+            t("2 torrades a escollir", "2 tostadas a elegir", "2 toasts of your choice"),
+            t("Suc de taronja (petit)", "Zumo de naranja (pequeño)", "Orange juice (small)"),
+            t("Olives", "Aceitunas", "Olives")
+          ],
+          bebida: t("cafè o te marroquí", "café o té marroquí", "coffee or Moroccan tea"),
+          opcionesTitulo: t("Inclou beguda:", "Incluye bebida:", "Drink included:"),
+          opciones: [t("Cafè", "Café", "Coffee"), t("Te marroquí", "Té marroquí", "Moroccan tea")],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Mini Brunch Jana: tabla de madera con dos tostadas y aceitunas, un vaso de zumo de naranja y té marroquí en tetera"
+          webp: true,
+          alt: t("Mini Brunch Jana: safata de fusta amb dues torrades i olives, un got de suc de taronja i te marroquí en tetera",
+                 "Mini Brunch Jana: tabla de madera con dos tostadas y aceitunas, un vaso de zumo de naranja y té marroquí en tetera",
+                 "Mini Brunch Jana: wooden board with two toasts and olives, a glass of orange juice and Moroccan tea in a teapot")
         },
         {
-          id: "ftor", nombre: "Ftor (desayuno marroquí)", precio: 5.95,
-          descripcion: "Desayuno tradicional marroquí.",
-          incluye: ["Huevos a la sartén", "Aceitunas", "Aceite de oliva", "Pan"],
-          bebida: "café o té de la casa",
-          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té de la casa"],
+          id: "ftor", nombre: t("Ftor (esmorzar marroquí)", "Ftor (desayuno marroquí)", "Ftor (Moroccan breakfast)"), precio: 5.95,
+          descripcion: t("Esmorzar tradicional marroquí.", "Desayuno tradicional marroquí.", "Traditional Moroccan breakfast."),
+          incluye: [
+            t("Ous a la paella", "Huevos a la sartén", "Pan-fried eggs"),
+            t("Olives", "Aceitunas", "Olives"),
+            t("Oli d'oliva", "Aceite de oliva", "Olive oil"),
+            t("Pa", "Pan", "Bread")
+          ],
+          bebida: t("cafè o te de la casa", "café o té de la casa", "coffee or house tea"),
+          opcionesTitulo: t("Inclou beguda:", "Incluye bebida:", "Drink included:"),
+          opciones: [t("Cafè", "Café", "Coffee"), t("Te de la casa", "Té de la casa", "House tea")],
           alergenos: [], alergenosPendientes: true
         },
         {
           id: "desayuno-beldi", nombre: "Beldi", precio: 9.95,
-          descripcion: "El auténtico desayuno tradicional marroquí.",
-          incluye: ["Msemen", "Harcha", "Aceitunas", "Miel", "Mermelada", "Queso crema"],
-          bebida: "café o té marroquí",
-          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
+          descripcion: t("L'autèntic esmorzar tradicional marroquí.", "El auténtico desayuno tradicional marroquí.", "The authentic traditional Moroccan breakfast."),
+          incluye: [
+            "Msemen", "Harcha",
+            t("Olives", "Aceitunas", "Olives"),
+            t("Mel", "Miel", "Honey"),
+            t("Melmelada", "Mermelada", "Jam"),
+            t("Formatge cremós", "Queso crema", "Cream cheese"),
+            t("Embotit", "Embutido", "Cold cuts")
+          ],
+          bebida: t("cafè o te marroquí", "café o té marroquí", "coffee or Moroccan tea"),
+          opcionesTitulo: t("Inclou beguda:", "Incluye bebida:", "Drink included:"),
+          opciones: [t("Cafè", "Café", "Coffee"), t("Te marroquí", "Té marroquí", "Moroccan tea")],
           alergenos: [], alergenosPendientes: true
         },
         {
           id: "yogur-granola", nombre: "Jana Bowl", precio: 9.00,
-          descripcion: "Yogur, granola y frutos rojos.",
+          descripcion: t("Iogurt, granola i fruits vermells.", "Yogur, granola y frutos rojos.", "Yogurt, granola and red berries."),
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Jana Bowl: yogur con granola, arándanos, fresas, frambuesas y hierbabuena en un cuenco sobre un plato blanco, con plátano y un vaso de zumo de naranja"
+          webp: true,
+          alt: t("Jana Bowl: iogurt amb granola, nabius, maduixes, gerds i menta en un bol sobre un plat blanc, amb plàtan i un got de suc de taronja",
+                 "Jana Bowl: yogur con granola, arándanos, fresas, frambuesas y hierbabuena en un cuenco sobre un plato blanco, con plátano y un vaso de zumo de naranja",
+                 "Jana Bowl: yogurt with granola, blueberries, strawberries, raspberries and mint in a bowl on a white plate, with a banana and a glass of orange juice")
         }
       ]
     },
     {
-      id: "tostadas", pagina: "tostadas.html", nav: "Tostadas",
-      titulo: "Nuestras", cursiva: "tostadas",
-      intro: "Las tostadas de nuestro Brunch Jana, también sueltas, y la tostada francesa.",
+      id: "tostadas", pagina: "tostadas.html",
+      nav: t("Torrades", "Tostadas", "Toasts"),
+      titulo: t("Torrades", "Tostadas", "Toasts"), cursiva: "",
+      meta: t("Torrades de xocolata i plàtan, tomàquet i ou, salmó i alvocat, i tonyina.",
+              "Tostadas de chocolate y plátano, tomate y huevo, salmón y aguacate, y atún.",
+              "Toasts with chocolate and banana, tomato and egg, salmon and avocado, and tuna."),
+      intro: t("Les torrades del nostre Brunch Jana, també soltes, i la torrada francesa.",
+               "Las tostadas de nuestro Brunch Jana, también sueltas, y la tostada francesa.",
+               "The toasts from our Brunch Jana, also available on their own, and the French toast."),
+      // Sin fotos desde 2026-12-11 (clienta): tarjetas de texto hasta que lleguen las nuevas.
       platos: [
         {
-          id: "tostada-chocolate-platano", nombre: "Chocolate y plátano", precio: 4.50, pendiente: true,
-          descripcion: "Crema de cacao, plátano, frutos rojos y nueces.",
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tostada con crema de cacao, rodajas de plátano, arándanos, nueces y una almendra sobre una tabla de madera"
-        },
-        {
-          id: "tostada-tomate-huevo", nombre: "Tomate y huevo", precio: 6.95,
-          descripcion: "Tomate, hojas verdes y huevo a la plancha.",
+          id: "tostada-chocolate-platano", nombre: t("Xocolata i plàtan", "Chocolate y plátano", "Chocolate and banana"), precio: 4.50, pendiente: true,
+          descripcion: t("Crema de cacau, plàtan, fruits vermells i nous.", "Crema de cacao, plátano, frutos rojos y nueces.", "Cocoa spread, banana, red berries and walnuts."),
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "tostada-salmon-aguacate", nombre: "Salmón y aguacate", precio: 6.95,
-          descripcion: "Aguacate, salmón ahumado y semillas de amapola.",
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tostada con queso crema, salmón ahumado, láminas de aguacate y semillas sobre una tabla de madera"
+          id: "tostada-tomate-huevo", nombre: t("Tomàquet i ou", "Tomate y huevo", "Tomato and egg"), precio: 6.95,
+          descripcion: t("Tomàquet, fulles verdes i ou a la planxa.", "Tomate, hojas verdes y huevo a la plancha.", "Tomato, salad leaves and griddled egg."),
+          alergenos: [], alergenosPendientes: true
         },
         {
-          id: "tostada-atun", nombre: "Atún", precio: 6.95,
-          descripcion: "Atún, tomate cherry y brotes verdes.",
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tostada con atún, tomates cherry, aceitunas y rúcula sobre una tabla de madera"
+          id: "tostada-salmon-aguacate", nombre: t("Salmó i alvocat", "Salmón y aguacate", "Salmon and avocado"), precio: 6.95,
+          descripcion: t("Alvocat, salmó fumat i llavors de rosella.", "Aguacate, salmón ahumado y semillas de amapola.", "Avocado, smoked salmon and poppy seeds."),
+          alergenos: [], alergenosPendientes: true
         },
         {
-          id: "tostada-francesa", nombre: "Tostada francesa", precio: 6.95,
-          descripcion: "Dos tostadas de brioche dorado con plátano, frutos rojos, miel y pistacho.",
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Dos tostadas francesas de brioche con fresas, plátano, arándanos, frambuesas, miel y pistacho en un plato blanco"
+          id: "tostada-atun", nombre: t("Tonyina", "Atún", "Tuna"), precio: 6.95,
+          descripcion: t("Tonyina, tomàquet cherry i brots verds.", "Atún, tomate cherry y brotes verdes.", "Tuna, cherry tomatoes and green shoots."),
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "tostada-francesa", nombre: t("Torrada francesa", "Tostada francesa", "French toast"), precio: 6.95,
+          descripcion: t("Dues torrades de brioix daurat amb plàtan, fruits vermells, mel i festuc.",
+                         "Dos tostadas de brioche dorado con plátano, frutos rojos, miel y pistacho.",
+                         "Two slices of golden brioche toast with banana, red berries, honey and pistachio."),
+          alergenos: [], alergenosPendientes: true
         }
       ]
     },
     {
-      id: "panes", pagina: "panes.html", nav: "Panes",
-      titulo: "Panes", cursiva: "marroquíes",
-      intro: "Los panes de un desayuno marroquí, para pedir sueltos.",
+      id: "panes", pagina: "panes.html",
+      nav: t("Especialitats de la casa", "Especialidades de la casa", "House specialties"),
+      titulo: t("Especialitats", "Especialidades", "House"), cursiva: t("de la casa", "de la casa", "specialties"),
+      meta: t("Msemen i harcha, farcits al teu gust: les especialitats de la casa.",
+              "Msemen y harcha, rellenos a tu gusto: las especialidades de la casa.",
+              "Msemen and harcha, filled the way you like: our house specialties."),
+      intro: t("Els pans d'un esmorzar marroquí, per demanar sols.",
+               "Los panes de un desayuno marroquí, para pedir sueltos.",
+               "The breads of a Moroccan breakfast, to order on their own."),
       platos: [
         {
           id: "msemen", nombre: "Msemen", precio: 2.50, pendiente: true,
-          explica: "Torta hojaldrada a la plancha.",
-          descripcion: "Doblada en cuadrado.",
+          explica: t("Coca fullada a la planxa.", "Torta hojaldrada a la plancha.", "Flaky flatbread cooked on the griddle."),
+          descripcion: t("Doblegada en quadrat.", "Doblada en cuadrado.", "Folded into a square."),
+          opcionesTitulo: t("Farcit a escollir:", "Relleno a elegir:", "Filling of your choice:"),
+          opciones: [
+            "Nutella",
+            t("Formatge cremós", "Queso crema", "Cream cheese"),
+            t("Formatge", "Queso", "Cheese"),
+            t("Oli d'oliva", "Aceite de oliva", "Olive oil"),
+            t("Mel", "Miel", "Honey")
+          ],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Msemen doblados en cuadrado, dorados a la plancha, apilados en una cesta"
+          webp: true,
+          alt: t("Msemen doblegats en quadrat, daurats a la planxa, apilats en un cistell",
+                 "Msemen doblados en cuadrado, dorados a la plancha, apilados en una cesta",
+                 "Msemen folded into squares, golden from the griddle, stacked in a basket")
         },
         {
           id: "harcha", nombre: "Harcha", precio: 2.50, pendiente: true,
-          explica: "Pan de sémola.",
-          descripcion: "Tierno por dentro y tostado por fuera.",
+          explica: t("Pa de sèmola.", "Pan de sémola.", "Semolina bread."),
+          descripcion: t("Tendre per dins i torrat per fora.", "Tierno por dentro y tostado por fuera.", "Soft inside, toasted outside."),
+          opcionesTitulo: t("Farcit a escollir:", "Relleno a elegir:", "Filling of your choice:"),
+          opciones: [
+            "Nutella",
+            t("Formatge cremós", "Queso crema", "Cream cheese"),
+            t("Formatge", "Queso", "Cheese"),
+            t("Oli d'oliva", "Aceite de oliva", "Olive oil"),
+            t("Mel", "Miel", "Honey")
+          ],
           alergenos: [], alergenosPendientes: true
         }
       ]
     },
     {
-      id: "salados", pagina: "salados.html", nav: "Salados",
-      titulo: "Algo", cursiva: "salado",
-      intro: "Bocadillos, bikinis y salados marroquíes.",
+      id: "salados", pagina: "salados.html",
+      nav: t("Salats", "Salados", "Savoury"),
+      titulo: t("Salats", "Salados", "Savoury"), cursiva: "",
+      meta: t("Entrepà, bikini, taco francès, mini-pizzes i pastela: el salat de Jana.",
+              "Bocadillo, bikini, taco francés, mini-pizzas y pastela: lo salado de Jana.",
+              "Sandwich, bikini, French tacos, mini pizzas and pastela: Jana's savoury dishes."),
+      intro: t("Entrepans, bikinis i salats.", "Bocadillos, bikinis y salados.", "Sandwiches, bikinis and savoury bites."),
       platos: [
         {
-          id: "bocadillo", nombre: "Bocadillo", precio: 6.50,
+          id: "bocadillo", nombre: t("Entrepà", "Bocadillo", "Sandwich"), precio: 6.50,
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Bocadillo envuelto en papel en un plato blanco con ensalada de pepino, tomate, remolacha y naranja, y dos salsas"
+          webp: true,
+          alt: t("Entrepà embolicat amb paper en un plat blanc amb amanida de cogombre, tomàquet, remolatxa i taronja, i dues salses",
+                 "Bocadillo envuelto en papel en un plato blanco con ensalada de pepino, tomate, remolacha y naranja, y dos salsas",
+                 "Sandwich wrapped in paper on a white plate with a salad of cucumber, tomato, beetroot and orange, and two sauces")
         },
         {
           id: "bikini", nombre: "Bikini", precio: 4.80,
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "taco-frances", nombre: "Taco francés", precio: 7.95,
+          id: "taco-frances", nombre: t("Taco francès", "Taco francés", "French tacos"), precio: 7.95,
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "mini-pizzas", nombre: "Mini-pizzas", precio: 2.00,
-          descripcion: "Mini-pizzas artesanales hechas a mano.",
+          id: "mini-pizzas", nombre: t("Mini-pizzes", "Mini-pizzas", "Mini pizzas"), precio: 2.00,
+          descripcion: t("Mini-pizzes artesanes fetes a mà.", "Mini-pizzas artesanales hechas a mano.", "Handmade artisan mini pizzas."),
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "pastela-brewat", nombre: "Pastela y brewat", precio: 3.50,
+          id: "pastela-brewat", nombre: t("Pastela i brewat", "Pastela y brewat", "Pastela and brewat"), precio: 3.50,
           alergenos: [], alergenosPendientes: true
         }
       ]
     },
     {
-      id: "dulces", pagina: "dulces.html", nav: "Dulces",
-      titulo: "Algo", cursiva: "dulce",
-      intro: "Bollería y dulces de la casa.",
+      id: "dulces", pagina: "dulces.html",
+      nav: t("Dolços", "Dulces", "Sweets"),
+      titulo: t("Dolços", "Dulces", "Sweets"), cursiva: "",
+      meta: t("Magdalenes, roll de Nutella o festuc, bescuit de xocolata, pancakes, cheesecake i crep.",
+              "Magdalenas, roll de Nutella o pistacho, bizcocho de chocolate, pancakes, cheesecake y crepe.",
+              "Muffins, Nutella or pistachio roll, chocolate sponge cake, pancakes, cheesecake and crêpe."),
+      intro: t("Brioixeria i dolços de la casa.", "Bollería y dulces de la casa.", "Pastries and sweets made in-house."),
       platos: [
         {
-          id: "magdalenas", nombre: "Magdalenas", precio: 1.65,
+          // Un solo producto con dos tipos (2026-12-11, clienta): normal 1,65 € e integral 1,95 €. Foto: la de las integrales.
+          id: "magdalenas", nombre: t("Magdalenes", "Magdalenas", "Muffins"), precio: null,
+          variantes: [
+            { nombre: t("Normal", "Normal", "Regular"), precio: 1.65 },
+            { nombre: t("Integral", "Integral", "Wholemeal"), precio: 1.95 }
+          ],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Magdalenas caseras con semillas y nueces en una bandeja de madera"
+          webp: true,
+          alt: t("Quatre magdalenes integrals amb llavors de gira-sol, carbassa i sèsam en una safata de fusta",
+                 "Cuatro magdalenas integrales con semillas de girasol, calabaza y sésamo en una bandeja de madera",
+                 "Four wholemeal muffins with sunflower, pumpkin and sesame seeds on a wooden tray")
         },
         {
-          id: "magdalenas-integrales", nombre: "Magdalenas integrales", precio: 1.95,
+          id: "roll-nutella-pistacho", nombre: t("Roll de Nutella o festuc", "Roll de Nutella o pistacho", "Nutella or pistachio roll"), precio: 4.80,
+          descripcion: t("Roll especial de la casa, farcit de Nutella o de festuc.",
+                         "Roll especial de la casa, relleno de Nutella o de pistacho.",
+                         "Special house roll, filled with Nutella or pistachio."),
+          opciones: ["Nutella", t("Festuc", "Pistacho", "Pistachio")],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Cuatro magdalenas integrales con semillas de girasol, calabaza y sésamo en una bandeja de madera"
+          webp: true,
+          alt: t("Dos rolls de pasta de full amb crema de festuc i festuc picat en una taula de fusta, vistos des de dalt",
+                 "Dos rolls de hojaldre con crema de pistacho y pistacho picado en una tabla de madera, vistos desde arriba",
+                 "Two puff pastry rolls with pistachio cream and chopped pistachio on a wooden board, seen from above")
         },
         {
-          id: "roll-nutella-pistacho", nombre: "Roll de Nutella o pistacho", precio: 4.80,
-          descripcion: "Roll especial de la casa, relleno de Nutella o de pistacho.",
-          opciones: ["Nutella", "Pistacho"],
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Dos rolls de hojaldre con crema de pistacho y pistacho picado en una tabla de madera, vistos desde arriba"
-        },
-        {
-          id: "bizcocho-chocolate", nombre: "Bizcocho de chocolate", precio: 4.80,
+          id: "bizcocho-chocolate", nombre: t("Bescuit de xocolata", "Bizcocho de chocolate", "Chocolate sponge cake"), precio: 4.80,
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "tortitas-pistacho", nombre: "Pancakes de pistacho", precio: 4.90,
-          descripcion: "Pancakes con crema de pistacho y pistacho picado.",
-          opciones: ["Nutella", "Pistacho"],
+          id: "tortitas-pistacho", nombre: t("Pancakes de festuc", "Pancakes de pistacho", "Pistachio pancakes"), precio: 4.90,
+          descripcion: t("Pancakes amb crema de festuc i festuc picat.",
+                         "Pancakes con crema de pistacho y pistacho picado.",
+                         "Pancakes with pistachio cream and chopped pistachio."),
+          opciones: ["Nutella", t("Festuc", "Pistacho", "Pistachio")],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tortitas apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás"
+          webp: true,
+          alt: t("Pancakes apilats amb crema de festuc i festuc picat en un plat blanc, amb un bol de festucs al darrere",
+                 "Tortitas apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás",
+                 "Stacked pancakes with pistachio cream and chopped pistachio on a white plate, with a bowl of pistachios behind")
         },
         {
-          id: "minidulces", nombre: "Minidulces", precio: 1.65,
-          descripcion: "Surtido de minidulces. Precio por unidad.",
+          id: "minidulces", nombre: t("Minidolços", "Minidulces", "Mini sweets"), precio: 1.65,
+          descripcion: t("Assortit de minidolços. Preu per unitat.", "Surtido de minidulces. Precio por unidad.", "Assortment of mini sweets. Price per piece."),
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Surtido de minidulces: pastelitos redondos con almendra y rollitos de hojaldre con pétalos de rosa en bandejas de madera"
+          webp: true,
+          alt: t("Assortit de minidolços: pastissets rodons amb ametlla i rotllets de pasta de full amb pètals de rosa en safates de fusta",
+                 "Surtido de minidulces: pastelitos redondos con almendra y rollitos de hojaldre con pétalos de rosa en bandejas de madera",
+                 "Assortment of mini sweets: round pastries with almond and puff pastry rolls with rose petals on wooden trays")
         },
         {
-          // Nuevo (2026-12-11): sin precio hasta que Adam lo pase (null = "Consultar"); sin descripción. Sabores: los que
-          // se ven en la foto de la clienta (aprobadas/cheesecake.jpg).
+          // Nuevo (2026-12-11): sin precio hasta que Adam lo pase (null = "Consultar"). Sabores: los que se ven en la foto
+          // de la clienta (aprobadas/cheesecake.jpg). Desde las correcciones de la clienta (2026-12-11) lleva el aviso de disponibilidad.
           id: "cheesecake", nombre: "Cheesecake", precio: null,
-          opciones: ["Chocolate", "Frutos rojos"],
+          descripcion: t("Consulta al personal la disponibilitat.", "Consulta al personal la disponibilidad.", "Ask our staff about availability."),
+          opciones: [t("Xocolata", "Chocolate", "Chocolate"), t("Fruits vermells", "Frutos rojos", "Red berries")],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Cuatro cheesecakes en papel de horno: uno con crema y virutas de chocolate y tres con mermelada y frutos rojos"
+          webp: true,
+          alt: t("Quatre cheesecakes en paper de forn: un amb crema i encenalls de xocolata i tres amb melmelada i fruits vermells",
+                 "Cuatro cheesecakes en papel de horno: uno con crema y virutas de chocolate y tres con mermelada y frutos rojos",
+                 "Four cheesecakes in baking paper: one with chocolate cream and shavings and three with jam and red berries")
         },
         {
-          // Nuevo (2026-12-11): nombre y precio en blanco en el encargo de Adam: «Crepe» (el del encargo) y sin precio
-          // («Consultar») hasta que los pase.
-          id: "crepe", nombre: "Crepe", precio: 4.95,
-          descripcion: "Crepe con chocolate, plátano, nata y frutos rojos.",
+          // Nuevo (2026-12-11): nombre y precio en blanco en el encargo de Adam: «Crepe»; precio puesto después.
+          id: "crepe", nombre: t("Crep", "Crepe", "Crêpe"), precio: 4.95,
+          descripcion: t("Crep amb xocolata, plàtan, nata i fruits vermells.",
+                         "Crepe con chocolate, plátano, nata y frutos rojos.",
+                         "Crêpe with chocolate, banana, cream and red berries."),
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Crepe doblada en triángulo con chocolate por encima, plátano en rodajas, nata, frambuesas, mora y arándano en un plato blanco"
+          webp: true,
+          alt: t("Crep doblegat en triangle amb xocolata per sobre, plàtan a rodanxes, nata, gerds, móra i nabiu en un plat blanc",
+                 "Crepe doblada en triángulo con chocolate por encima, plátano en rodajas, nata, frambuesas, mora y arándano en un plato blanco",
+                 "Crêpe folded into a triangle with chocolate on top, sliced banana, cream, raspberries, blackberry and blueberry on a white plate")
         }
       ]
     },
     {
-      id: "bebidas", pagina: "bebidas.html", nav: "Bebidas",
-      titulo: "Para", cursiva: "beber",
-      intro: "Té marroquí, cafés, bebidas calientes, batidos naturales, refrescos y otras bebidas.",
+      id: "bebidas", pagina: "bebidas.html",
+      nav: t("Begudes", "Bebidas", "Drinks"),
+      titulo: t("Begudes", "Bebidas", "Drinks"), cursiva: "",
+      meta: t("Te marroquí, cafès i begudes calentes, batuts naturals i batuts especials com el Zah zah o el Drac vermell.",
+              "Té marroquí, cafés y bebidas calientes, batidos naturales y batidos especiales como el Zah zah o el Dragón rojo.",
+              "Moroccan tea, coffees and hot drinks, fresh shakes and special shakes like the Zah zah or the Red dragon."),
+      intro: t("Te marroquí, cafès, begudes calentes, batuts naturals, refrescos i altres begudes.",
+               "Té marroquí, cafés, bebidas calientes, batidos naturales, refrescos y otras bebidas.",
+               "Moroccan tea, coffees, hot drinks, fresh shakes, soft drinks and other drinks."),
       // Bloques dentro de la sección (carta oficial de Jana): cada plato dice el suyo en "bloque".
       bloques: [
-        { id: "calientes", titulo: "Cafés y bebidas", cursiva: "calientes", nota: "Suplemento de hielo: +0,20 €" },
-        { id: "naturales", titulo: "Batidos", cursiva: "naturales" },
-        { id: "especiales", titulo: "Batidos", cursiva: "especiales" },
-        { id: "otras", titulo: "Refrescos y", cursiva: "otras bebidas" }
+        { id: "calientes", titulo: t("Cafès i begudes", "Cafés y bebidas", "Coffees and"), cursiva: t("calentes", "calientes", "hot drinks"),
+          nota: t("Suplement de gel: +0,20 €", "Suplemento de hielo: +0,20 €", "Ice supplement: +0,20 €") },
+        { id: "naturales", titulo: t("Batuts", "Batidos", "Fresh"), cursiva: t("naturals", "naturales", "shakes") },
+        { id: "especiales", titulo: t("Batuts", "Batidos", "Special"), cursiva: t("especials", "especiales", "shakes") },
+        { id: "otras", titulo: t("Refrescos i", "Refrescos y", "Soft drinks and"), cursiva: t("altres begudes", "otras bebidas", "other drinks") }
       ],
       platos: [
         {
-          id: "te-marroqui", nombre: "Té marroquí", precio: 2.50, bloque: "calientes",
-          descripcion: "Té verde con hierbabuena fresca, servido en tetera.",
+          id: "te-marroqui", nombre: t("Te marroquí", "Té marroquí", "Moroccan tea"), precio: 2.50, bloque: "calientes",
+          descripcion: t("Te verd amb menta fresca, servit en tetera.", "Té verde con hierbabuena fresca, servido en tetera.", "Green tea with fresh mint, served in a teapot."),
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tetera plateada de té marroquí y vaso de té con hierbabuena sobre un tapete bordado y una bandeja plateada"
+          webp: true,
+          alt: t("Tetera plateada de te marroquí i got de te amb menta sobre un tapet brodat i una safata plateada",
+                 "Tetera plateada de té marroquí y vaso de té con hierbabuena sobre un tapete bordado y una bandeja plateada",
+                 "Silver Moroccan tea teapot and a glass of mint tea on an embroidered cloth and a silver tray")
         },
         {
-          id: "batidos-cremosos", nombre: "Batido cremoso", precio: 5.50, pendiente: true, bloque: "calientes",
-          opciones: ["Frappé", "Matcha", "Cúrcuma"],
+          id: "batidos-cremosos", nombre: t("Batut cremós", "Batido cremoso", "Creamy shake"), precio: 5.50, pendiente: true, bloque: "calientes",
+          opciones: ["Frappé", "Matcha", t("Cúrcuma", "Cúrcuma", "Turmeric")],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tres batidos cremosos en vasos ondulados: frappé de café, matcha y cúrcuma"
+          webp: true,
+          alt: t("Tres batuts cremosos en gots ondulats: frappé de cafè, matcha i cúrcuma",
+                 "Tres batidos cremosos en vasos ondulados: frappé de café, matcha y cúrcuma",
+                 "Three creamy shakes in ribbed glasses: coffee frappé, matcha and turmeric")
         },
+        { id: "cafe", nombre: t("Cafè sol", "Café solo", "Black coffee"), precio: 1.50, bloque: "calientes", alergenos: [], alergenosPendientes: true },
+        { id: "cortado", nombre: t("Tallat", "Cortado", "Cortado"), precio: 1.60, bloque: "calientes", alergenos: [], alergenosPendientes: true },
+        { id: "americano", nombre: t("Americà", "Americano", "Americano"), precio: 1.60, bloque: "calientes", alergenos: [], alergenosPendientes: true },
+        { id: "capuchino", nombre: t("Capuccino", "Capuchino", "Cappuccino"), precio: 2.20, bloque: "calientes", alergenos: [], alergenosPendientes: true },
+        { id: "cafe-bombon", nombre: t("Cafè bombó", "Café bombón", "Café bombón"), precio: 2.25, bloque: "calientes", alergenos: [], alergenosPendientes: true },
+        { id: "carajillo", nombre: "Carajillo", precio: 2.55, bloque: "calientes", alergenos: [], alergenosPendientes: true },
+        { id: "cortado-especial", nombre: t("Tallat especial", "Cortado especial", "Special cortado"), precio: 1.50, bloque: "calientes", pendiente: true, alergenos: [], alergenosPendientes: true },
+        { id: "cafe-con-leche", nombre: t("Cafè amb llet", "Café con leche", "Coffee with milk"), precio: 1.90, bloque: "calientes", alergenos: [], alergenosPendientes: true },
+        { id: "colacao", nombre: "ColaCao", precio: 2.00, bloque: "calientes", alergenos: [], alergenosPendientes: true },
+        { id: "chocolate-taza", nombre: t("Xocolata a la tassa", "Chocolate a la taza", "Hot chocolate"), precio: 2.50, bloque: "calientes", alergenos: [], alergenosPendientes: true },
+        { id: "vaso-leche", nombre: t("Got de llet", "Vaso de leche", "Glass of milk"), precio: 1.50, bloque: "calientes", alergenos: [], alergenosPendientes: true },
+        { id: "batido-fresa-leche", nombre: t("Maduixa i llet", "Fresa y leche", "Strawberry and milk"), precio: 5.25, bloque: "naturales", alergenos: [], alergenosPendientes: true },
+        { id: "batido-fresa-naranja", nombre: t("Maduixa i taronja", "Fresa y naranja", "Strawberry and orange"), precio: 5.50, bloque: "naturales", alergenos: [], alergenosPendientes: true },
+        { id: "batido-fresa-platano-leche", nombre: t("Maduixa, plàtan i llet", "Fresa, plátano y leche", "Strawberry, banana and milk"), precio: 5.50, bloque: "naturales", alergenos: [], alergenosPendientes: true },
+        { id: "batido-mango-naranja", nombre: t("Mango i taronja", "Mango y naranja", "Mango and orange"), precio: 5.75, bloque: "naturales", alergenos: [], alergenosPendientes: true },
+        { id: "batido-aguacate-leche", nombre: t("Alvocat i llet", "Aguacate y leche", "Avocado and milk"), precio: 5.50, bloque: "naturales", alergenos: [], alergenosPendientes: true },
+        { id: "batido-pina-mango-naranja", nombre: t("Pinya, mango i taronja", "Piña, mango y naranja", "Pineapple, mango and orange"), precio: 5.75, bloque: "naturales", alergenos: [], alergenosPendientes: true },
+        { id: "batido-mango-platano-naranja", nombre: t("Mango, plàtan i taronja", "Mango, plátano y naranja", "Mango, banana and orange"), precio: 5.75, bloque: "naturales", alergenos: [], alergenosPendientes: true },
+        { id: "batido-aguacate-platano-leche", nombre: t("Alvocat, plàtan i llet", "Aguacate, plátano y leche", "Avocado, banana and milk"), precio: 5.75, bloque: "naturales", alergenos: [], alergenosPendientes: true },
+        { id: "batido-mango-fresa-naranja", nombre: t("Mango, maduixa i taronja", "Mango, fresa y naranja", "Mango, strawberry and orange"), precio: 5.75, bloque: "naturales", alergenos: [], alergenosPendientes: true },
         {
-          id: "cafe", nombre: "Café solo", precio: 1.50, bloque: "calientes",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "cortado", nombre: "Cortado", precio: 1.60, bloque: "calientes",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "americano", nombre: "Americano", precio: 1.60, bloque: "calientes",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "capuchino", nombre: "Capuchino", precio: 2.20, bloque: "calientes",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "cafe-bombon", nombre: "Café bombón", precio: 2.25, bloque: "calientes",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "carajillo", nombre: "Carajillo", precio: 2.55, bloque: "calientes",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "cortado-especial", nombre: "Cortado especial", precio: 1.50, bloque: "calientes", pendiente: true,
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "cafe-con-leche", nombre: "Café con leche", precio: 1.90, bloque: "calientes",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "colacao", nombre: "ColaCao", precio: 2.00, bloque: "calientes",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "chocolate-taza", nombre: "Chocolate a la taza", precio: 2.50, bloque: "calientes",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "vaso-leche", nombre: "Vaso de leche", precio: 1.50, bloque: "calientes",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "batido-fresa-leche", nombre: "Fresa y leche", precio: 5.25, bloque: "naturales",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "batido-fresa-naranja", nombre: "Fresa y naranja", precio: 5.50, bloque: "naturales",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "batido-fresa-platano-leche", nombre: "Fresa, plátano y leche", precio: 5.50, bloque: "naturales",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "batido-mango-naranja", nombre: "Mango y naranja", precio: 5.75, bloque: "naturales",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "batido-aguacate-leche", nombre: "Aguacate y leche", precio: 5.50, bloque: "naturales",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "batido-pina-mango-naranja", nombre: "Piña, mango y naranja", precio: 5.75, bloque: "naturales",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "batido-mango-platano-naranja", nombre: "Mango, plátano y naranja", precio: 5.75, bloque: "naturales",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "batido-aguacate-platano-leche", nombre: "Aguacate, plátano y leche", precio: 5.75, bloque: "naturales",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "batido-mango-fresa-naranja", nombre: "Mango, fresa y naranja", precio: 5.75, bloque: "naturales",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "zumo-naranja", nombre: "Zumo de naranja", precio: 4.80, bloque: "naturales",
+          id: "zumo-naranja", nombre: t("Suc de taronja", "Zumo de naranja", "Orange juice"), precio: 4.80, bloque: "naturales",
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Zumo de naranja natural en copa alta con pajita, una rodaja de naranja en el borde y un gajo al pie"
+          webp: true,
+          alt: t("Suc de taronja natural en copa alta amb escalmot, una rodanxa de taronja a la vora i un grill al peu",
+                 "Zumo de naranja natural en copa alta con pajita, una rodaja de naranja en el borde y un gajo al pie",
+                 "Fresh orange juice in a tall glass with a straw, an orange slice on the rim and a wedge at the base")
         },
         {
           id: "tropical", nombre: "Tropical", precio: 5.75, bloque: "especiales",
-          descripcion: "Fresa, piña y naranja.",
+          descripcion: t("Maduixa, pinya i taronja.", "Fresa, piña y naranja.", "Strawberry, pineapple and orange."),
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "pasion", nombre: "Pasión", precio: 6.25, bloque: "especiales",
-          descripcion: "Maracuyá, mango y piña.",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "violeta", nombre: "Violeta", precio: 6.25, bloque: "especiales",
-          descripcion: "Frambuesa, moras, arándanos y leche.",
+          id: "pasion", nombre: t("Passió", "Pasión", "Passion"), precio: 6.25, bloque: "especiales",
+          descripcion: t("Maracuià, mango i pinya.", "Maracuyá, mango y piña.", "Passion fruit, mango and pineapple."),
           alergenos: [], alergenosPendientes: true
         },
         {
           id: "panache", nombre: "Panaché", precio: 5.75, bloque: "especiales",
-          descripcion: "Frutos rojos, piña, mango y naranja.",
+          descripcion: t("Fruits vermells, pinya, mango i taronja.", "Frutos rojos, piña, mango y naranja.", "Red berries, pineapple, mango and orange."),
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "dragon-rojo", nombre: "Dragón rojo", precio: 6.25, bloque: "especiales",
-          descripcion: "Pitaya, mango, piña y naranja.",
+          id: "dragon-rojo", nombre: t("Drac vermell", "Dragón rojo", "Red dragon"), precio: 6.25, bloque: "especiales",
+          descripcion: t("Pitaia, mango, pinya i taronja.", "Pitaya, mango, piña y naranja.", "Pitaya, mango, pineapple and orange."),
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Batido Dragón rojo de pitaya, de color fucsia, en copa alta con pajita y frutos rojos con hierbabuena al pie"
+          webp: true,
+          alt: t("Batut Drac vermell de pitaia, de color fúcsia, en copa alta amb escalmot i fruits vermells amb menta al peu",
+                 "Batido Dragón rojo de pitaya, de color fucsia, en copa alta con pajita y frutos rojos con hierbabuena al pie",
+                 "Red dragon pitaya shake, fuchsia in colour, in a tall glass with a straw and red berries with mint at the base")
         },
         {
           id: "zah-zah", nombre: "Zah zah", precio: 7.95, bloque: "especiales",
-          descripcion: "Aguacate y frutos secos con toppings de Kit Kat, Oreo, Kinder Bueno y fruta fresca.",
+          descripcion: t("Alvocat i fruits secs amb toppings de Kit Kat, Oreo, Kinder Bueno i fruita fresca.",
+                         "Aguacate y frutos secos con toppings de Kit Kat, Oreo, Kinder Bueno y fruta fresca.",
+                         "Avocado and nuts with Kit Kat, Oreo, Kinder Bueno and fresh fruit toppings."),
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Zah zah en jarra de cristal con hilos de chocolate, nata, fresa, mango, plátano, frutos secos y una barrita de chocolate"
+          webp: true,
+          alt: t("Zah zah en gerra de vidre amb fils de xocolata, nata, maduixa, mango, plàtan, fruits secs i una barreta de xocolata",
+                 "Zah zah en jarra de cristal con hilos de chocolate, nata, fresa, mango, plátano, frutos secos y una barrita de chocolate",
+                 "Zah zah in a glass jar with chocolate drizzle, cream, strawberry, mango, banana, nuts and a chocolate bar")
         },
         {
-          id: "valenciano", nombre: "Valenciano", precio: 4.75, bloque: "especiales",
-          descripcion: "Zumo de naranja con helado de vainilla.",
+          id: "valenciano", nombre: t("Valencià", "Valenciano", "Valenciano"), precio: 4.75, bloque: "especiales",
+          descripcion: t("Suc de taronja amb gelat de vainilla.", "Zumo de naranja con helado de vainilla.", "Orange juice with vanilla ice cream."),
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "batido-al-gusto", nombre: "Batido al gusto", precio: 6.25, bloque: "especiales",
-          descripcion: "Tres frutas a elegir con base de leche o zumo de naranja.",
-          opcionesTitulo: "Base:", opciones: ["Leche", "Zumo de naranja"],
+          id: "batido-al-gusto", nombre: t("Batut al gust", "Batido al gusto", "Shake of your choice"), precio: 6.25, bloque: "especiales",
+          descripcion: t("Tres fruites a escollir amb base de llet o de suc de taronja.",
+                         "Tres frutas a elegir con base de leche o zumo de naranja.",
+                         "Three fruits of your choice with a milk or orange juice base."),
+          opcionesTitulo: t("Base:", "Base:", "Base:"),
+          opciones: [t("Llet", "Leche", "Milk"), t("Suc de taronja", "Zumo de naranja", "Orange juice")],
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "batido-proteinas-chocolate", nombre: "Batido de proteínas de chocolate", precio: 6.80, bloque: "especiales",
+          id: "batido-proteinas-chocolate", nombre: t("Batut de proteïnes de xocolata", "Batido de proteínas de chocolate", "Chocolate protein shake"), precio: 6.80, bloque: "especiales",
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Batido de proteínas de chocolate en copa alta con pajita y onzas de chocolate al pie"
+          webp: true,
+          alt: t("Batut de proteïnes de xocolata en copa alta amb escalmot i onces de xocolata al peu",
+                 "Batido de proteínas de chocolate en copa alta con pajita y onzas de chocolate al pie",
+                 "Chocolate protein shake in a tall glass with a straw and chocolate squares at the base")
         },
         {
-          id: "refrescos", nombre: "Refrescos", precio: 2.95, bloque: "otras",
-          opciones: ["Coca-Cola", "Coca-Cola Zero", "Fanta naranja", "Fanta limón", "Vichy Catalan", "Fuze Tea", "Tónica"],
+          id: "refrescos", nombre: t("Refrescos", "Refrescos", "Soft drinks"), precio: 2.95, bloque: "otras",
+          opciones: [
+            "Coca-Cola", "Coca-Cola Zero",
+            t("Fanta taronja", "Fanta naranja", "Fanta orange"),
+            t("Fanta llimona", "Fanta limón", "Fanta lemon"),
+            "Vichy Catalan", "Fuze Tea",
+            t("Tònica", "Tónica", "Tonic water")
+          ],
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "zumo-granini", nombre: "Zumo Granini", precio: 2.15, bloque: "otras",
-          opciones: ["Piña", "Melocotón"],
+          id: "zumo-granini", nombre: t("Suc Granini", "Zumo Granini", "Granini juice"), precio: 2.15, bloque: "otras",
+          opciones: [t("Pinya", "Piña", "Pineapple"), t("Préssec", "Melocotón", "Peach")],
           alergenos: [], alergenosPendientes: true
         },
-        {
-          id: "agua-pequena", nombre: "Agua pequeña", precio: 1.50, bloque: "otras",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "agua-grande", nombre: "Agua grande", precio: 2.50, bloque: "otras",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "cacaolat-cristal", nombre: "Cacaolat de cristal", precio: 2.75, bloque: "otras",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "cacaolat-pequeno", nombre: "Cacaolat pequeño", precio: 2.00, bloque: "otras",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "estrella-damm", nombre: "Estrella Damm", precio: 3.00, bloque: "otras",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "damm-lemon", nombre: "Damm Lemon", precio: 3.00, bloque: "otras",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "estrella-damm-quinto", nombre: "Estrella Damm 1/5", precio: 2.25, bloque: "otras",
-          alergenos: [], alergenosPendientes: true
-        },
-        {
-          id: "copa-vino", nombre: "Copa de vino", precio: 3.00, bloque: "otras",
-          alergenos: [], alergenosPendientes: true
-        }
+        { id: "agua-pequena", nombre: t("Aigua petita", "Agua pequeña", "Small water"), precio: 1.50, bloque: "otras", alergenos: [], alergenosPendientes: true },
+        { id: "cacaolat-cristal", nombre: t("Cacaolat de vidre", "Cacaolat de cristal", "Cacaolat (glass bottle)"), precio: 2.75, bloque: "otras", alergenos: [], alergenosPendientes: true },
+        { id: "cacaolat-pequeno", nombre: t("Cacaolat petit", "Cacaolat pequeño", "Small Cacaolat"), precio: 2.00, bloque: "otras", alergenos: [], alergenosPendientes: true },
+        { id: "estrella-damm", nombre: "Estrella Damm", precio: 3.00, bloque: "otras", alergenos: [], alergenosPendientes: true },
+        { id: "damm-lemon", nombre: "Damm Lemon", precio: 3.00, bloque: "otras", alergenos: [], alergenosPendientes: true },
+        { id: "estrella-damm-quinto", nombre: "Estrella Damm 1/5", precio: 2.25, bloque: "otras", alergenos: [], alergenosPendientes: true },
+        { id: "copa-vino", nombre: t("Copa de vi", "Copa de vino", "Glass of wine"), precio: 3.00, bloque: "otras", alergenos: [], alergenosPendientes: true }
       ]
     }
   ]

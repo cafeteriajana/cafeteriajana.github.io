@@ -4,10 +4,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { cargar, raiz, INTERNAS } from "./cargar-carta.mjs";
 import { bloqueNoscript, extraerNoscript } from "./sincronizar-noscript.mjs";
+import { bloqueEntrada, extraerEntrada } from "./sincronizar-entrada.mjs";
 
 const errores = [];
 const avisos = [];
 const rel = (f) => path.relative(raiz, f);
+// Textos en tres idiomas (data/carta.js: t(ca, es, en)): una cadena normal vale para los tres; un objeto debe traer los tres.
+const IDIOMAS = ["ca", "es", "en"];
+const textos = (v) => (v && typeof v === "object" && !Array.isArray(v) ? IDIOMAS.map((l) => v[l]) : [v]);
+const completo = (v) => textos(v).every((x) => typeof x === "string" && x.trim());
+const es = (v) => (v && typeof v === "object" ? v.es : v);
 const existe = (r) => fs.existsSync(path.join(raiz, r));
 
 function listar(dir, ext) {
@@ -52,10 +58,25 @@ if (process.argv.includes("--fotos")) {
   process.exit(0);
 }
 
+// Textos de la interfaz: los tres idiomas con las mismas claves (y del mismo tipo: texto o función).
+const TEXTOS = win.TEXTOS;
+if (!TEXTOS) errores.push("data/textos.js no define window.TEXTOS");
+else {
+  const claves = (o, pre = "") => Object.entries(o).flatMap(([k, v]) => (v && typeof v === "object" ? claves(v, pre + k + ".") : [pre + k + ":" + typeof v]));
+  const base = new Set(claves(TEXTOS.ca));
+  for (const l of IDIOMAS) {
+    if (!TEXTOS[l]) { errores.push(`data/textos.js: falta el idioma ${l}`); continue; }
+    const c = new Set(claves(TEXTOS[l]));
+    for (const k of base) if (!c.has(k)) errores.push(`data/textos.js: ${l} no tiene «${k}»`);
+    for (const k of c) if (!base.has(k)) errores.push(`data/textos.js: ${l} tiene «${k}», que no está en ca`);
+  }
+}
+if (JSON.stringify(CARTA.config.idiomas) !== JSON.stringify(IDIOMAS)) errores.push(`config.idiomas debe ser ${JSON.stringify(IDIOMAS)} (catalán primero)`);
+
 // (c) datos de platos y alérgenos.
 const idsAlergeno = new Set();
 for (const a of CARTA.alergenos) {
-  if (!a.id || !a.nombre) errores.push(`alérgeno sin id o nombre: ${JSON.stringify(a)}`);
+  if (!a.id || !completo(a.nombre)) errores.push(`alérgeno sin id o nombre: ${JSON.stringify(a)}`);
   if (idsAlergeno.has(a.id)) errores.push(`alérgeno repetido: ${a.id}`);
   idsAlergeno.add(a.id);
   if (ICONOS && !ICONOS.existe(a.id)) errores.push(`alérgeno "${a.id}" sin icono en js/iconos.js`);
@@ -68,7 +89,7 @@ const pendientes = [];
 const revisar = [];
 const sinConfirmar = [];
 for (const s of CARTA.secciones) {
-  if (!s.id || !s.pagina || !s.titulo) errores.push(`sección sin id, pagina o titulo: ${s.id || JSON.stringify(s).slice(0, 60)}`);
+  if (!s.id || !s.pagina || !completo(s.titulo) || !completo(s.nav) || !completo(s.meta) || (s.cursiva !== "" && !completo(s.cursiva))) errores.push(`sección sin id, pagina o titulo: ${s.id || JSON.stringify(s).slice(0, 60)}`);
   if (idsSeccion.has(s.id)) errores.push(`sección repetida: ${s.id}`);
   idsSeccion.add(s.id);
   if (!Array.isArray(s.platos) || !s.platos.length) { errores.push(`sección "${s.id}" sin platos`); continue; }
@@ -76,28 +97,34 @@ for (const s of CARTA.secciones) {
   if (s.bloques !== undefined) {
     const ids = new Set((s.bloques || []).map((b) => b.id));
     for (const b of s.bloques || []) {
-      if (!b.id || !b.titulo) errores.push(`sección "${s.id}": bloque sin id o titulo`);
+      if (!b.id || !completo(b.titulo) || !completo(b.cursiva)) errores.push(`sección "${s.id}": bloque sin id o titulo`);
       if (!s.platos.some((p) => p.bloque === b.id)) errores.push(`sección "${s.id}": bloque "${b.id}" sin platos`);
     }
     for (const p of s.platos) if (!ids.has(p.bloque)) errores.push(`plato "${p.id}" (${s.id}): bloque "${p.bloque}" no existe en la sección`);
   }
   for (const p of s.platos) {
-    const donde = `plato "${p.id || p.nombre || "?"}" (${s.id})`;
+    const donde = `plato "${p.id || es(p.nombre) || "?"}" (${s.id})`;
     if (!p.id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id)) errores.push(`${donde}: id vacío o no está en minúsculas-con-guiones`);
     if (idsPlato.has(p.id)) errores.push(`${donde}: id repetido`);
     idsPlato.add(p.id);
-    if (!p.nombre) errores.push(`${donde}: falta nombre`);
+    if (!completo(p.nombre)) errores.push(`${donde}: falta nombre (o falta algún idioma)`);
+    for (const campo of ["explica", "descripcion", "bebida", "opcionesTitulo"]) if (p[campo] !== undefined && !completo(p[campo])) errores.push(`${donde}: ${campo} vacío o sin los tres idiomas`);
+    for (const x of p.incluye || []) if (!completo(x)) errores.push(`${donde}: un texto de incluye vacío o sin los tres idiomas`);
     const esPrecio = (x) => typeof x === "number" && Number.isFinite(x) && x >= 0;
     // precio: null = aún sin precio (la web dice "Consultar"); nunca se inventa uno.
     if (p.precio !== null && !esPrecio(p.precio)) errores.push(`${donde}: precio no es un número ni null (${JSON.stringify(p.precio)})`);
-    if (p.precio === null) avisos.push(`${donde}: sin precio (se muestra "Consultar")`);
+    // variantes: un producto con varios tipos y su precio (el plato lleva precio: null).
+    if (p.variantes !== undefined) {
+      if (!Array.isArray(p.variantes) || p.variantes.length < 2 || p.variantes.some((v) => !completo(v.nombre) || !esPrecio(v.precio))) errores.push(`${donde}: variantes debe ser una lista de al menos 2 con nombre (3 idiomas) y precio`);
+      if (p.precio !== null) errores.push(`${donde}: con variantes el precio del plato va en null`);
+    } else if (p.precio === null) avisos.push(`${donde}: sin precio (se muestra "Consultar")`);
     if (!Array.isArray(p.alergenos)) errores.push(`${donde}: alergenos debe ser una lista (aunque esté vacía)`);
     else for (const a of p.alergenos) if (!idsAlergeno.has(a)) errores.push(`${donde}: alérgeno desconocido "${a}"`);
     if (p.incluye !== undefined && !Array.isArray(p.incluye)) errores.push(`${donde}: incluye debe ser una lista`);
-    if (p.opciones !== undefined && (!Array.isArray(p.opciones) || p.opciones.length < 2 || p.opciones.some((o) => typeof o !== "string" || !o.trim())))
+    if (p.opciones !== undefined && (!Array.isArray(p.opciones) || p.opciones.length < 2 || p.opciones.some((o) => !completo(o))))
       errores.push(`${donde}: opciones debe ser una lista de al menos 2 textos`);
     if (p.opcionesTitulo !== undefined && p.opciones === undefined) errores.push(`${donde}: opcionesTitulo sin opciones`);
-    if (p.webp && (typeof p.alt !== "string" || p.alt.trim().length < 10)) errores.push(`${donde}: con webp: true necesita un alt descriptivo`);
+    if (p.webp && (!completo(p.alt) || textos(p.alt).some((x) => x.trim().length < 10))) errores.push(`${donde}: con webp: true necesita un alt descriptivo`);
     if (p.pendiente) pendientes.push(p.id);
     if (p.revisar) revisar.push(p.id);
     // Alérgenos sin confirmar: no se publican estimaciones; la web dice "Consulta los alérgenos al personal".
@@ -134,12 +161,21 @@ for (const f of htmls) {
     const destino = path.join(path.dirname(rel(f)), u.split(/[?#]/)[0]);
     if (!existe(destino)) errores.push(`${rel(f)}: enlace roto "${u}"`);
   }
+  for (const sc of ["data/carta.js", "data/textos.js", "js/iconos.js", "js/app.js"]) if (!txt.includes(`src="${sc}"`)) errores.push(`${rel(f)}: falta <script src="${sc}">`);
   if (!/<body[^>]*\bdata-page="[a-z]+"/.test(txt)) errores.push(`${rel(f)}: falta <body data-page="...">`);
-  if (!/<html[^>]*\blang="es"/.test(txt)) errores.push(`${rel(f)}: falta lang="es"`);
+  if (!/<html[^>]*\blang="ca"/.test(txt)) errores.push(`${rel(f)}: falta lang="ca" (idioma por defecto; app.js lo cambia)`);
   // noscript sincronizado con los datos.
   const actual = extraerNoscript(txt);
   if (actual === null) errores.push(`${rel(f)}: faltan los marcadores <!-- noscript:inicio --> / <!-- noscript:fin -->`);
   else if (actual !== bloqueNoscript(CARTA)) errores.push(`${rel(f)}: <noscript> desfasado con data/carta.js (ejecuta npm run noscript)`);
+}
+
+// Pantalla de carga de la portada: el bloque de index.html sale del logo vectorial (npm run entrada).
+{
+  const idx = fs.readFileSync(path.join(raiz, "index.html"), "utf8");
+  let esperado = null;
+  try { esperado = bloqueEntrada(); } catch (e) { errores.push(`pantalla de carga: ${e.message}`); }
+  if (esperado && extraerEntrada(idx) !== esperado) errores.push("index.html: pantalla de carga desfasada con img/logo-jana.svg (ejecuta npm run entrada)");
 }
 
 // Herramientas internas: con noindex y sin enlaces desde la carta.
