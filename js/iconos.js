@@ -55,11 +55,28 @@
       interior + "</svg>";
   }
 
-  // Arco de marca para fotos ausentes.
+  // Arco morisco (de herradura apuntado) que enmarca las fotos de platos: una sola línea dorada fina y la foto recortada
+  // con la misma forma. Coordenadas en una caja de 125 × 100 (= la foto 5:4): jambas rectas a 2 del borde, herradura
+  // (lo más ancho, a 40 de alto, toca el borde), hombros llenos (que corten poco el plato) y punta en el centro de arriba. Abierto por abajo.
+  // scripts/fotos-v1.py lee ARCO_D de aquí para comprobar que el arco no corta el producto: cambiarlo aquí y volver a
+  // pasar fotos-v1 + procesar-fotos.
+  var ARCO_D = "M2 100L2 58C2 53 0 49 0 40C0 14 14 6 46 4.5C55 4 59.5 2.5 62.5 0C65.5 2.5 70 4 79 4.5C111 6 125 14 125 40C125 49 123 53 123 58L123 100";
+  // Línea dorada (encima de la foto, justo por fuera del recorte; grosor fijo aunque se escale).
+  function arcoLinea() {
+    return '<svg class="arco-linea" viewBox="0 0 125 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+      '<path d="' + ARCO_D + '" fill="none" vector-effect="non-scaling-stroke"/></svg>';
+  }
+  // Recorte de la foto (una vez por página): clipPath en unidades de la caja de la foto (0-1), cerrado por abajo.
+  function arcoRecorte() {
+    return '<svg class="arco-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' +
+      '<clipPath id="arco-recorte" clipPathUnits="objectBoundingBox"><path transform="scale(0.008 0.01)" d="' + ARCO_D + 'Z"/></clipPath>' +
+      "</defs></svg>";
+  }
+
+  // Arco de marca para fotos ausentes (mismo arco morisco, solo la línea).
   function arco() {
-    return '<svg class="arco" viewBox="0 0 200 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-      '<path d="M1 150V62a99 61 0 0 1 198 0v88" fill="none" stroke="var(--dorado)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>' +
-      '<path d="M12 150V66a88 52 0 0 1 176 0v84" fill="none" stroke="var(--dorado)" stroke-width="0.6" vector-effect="non-scaling-stroke"/></svg>';
+    return '<svg class="arco" viewBox="0 0 125 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+      '<path d="' + ARCO_D + '" fill="none" stroke="var(--dorado)" stroke-width="1.25" vector-effect="non-scaling-stroke"/></svg>';
   }
 
   // Separador: línea dorada con rombo central.
@@ -73,6 +90,8 @@
     ui: function (id, clase) { return svg(UI[id], clase); },
     existe: function (id) { return Object.prototype.hasOwnProperty.call(ALERGENOS, id); },
     arco: arco,
+    arcoLinea: arcoLinea,
+    arcoRecorte: arcoRecorte,
     separador: separador
   };
 })();

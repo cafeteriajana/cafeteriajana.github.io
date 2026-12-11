@@ -56,7 +56,9 @@ function plan(id) {
   if (decisiones) {
     const d = decisiones[id];
     if (!d) throw new Error("no está en fotos-originales/auto/decisiones.json");
-    return { origen: d.foto, archivo: path.join("auto", id + ".jpg"), recorte: { x: 0.5, y: 0.5, zoom: 1 }, giro: 0, enderezar: 0,
+    // Bebidas con fondo transparente: auto/<id>.png (RGBA; la WebP sale con alfa). Si no, auto/<id>.jpg.
+    const png = path.join("auto", id + ".png");
+    return { origen: d.foto, archivo: fs.existsSync(path.join(ORIGEN, png)) ? png : path.join("auto", id + ".jpg"), recorte: { x: 0.5, y: 0.5, zoom: 1 }, giro: 0, enderezar: 0,
       fuente: "automático", estado: d.estado === "repetir" ? "repetir" : "", nota: d.motivo || "" };
   }
   const f = fotos[id] || {};

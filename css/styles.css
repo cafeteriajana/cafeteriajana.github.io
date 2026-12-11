@@ -130,7 +130,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   overflow: hidden;
   display: flex; flex-direction: column;
 }
-.ficha-foto { position: relative; margin: 0 0 1.25rem; }
+.ficha-foto { position: relative; margin: 0 0 1.25rem; padding: 1.25rem 1.25rem 0; }
 .ficha > .ficha-cabeza, .ficha > .ficha-cuerpo { padding: 0 1.5rem; }
 .ficha.ficha-texto > .ficha-cabeza, .ficha.ficha-texto > .ficha-cuerpo { padding: 0; }
 /* El cuerpo ocupa el resto de la tarjeta; los alérgenos (o el aviso) bajan hasta el fondo */
@@ -151,6 +151,22 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   background: transparent;
 }
 .foto-vacia .arco { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Arco morisco (js/iconos.js, ARCO_D): la foto se recorta con su forma y la línea dorada fina (1,25 px) va justo por
+   fuera, 1 px más grande que el recorte. Mismo arco en fichas, portada, portadas de sección y foto ampliada. Dentro
+   del arco no hay fondo propio: las bebidas (WebP con alfa) dejan ver el crema de la tarjeta. */
+.arco-marco { position: relative; display: block; }
+.arco-marco > .foto, .arco-marco > .foto-vacia, .arco-marco > .zoom-foto {
+  display: block; border-radius: 0; background: transparent;
+  -webkit-clip-path: url(#arco-recorte); clip-path: url(#arco-recorte);
+}
+.arco-marco > .foto-vacia .arco { display: none; }
+.arco-linea {
+  position: absolute; top: -1px; left: -1px; width: calc(100% + 2px); height: calc(100% + 2px);
+  overflow: visible; pointer-events: none;
+}
+.arco-linea path { stroke: var(--dorado); stroke-width: 1.25; }
+.arco-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .foto-vacia span {
   position: relative; font-family: var(--f-titulo); font-style: italic;
   font-size: 1.5rem; color: var(--tinta-suave);
@@ -272,7 +288,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 
 /* Foto de la ficha: es un botón que abre la foto ampliada */
 .foto-boton { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit;
-  cursor: zoom-in; border-radius: var(--radio-arco); -webkit-tap-highlight-color: transparent; }
+  cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
 .foto-boton .foto { display: block; }
 .foto-boton:focus-visible { outline: 2px solid var(--chocolate); outline-offset: 3px; }
 .ficha:has(.foto-boton) { cursor: zoom-in; }
@@ -289,8 +305,9 @@ html.sin-scroll { overflow: hidden; }
 .zoom-figura { position: relative; }
 .zoom-figura { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .9rem;
   width: min(100%, 1100px, calc((100dvh - 9rem) * 1.25)); will-change: transform; cursor: default; }
-.zoom-foto { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover;
-  border-radius: var(--radio-ficha); background: var(--chocolate); user-select: none; -webkit-user-drag: none; }
+.zoom-figura > .arco-marco { width: 100%; }
+.arco-marco > .zoom-foto { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover;
+  background-color: var(--papel); user-select: none; -webkit-user-drag: none; }
 .zoom-pie { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%; color: var(--sobre-velo); }
 .zoom-nombre { font-family: var(--f-titulo); font-size: clamp(1.4rem, 4.5vw, 2rem); line-height: 1.15; }
 .zoom-precio { flex: none; font-family: var(--f-precio); font-size: clamp(1.5rem, 4.5vw, 2rem); letter-spacing: .02em; }
@@ -316,14 +333,12 @@ html.sin-scroll { overflow: hidden; }
 }
 .boton:active, .destacado:active, .chip:active, .nav-lista a:active, .boton-borrar:active { transform: scale(.97); }
 .boton-seccion:active { transform: scale(.98); }
-.boton-seccion .foto { transition: transform .5s var(--ease-out); }
 
 @media (hover: hover) and (pointer: fine) {
   .boton:hover { box-shadow: 0 6px 16px -8px var(--sombra-fuerte); transform: translateY(-1px); }
   .boton-claro:hover { background: var(--papel); }
   .destacado:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px var(--sombra-fuerte); }
   .boton-seccion:hover { transform: translateY(-2px); }
-  .boton-seccion:hover .foto { transform: scale(1.03); }
   .chip:hover { border-color: var(--chocolate); }
   .nav-lista a:not([aria-current]):hover { background: var(--papel); }
   .boton:active, .destacado:active, .boton-seccion:active { transform: scale(.97); }
@@ -358,7 +373,7 @@ html.sin-scroll { overflow: hidden; }
   min-height: 5.5rem; padding: .6rem 1.1rem .6rem .6rem; text-decoration: none;
   background: var(--papel); border-radius: var(--radio-ficha); box-shadow: var(--sombra-ficha);
 }
-.boton-seccion-foto { display: block; overflow: hidden; border-radius: var(--radio-arco); }
+.boton-seccion-foto { display: block; }
 .boton-seccion .foto, .boton-seccion .foto-vacia { aspect-ratio: 5 / 4; }
 .boton-seccion .foto-vacia { padding: .5rem; }
 .boton-seccion .foto-vacia span { font-size: .8rem; }

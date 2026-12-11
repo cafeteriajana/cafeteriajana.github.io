@@ -45,6 +45,10 @@ ALTO_FICHA, ANCHO_FICHA, ANCHO_PORTADA = fa.ALTO_FICHA, fa.ANCHO_FICHA, fa.ANCHO
 MARGEN_MIN = 0.03          # margen mínimo dentro de la franja visible
 MARGEN_BEBIDA = 0.10       # bebidas: margen en la franja visible (las copas altas quedan todas a la misma altura)
 BLANCO = np.array([252, 251, 249], np.float32) / 255
+# Bebidas (2026-12-11): fondo TRANSPARENTE (PNG/WebP con alfa) para que se vea el crema de la tarjeta (--papel).
+# PAPEL solo sirve para aclarar lo que se ve a través del cristal y para comprobar halos; nunca se pinta de fondo.
+PAPEL = np.array([251, 246, 239], np.float32) / 255
+SOMBRA = np.array([34, 21, 12], np.float32) / 255     # --chocolate: la sombra del vaso, con alfa
 
 # id: foto, estilo (D | blanco), mascara (modelo), zona (bandeja con GrabCut), blanco/casco (retoques de máscara),
 # enderezar ("auto" = eje largo de la bandeja en horizontal), corte (prioriza el tamaño), cenital (bebida vista desde arriba),
@@ -112,6 +116,91 @@ OBJ_ALTO_BEBIDA = 0.86   # bebidas: más aire arriba para que la pajita no toque
 # preparar(); si cambia la foto o el recorte, volver a medir. Margen: 7 % arriba (pajita lejos de la curva del arco),
 # 1,5 % abajo (adornos que bajan del pie) y el ancho OBJ_ANCHO a cada lado del eje.
 BASE_BEBIDA, MARGEN_ARRIBA_BEBIDA, MARGEN_ABAJO_BEBIDA = 0.88, 0.07, 0.015
+
+
+# Arco morisco de las fichas (ARCO_D de js/iconos.js, caja 125 × 100 = la foto 5:4): el producto debe quedar dentro.
+def _arco_poligono():
+    import re
+    txt = (RAIZ / "js" / "iconos.js").read_text()
+    d = re.search(r'var ARCO_D = "([^"]+)"', txt).group(1)
+    toks = re.findall(r"[MLC]|-?[\d.]+", d)
+    pts, i, cmd, cur = [], 0, None, (0.0, 0.0)
+    while i < len(toks):
+        if toks[i] in "MLC":
+            cmd = toks[i]; i += 1
+        n = 6 if cmd == "C" else 2
+        v = [float(t) for t in toks[i:i + n]]; i += n
+        if cmd == "C":
+            p0, p1, p2, p3 = np.array(cur), np.array(v[0:2]), np.array(v[2:4]), np.array(v[4:6])
+            for t in np.linspace(0, 1, 24)[1:]:
+                pts.append(tuple((1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * p3))
+            cur = tuple(v[4:6])
+        else:
+            cur = (v[0], v[1]); pts.append(cur)
+    return pts
+
+
+ARCO = _arco_poligono()
+MARGEN_ARCO = 0.006     # el producto no toca la línea dorada: 0,6 % del ancho por dentro del arco
+CORTE_MAX = 0.002       # fracción del producto que puede quedar fuera del arco (bordes suaves de la máscara)
+
+
+def fuera_del_arco(mascara_encuadre):
+    """Fracción del producto (máscara ya encuadrada 5:4) que cae fuera del arco (con MARGEN_ARCO). Por abajo el arco
+    está abierto: lo que toca el borde de abajo no cuenta (lo corta la foto, no el arco)."""
+    from PIL import ImageDraw
+    w = 250; h = round(w * ASPECTO)
+    m = np.asarray(mascara_encuadre.convert("L").resize((w, h), Image.BILINEAR)) > 128
+    if not m.any():
+        return 0.0
+    lienzo = Image.new("L", (w, h + 20), 0)
+    ImageDraw.Draw(lienzo).polygon([(x * w / 125, y * h / 100) for x, y in ARCO] + [(121 * w / 125, h + 20), (4 * w / 125, h + 20)], fill=255)
+    dentro = ndimage.binary_erosion(np.asarray(lienzo) > 128, iterations=max(1, round(MARGEN_ARCO * w)))[:h]
+    return float((m & ~dentro).sum() / m.sum())
+
+
+def encuadre(d, img, m, b, alto_obj, alejar):
+    """Encuadre 5:4 de un producto con el zoom alejado `alejar`. Devuelve tam (ancho del encuadre en px de la foto),
+    la máscara encuadrada (para comprobar el arco), caja_rel y, en bebidas, el lienzo (lz, mz) para estilo_transparente."""
+    x0, y0, x1, y1 = b
+    pw, ph = x1 - x0, y1 - y0
+    avisos = []
+    if d.get("estilo") == "blanco":   # bebida: el lienzo puede ser mayor que la foto (el fondo pasa a transparente)
+        v = d.get("vaso") or [None, None]
+        ex = v[0] * img.width if v[0] is not None else (x0 + x1) / 2      # eje del vaso
+        base = v[1] * img.height if v[1] is not None else y1               # base del vaso
+        # alto de la foto 5:4: que quepan la pajita arriba, los adornos abajo y lo más ancho a cada lado del eje
+        alto = max((base - y0) / (BASE_BEBIDA - MARGEN_ARRIBA_BEBIDA),
+                   max(0, y1 - base) / (1 - BASE_BEBIDA - MARGEN_ABAJO_BEBIDA),
+                   2 * max(ex - x0, x1 - ex) / OBJ_ANCHO * ASPECTO) * (1 + alejar)
+        lado = int(np.ceil(alto / ASPECTO))
+        alto = round(lado * ASPECTO)
+        cy = base - (BASE_BEBIDA - 0.5) * alto                           # centro del encuadre
+        lz, mz = recorte(img, m, (ex, cy, ex, cy), lado)
+        fx, fy = round(ex) - lado / 2, round(cy) - alto / 2               # esquina del encuadre en la foto
+        return {"tam": lado, "lz": lz, "mz": mz, "avisos": avisos,
+                "mascara": mz.crop((0, (lado - alto) // 2, lado, (lado - alto) // 2 + alto)),
+                "rel": [(x0 - fx) / lado, (y0 - fy) / alto, (x1 - fx) / lado, (y1 - fy) / alto]}
+    # plato: la foto ORIGINAL con su fondo real; solo encuadre (nunca fondo inventado)
+    cw = max(pw / OBJ_ANCHO, ph / (alto_obj * ASPECTO)) * (1 + alejar)
+    maximo = min(img.width, img.height / ASPECTO)
+    if cw > maximo:
+        cw = maximo
+        avisos.append("no cabe al tamaño objetivo: se usa lo máximo que da la foto")
+    ch = cw * ASPECTO
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    X = min(max(cx - cw / 2, 0), img.width - cw)
+    Y = min(max(cy - ch / 2, 0), img.height - ch)
+    rel = [(x0 - X) / cw, (y0 - Y) / ch, (x1 - X) / cw, (y1 - Y) / ch]
+    if abs((rel[0] + rel[2]) / 2 - 0.5) > 0.04 or abs((rel[1] + rel[3]) / 2 - 0.5) > 0.04:
+        avisos.append("descentrado: la foto no da para centrarlo")
+    caja_m = m
+    if d.get("caja"):   # caja a mano (la máscara no coge todo): para el arco cuenta la caja entera
+        from PIL import ImageDraw
+        caja_m = Image.new("L", img.size, 0)
+        ImageDraw.Draw(caja_m).ellipse(b, fill=255)   # bandeja/plato + tabla: su contorno aproximado
+    return {"tam": round(cw, 1), "X": X, "Y": Y, "rel": rel, "avisos": avisos,
+            "mascara": caja_m.crop((round(X), round(Y), round(X + cw), round(Y + ch)))}
 
 
 def mascara(d, img):
@@ -201,6 +290,7 @@ def sombra_suelo(mz, lado):
     filas = a[max(0, base - round(lado * 0.02)):base + 1]
     xs = np.where(filas.any(axis=0))[0]
     cx, ancho = (xs.min() + xs.max()) / 2, (xs.max() - xs.min()) * 1.5 + lado * 0.04
+    ancho = min(ancho, (xs.max() - xs.min()) + lado * 0.08)   # varios vasos en fila: que la sombra no cruce la foto
     s = Image.new("L", (lado, lado), 0)
     from PIL import ImageDraw
     ImageDraw.Draw(s).ellipse((cx - ancho / 2, base - lado * 0.012, cx + ancho / 2, base + lado * 0.022), fill=255)
@@ -227,7 +317,7 @@ def aclarar_cristal(arr, a, pie=False):
         parecido = np.maximum(parecido, ndimage.gaussian_filter(en_pie.astype(np.float32), 2) * 1.0)
     parecido = ndimage.gaussian_filter(parecido, 3)
     lum = arr.mean(axis=2, keepdims=True)
-    claro = np.clip(BLANCO * 0.55 + (arr - lum + np.clip(lum * 0.5 + 0.48, 0, 1)) * 0.45, 0, 1)
+    claro = np.clip(PAPEL * 0.55 + (arr - lum + np.clip(lum * 0.5 + 0.48, 0, 1)) * 0.45, 0, 1)
     return arr * (1 - parecido[..., None] * 0.85) + claro * (parecido[..., None] * 0.85)
 
 
@@ -245,6 +335,41 @@ def estilo_blanco(lz, mz, cenital, pie=False, enfoque=True):
     fondo = BLANCO * (1 - s[..., None] * 0.55)
     out = prod * a[..., None] + fondo * (1 - a[..., None])
     return pm.enfocar(pe.a_img(out)) if enfoque else pe.a_img(out)
+
+
+def descontaminar(arr, a):
+    """Borde suave del vaso: quita el color del fondo de la foto que queda mezclado en los píxeles de alfa intermedio
+    (si no, sobre el crema sale un halo claro). Fondo local B = media de los píxeles de fondo cercanos (convolución
+    normalizada); color limpio F = (I - (1 - a) B) / a."""
+    fondo = (a < 0.02) & ndimage.binary_dilation(a > 0.02, iterations=40)
+    sig = max(4, arr.shape[0] / 150)
+    peso = ndimage.gaussian_filter(fondo.astype(np.float32), sig)
+    B = np.stack([ndimage.gaussian_filter(arr[..., c] * fondo, sig) for c in range(3)], axis=2) / np.maximum(peso, 1e-4)[..., None]
+    lejos = peso < 1e-3                                   # sin fondo cerca: se usa la mediana del fondo
+    if lejos.any() and fondo.any():
+        B[lejos] = np.median(arr[fondo], axis=0)
+    F = (arr - (1 - a[..., None]) * B) / np.maximum(a, 0.05)[..., None]
+    borde = ((a > 0.02) & (a < 0.98))[..., None]
+    return np.where(borde, np.clip(F, 0, 1), arr)
+
+
+def estilo_transparente(lz, mz, cenital, pie=False, enfoque=True):
+    """Bebida sobre fondo transparente (RGBA): el vaso con su alfa suave y la sombra suave como capa oscura con alfa."""
+    lado = lz.size[0]
+    a = np.asarray(mz).astype(np.float32) / 255
+    s = pr.sombras(mz, lado / 1200) * 0.45 if cenital else sombra_suelo(mz, lado)
+    arr = pe.a_np(lz)
+    arr = descontaminar(arr, a)
+    if not cenital:
+        arr = aclarar_cristal(arr, a, pie)
+    prod = arr if RETOQUE else pm.tono(np.clip(arr * pm.ganancia(arr, a > 0.5, fuerza=0.6), 0, 1))
+    if enfoque:
+        prod = pe.a_np(pm.enfocar(pe.a_img(prod)))
+    k = s * 0.55                                           # = cuánto oscurecía la sombra el fondo blanco de antes
+    A = a + k * (1 - a)
+    C = (prod * a[..., None] + SOMBRA * (k * (1 - a))[..., None]) / np.maximum(A, 1e-4)[..., None]
+    rgba = np.concatenate([np.clip(C, 0, 1), A[..., None]], axis=2)
+    return Image.fromarray((rgba * 255).round().astype(np.uint8), "RGBA")
 
 
 def estilo_d(img, m, enfoque=True):
@@ -301,38 +426,38 @@ def main():
         avisos = ["el producto toca el borde de la foto original"] if toca else []
         # Encuadre 5:4 (lo que enseña el arco): el producto llena OBJ_ANCHO del ancho o OBJ_ALTO del alto.
         alto_obj = OBJ_ALTO_BEBIDA if d.get("estilo") == "blanco" else OBJ_ALTO
-        cw = max(pw / OBJ_ANCHO, ph / (alto_obj * ASPECTO)) * (1 + d.get("alejar", 0))
-        if bebida:   # fondo blanco: el lienzo puede ser mayor que la foto (el fondo se sustituye)
-            v = d.get("vaso") or [None, None]
-            ex = v[0] * img.width if v[0] is not None else (x0 + x1) / 2      # eje del vaso
-            base = v[1] * img.height if v[1] is not None else y1               # base del vaso
-            # alto de la foto 5:4: que quepan la pajita arriba, los adornos abajo y lo más ancho a cada lado del eje
-            alto = max((base - y0) / (BASE_BEBIDA - MARGEN_ARRIBA_BEBIDA),
-                       max(0, y1 - base) / (1 - BASE_BEBIDA - MARGEN_ABAJO_BEBIDA),
-                       2 * max(ex - x0, x1 - ex) / OBJ_ANCHO * ASPECTO) * (1 + d.get("alejar", 0))
-            lado = int(np.ceil(alto / ASPECTO))
-            alto = round(lado * ASPECTO)
-            cy = base - (BASE_BEBIDA - 0.5) * alto                           # centro del encuadre
-            lz, mz = recorte(img, m, (ex, cy, ex, cy), lado)
-            cuadro = estilo_blanco(lz, mz, d.get("cenital"), d.get("pie", False), not d.get("aprobada"))
+        # Arco morisco: si corta el producto, se aleja el zoom de 2 en 2 % (hasta +40 %, o lo que dé la foto).
+        extra, corte, anterior = 0.0, 0.0, None
+        while True:
+            geo = encuadre(d, img, m, b, alto_obj, d.get("alejar", 0) + extra)
+            corte = fuera_del_arco(geo["mascara"])
+            if geo["tam"] == anterior:   # la foto ya no da para alejar más: el paso anterior era el último útil
+                extra -= 0.02
+                break
+            if corte <= CORTE_MAX or extra >= 0.4:
+                break
+            anterior = geo["tam"]
+            extra += 0.02
+        if extra:
+            avisos.append(f"alejado {extra:.0%} para que quepa en el arco")
+        if corte > CORTE_MAX:
+            avisos.append(f"el arco corta el {corte:.1%} del producto (la foto no da para más)")
+        avisos += geo["avisos"]
+        if bebida:
+            lado, alto = geo["tam"], round(geo["tam"] * ASPECTO)
+            cuadro = estilo_transparente(geo["lz"], geo["mz"], d.get("cenital"), d.get("pie", False), not d.get("aprobada"))
             final = cuadro.crop((0, (lado - alto) // 2, lado, (lado - alto) // 2 + alto))
-            X, Y, cw, ch = 0, 0, lado, alto
-            fx, fy = round(ex) - lado / 2, round(cy) - alto / 2   # esquina del encuadre en la foto
-            rel = [(x0 - fx) / lado, (y0 - fy) / alto, (x1 - fx) / lado, (y1 - fy) / alto]
-        else:        # plato: la foto ORIGINAL con su fondo real; solo encuadre (nunca fondo inventado)
-            maximo = min(img.width, img.height / ASPECTO)
-            if cw > maximo:
-                cw = maximo
-                avisos.append("no cabe al tamaño objetivo: se usa lo máximo que da la foto")
-            ch = cw * ASPECTO
-            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-            X = min(max(cx - cw / 2, 0), img.width - cw)
-            Y = min(max(cy - ch / 2, 0), img.height - ch)
-            final = img.crop((round(X), round(Y), round(X + cw), round(Y + ch)))
-            rel = [(x0 - X) / cw, (y0 - Y) / ch, (x1 - X) / cw, (y1 - Y) / ch]
-            if abs((rel[0] + rel[2]) / 2 - 0.5) > 0.04 or abs((rel[1] + rel[3]) / 2 - 0.5) > 0.04:
-                avisos.append("descentrado: la foto no da para centrarlo")
-        final.resize((LADO_FINAL, round(LADO_FINAL * ASPECTO)), Image.LANCZOS).save(SALIDA / f"{id_}.jpg", quality=92)
+        else:
+            X, Y, cw = geo["X"], geo["Y"], geo["tam"]
+            final = img.crop((round(X), round(Y), round(X + cw), round(Y + cw * ASPECTO)))
+        rel = geo["rel"]
+        final = final.resize((LADO_FINAL, round(LADO_FINAL * ASPECTO)), Image.LANCZOS)
+        if final.mode == "RGBA":   # bebida con fondo transparente: PNG (procesar-fotos lo prefiere al JPG)
+            final.save(SALIDA / f"{id_}.png")
+            (SALIDA / f"{id_}.jpg").unlink(missing_ok=True)
+        else:
+            final.save(SALIDA / f"{id_}.jpg", quality=92)
+            (SALIDA / f"{id_}.png").unlink(missing_ok=True)
         ancho_p, alto_p = rel[2] - rel[0], rel[3] - rel[1]
         informe[id_] = {**d, "estado": "ok", "estilo": "blanco" if bebida else "original", "aspecto": ASPECTO,
                         "caja_rel": [round(v, 4) for v in rel], "toca_borde_foto": toca, "avisos": avisos}
