@@ -90,6 +90,8 @@
   }
   // Tamaño (ancho, alto) de la foto grande de cada plato (data/fotos.js, lo genera npm run fotos-completas).
   var FOTOS = window.FOTOS || {};
+  var GRANDES = window.FOTOS_GRANDES || {};
+  function dimsGrande(p) { return GRANDES[p.id] || dims(p); }
   function dims(p) { return (p && FOTOS[p.id]) || [1200, 960]; }
   // Versión de las fotos (config.fotos en carta.js): cambia la URL cuando se rehacen las fotos, así el móvil no enseña
   // la que tenía guardada en caché con el mismo nombre de archivo.
@@ -296,15 +298,14 @@
       var p = plato(boton.getAttribute("data-zoom"));
       if (!p || abierto) return;
       origen = boton; abierto = true;
-      var mini = boton.querySelector("img");
-      img.src = mini && mini.currentSrc ? mini.currentSrc : "img/platos/" + p.id + "-600.webp" + V;   // la que ya está cargada
-      var grande = new Image();
-      grande.onload = function () { if (abierto && origen === boton) img.src = grande.src; };
-      grande.src = "img/platos/" + p.id + "-1200.webp" + V;
+      // La foto ORIGINAL COMPLETA (sin el recorte 4:3 de la ficha); en las bebidas, su WebP con el vaso entero. Hasta que carga, el
+      // marco ya tiene su proporción real (crema suave).
+      img.src = "img/platos/" + p.id + (p.transparente ? "-1200.webp" : "-completa-1200.webp") + V;
       img.alt = tr(p.alt) || tr(p.nombre);
-      var dm = dims(p), mz = img.parentNode;
+      var dm = dimsGrande(p), mz = img.parentNode;
       img.width = dm[0]; img.height = dm[1];
       mz.style.setProperty("--r", (dm[0] / dm[1]).toFixed(4));
+      figura.style.setProperty("--r", (dm[0] / dm[1]).toFixed(4));
       mz.classList.toggle("transparente", !!p.transparente);
       cerrarBtn.setAttribute("aria-label", X("cerrarFoto"));
       capa.setAttribute("aria-label", X("fotoDe", tr(p.nombre)));

@@ -34,7 +34,7 @@ const FOCO = { "yogur-granola": [0.5, 0.45], "tortitas-pistacho": [0.5, 0.55], "
 const solo = process.argv.includes("--solo") ? process.argv[process.argv.indexOf("--solo") + 1].split(",") : null;
 const { CARTA } = cargar();
 const platos = CARTA.secciones.flatMap((s) => s.platos).filter((p) => p.webp);
-const medidas = {};
+const medidas = {}, grandes = {};
 const carpeta = path.join(raiz, "img", "platos");
 
 async function webp(buf, ancho, sinAlfa) {
@@ -46,18 +46,23 @@ async function webp(buf, ancho, sinAlfa) {
 for (const p of platos) {
   if (p.transparente) {   // se queda con su WebP con alfa; solo se mide
     const m = await sharp(path.join(carpeta, `${p.id}-1200.webp`)).metadata();
-    medidas[p.id] = [m.width, m.height];
+    medidas[p.id] = [m.width, m.height]; grandes[p.id] = [m.width, m.height];   // la foto ampliada es la misma (vaso entero)
     continue;
   }
   const fuente = FUENTES[p.id];
   if (!fuente) { console.error(`✗ ${p.id}: sin fuente en FUENTES`); process.exitCode = 1; continue; }
   const orig = path.join(raiz, "fotos-originales", fuente);
-  if (solo && !solo.includes(p.id)) { const m = await sharp(path.join(carpeta, `${p.id}-1200.webp`)).metadata(); medidas[p.id] = [m.width, m.height]; continue; }
+  if (solo && !solo.includes(p.id)) { const m = await sharp(path.join(carpeta, `${p.id}-1200.webp`)).metadata(); medidas[p.id] = [m.width, m.height];
+    const g = await sharp(path.join(carpeta, `${p.id}-completa-1200.webp`)).metadata(); grandes[p.id] = [g.width, g.height]; continue; }
   const rot = await sharp(orig).rotate().toBuffer();   // EXIF → orientación correcta
   const { width: W, height: H } = await sharp(rot).metadata();
   const cw = W / H > RATIO ? Math.round(H * RATIO) : W, ch = W / H > RATIO ? H : Math.round(W / RATIO);
   const [fx, fy] = FOCO[p.id] || [0.5, 0.5];
   const left = Math.max(0, Math.min(W - cw, Math.round(fx * W - cw / 2))), top = Math.max(0, Math.min(H - ch, Math.round(fy * H - ch / 2)));
+  // Foto ampliada: la foto ORIGINAL COMPLETA (sin el recorte 4:3), solo redimensionada a 1200 px de ancho.
+  const comp = await webp(rot, 1200);
+  fs.writeFileSync(path.join(carpeta, `${p.id}-completa-1200.webp`), comp.data);
+  grandes[p.id] = [comp.info.width, comp.info.height];
   const buf = await sharp(rot).extract({ left, top, width: cw, height: ch }).toBuffer();
   if (cw < W || ch < H) console.log(`  recorte ${p.id}: ${Math.round((1 - (cw * ch) / (W * H)) * 100)} % de la foto`);
   let grande;
@@ -69,6 +74,6 @@ for (const p of platos) {
   }
   medidas[p.id] = [grande.info.width, grande.info.height];
 }
-const txt = `/* Tamaño (ancho, alto) de la foto grande de cada plato: lo genera npm run fotos-completas; no se edita a mano. */\nwindow.FOTOS = {\n${Object.entries(medidas).map(([id, m]) => `  "${id}": [${m[0]}, ${m[1]}]`).join(",\n")}\n};\n`;
+const txt = `/* Tamaño (ancho, alto) de la foto grande de cada plato: lo genera npm run fotos-completas; no se edita a mano. */\nwindow.FOTOS = {\n${Object.entries(medidas).map(([id, m]) => `  "${id}": [${m[0]}, ${m[1]}]`).join(",\n")}\n};\n/* Foto ampliada (completa, sin recorte): img/platos/<id>-completa-1200.webp; en las bebidas, la misma -1200.webp. */\nwindow.FOTOS_GRANDES = {\n${Object.entries(grandes).map(([id, m]) => `  "${id}": [${m[0]}, ${m[1]}]`).join(",\n")}\n};\n`;
 fs.writeFileSync(path.join(raiz, "data", "fotos.js"), txt);
 console.log(`data/fotos.js: ${Object.keys(medidas).length} fotos`);

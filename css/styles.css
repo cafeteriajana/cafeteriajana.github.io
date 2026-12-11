@@ -303,8 +303,10 @@ html.sin-scroll { overflow: hidden; }
 .zoom-figura, .zoom-cerrar { z-index: 1; }
 .zoom-figura { position: relative; }
 .zoom-figura { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .9rem;
-  width: min(100%, 1100px); will-change: transform; cursor: default; }
-.zoom-figura > .foto-marco { width: min(100%, calc((100dvh - 10rem) * var(--r, 1.25))); }
+  width: min(100%, 1100px, calc((100dvh - 10rem) * var(--r, 1.25))); will-change: transform; cursor: default; }   /* el pie (nombre y precio) mide lo que la foto */
+.zoom-figura > .foto-marco { width: 100%; }
+.zoom .foto-marco { background: var(--crema); }
+.zoom .foto-marco.transparente { background: var(--ventana-luz); }
 .foto-marco > .zoom-foto { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
 .zoom-pie { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%; color: var(--sobre-velo); }
 .zoom-nombre { font-family: var(--f-titulo); font-size: clamp(1.4rem, 4.5vw, 2rem); line-height: 1.15; }
@@ -641,6 +643,8 @@ html.sin-scroll { overflow: hidden; }
 .foto-marco:not(.transparente) { aspect-ratio: 4 / 3; }
 .foto-marco:not(.transparente) > .foto { aspect-ratio: 4 / 3; object-fit: cover; }
 .foto-marco.transparente { aspect-ratio: 5 / 4; }
+/* Foto ampliada: la proporción real de la foto (--r), nunca 4:3 ni recortada */
+.zoom .foto-marco, .zoom .foto-marco.transparente { aspect-ratio: var(--r, 1.25); }
 
 /* Pantalla ancha: tres columnas si la sección tiene 3 platos (desde 1440: antes, la foto queda pequeña) */
 @media (min-width: 1440px) {
