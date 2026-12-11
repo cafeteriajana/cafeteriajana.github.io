@@ -1,6 +1,6 @@
 # Cafetería Jana · carta digital
 
-Carta web estática para abrir desde el QR de la mesa. Se publica con GitHub Pages en `https://cafeteriajana.github.io/` (`config.url`, siempre en minúsculas), en la raíz. Repositorio: `cafeteriajana/cafeteriajana.github.io` (remoto `origin` = `https://github.com/cafeteriajana/cafeteriajana.github.io.git`; antes `kAsrAWiiibit/jana-carta`, transferido y renombrado el 2026-12-11).
+Carta web estática para abrir desde el QR de la mesa. Se publica con GitHub Pages en `https://janacafeteria.com/` (dominio propio desde 2026-12-11, archivo `CNAME`; antes `https://cafeteriajana.github.io/`) (`config.url`, siempre en minúsculas), en la raíz. Repositorio: `cafeteriajana/cafeteriajana.github.io` (remoto `origin` = `https://github.com/cafeteriajana/cafeteriajana.github.io.git`; antes `kAsrAWiiibit/jana-carta`, transferido y renombrado el 2026-12-11).
 
 ## Arranque de sesión
 - Lee primero `SNAPSHOT.md` (estado actual) y el bloque `>RESUME HERE` de `BACKLOG.md`. No escanees el repo entero.
