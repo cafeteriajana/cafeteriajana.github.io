@@ -38,7 +38,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-11e"
+    fotos: "2026-12-11f"
   },
 
   local: {
@@ -517,7 +517,7 @@ window.CARTA = {
           opciones: [t("Pinya", "Piña", "Pineapple"), t("Préssec", "Melocotón", "Peach")],
           alergenos: [], alergenosPendientes: true
         },
-        { id: "agua-pequena", nombre: t("Aigua petita", "Agua pequeña", "Small water"), precio: 1.50, bloque: "otras", alergenos: [], alergenosPendientes: true },
+        { id: "agua-pequena", nombre: t("Aigua", "Agua", "Water"), precio: 1.50, bloque: "otras", alergenos: [], alergenosPendientes: true },
         { id: "cacaolat-cristal", nombre: t("Cacaolat de vidre", "Cacaolat de cristal", "Cacaolat (glass bottle)"), precio: 2.75, bloque: "otras", alergenos: [], alergenosPendientes: true },
         { id: "cacaolat-pequeno", nombre: t("Cacaolat petit", "Cacaolat pequeño", "Small Cacaolat"), precio: 2.00, bloque: "otras", alergenos: [], alergenosPendientes: true },
         { id: "estrella-damm", nombre: "Estrella Damm", precio: 3.00, bloque: "otras", alergenos: [], alergenosPendientes: true },

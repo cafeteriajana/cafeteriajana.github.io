@@ -97,7 +97,7 @@ DECISIONES = {
     # 2026-12-11 (Adam): zoom a 4 magdalenas en cuadrícula 2×2 (las dos del centro de cada fila), centradas; las de los
     # lados asoman cortadas (la foto no da para más alto).
     # 2026-12-11 (Adam): girada 3° a la izquierda para que las 4 queden en cuadrícula recta (borde de la bandeja vertical).
-    "magdalenas": {"foto": "retocadas/IMG_9105.jpg", "aprobada": True, "giro": 90, "rotar": 3, "modelo": "birefnet",
+    "magdalenas": {"foto": "retocadas/IMG_9105.jpg", "aprobada": True, "giro": 0, "rotar": 3, "modelo": "birefnet",
                               "comida": [0.0, 0.0, 1.0, 1.0],
                               "alt": "Cuatro magdalenas integrales con semillas de girasol, calabaza y sésamo en una bandeja de madera"},
     "tortitas-pistacho": {"foto": "nuevas/tortitas-pistacho.jpg", "modelo": "u2net", "comida": [0.04, 0.18, 0.90, 0.86], "aprobada": True,
