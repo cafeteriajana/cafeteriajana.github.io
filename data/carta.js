@@ -98,9 +98,9 @@ window.CARTA = {
           id: "brunch-jana", nombre: "Brunch Jana", precio: 15.00,
           descripcion: t("El nostre brunch complet.", "Nuestro brunch completo.", "Our full brunch."),
           incluye: [
-            t("4 torrades variades: xocolata i plàtan, tomàquet i ou, salmó i alvocat, tonyina",
-              "4 tostadas variadas: chocolate y plátano, tomate y huevo, salmón y aguacate, atún",
-              "4 assorted toasts: chocolate and banana, tomato and egg, salmon and avocado, tuna"),
+            t("4 torrades variades: xocolata i plàtan, ou i formatge, salmó i alvocat, tonyina",
+              "4 tostadas variadas: chocolate y plátano, huevo y queso, salmón y aguacate, atún",
+              "4 assorted toasts: chocolate and banana, egg and cheese, salmon and avocado, tuna"),
             t("Iogurt amb granola i fruits vermells", "Yogur con granola y frutos rojos", "Yogurt with granola and red berries"),
             t("Olives", "Aceitunas", "Olives"),
             t("Mini suc de taronja natural", "Mini zumo de naranja natural", "Mini fresh orange juice")
@@ -180,9 +180,9 @@ window.CARTA = {
       id: "tostadas", pagina: "tostadas.html",
       nav: t("Torrades", "Tostadas", "Toasts"),
       titulo: t("Torrades", "Tostadas", "Toasts"), cursiva: "",
-      meta: t("Torrades de xocolata i plàtan, tomàquet i ou, salmó i alvocat, i tonyina.",
-              "Tostadas de chocolate y plátano, tomate y huevo, salmón y aguacate, y atún.",
-              "Toasts with chocolate and banana, tomato and egg, salmon and avocado, and tuna."),
+      meta: t("Torrades de xocolata i plàtan, ou i formatge, salmó i alvocat, i tonyina.",
+              "Tostadas de chocolate y plátano, huevo y queso, salmón y aguacate, y atún.",
+              "Toasts with chocolate and banana, egg and cheese, salmon and avocado, and tuna."),
       intro: t("Les torrades del nostre Brunch Jana, també soltes, i la torrada francesa.",
                "Las tostadas de nuestro Brunch Jana, también sueltas, y la tostada francesa.",
                "The toasts from our Brunch Jana, also available on their own, and the French toast."),
@@ -194,8 +194,8 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "tostada-tomate-huevo", nombre: t("Tomàquet i ou", "Tomate y huevo", "Tomato and egg"), precio: 6.95,
-          descripcion: t("Tomàquet, fulles verdes i ou a la planxa.", "Tomate, hojas verdes y huevo a la plancha.", "Tomato, salad leaves and griddled egg."),
+          id: "tostada-tomate-huevo", nombre: t("Ou i formatge", "Huevo y queso", "Egg and cheese"), precio: 6.95,
+          descripcion: t("Ous, formatge i alvocat.", "Huevos, queso y aguacate.", "Eggs, cheese and avocado."),
           alergenos: [], alergenosPendientes: true,
           webp: true,
           alt: t("Torrada de pa rústic amb formatge, alvocat i dos ous a la planxa sobre una taula de fusta",
