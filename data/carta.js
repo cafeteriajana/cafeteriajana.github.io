@@ -90,7 +90,7 @@ window.CARTA = {
           webp: true, alt: "Brunch Jana visto desde arriba: plato blanco con cuatro tostadas (chocolate y plátano, atún, huevo, salmón y aguacate) junto a una tabla de madera con zumo de naranja"
         },
         {
-          id: "mini-brunch-jana", nombre: "Mini Brunch Jana", precio: 9.50,
+          id: "mini-brunch-jana", nombre: "Mini Brunch Jana", precio: 9.95,
           descripcion: "Lo justo para empezar bien el día.",
           incluye: ["2 tostadas a elegir", "Zumo de naranja (pequeño)", "Aceitunas"],
           bebida: "café o té marroquí",
@@ -107,7 +107,7 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "desayuno-beldi", nombre: "Beldi", precio: 9.50,
+          id: "desayuno-beldi", nombre: "Beldi", precio: 9.95,
           descripcion: "El auténtico desayuno tradicional marroquí.",
           incluye: ["Msemen", "Harcha", "Aceitunas", "Miel", "Mermelada", "Queso crema"],
           bebida: "café o té marroquí",
