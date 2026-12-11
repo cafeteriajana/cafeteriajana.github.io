@@ -1,6 +1,11 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Marco doble, Ftor y Cheesecake (2026-12-11, rama `zoom-animaciones`, sin merge ni push):**
+- Arco: marco dorado doble (2,5 px fuera + 1 px dentro, ~4,5 px de hueco), cerrado con base, interior crema dorado (ventana) en bebidas. Arreglado el descentrado (17/31 px → 17/17 px). Probado en WebKit a 375, 390 y 1280.
+- Ftor: `retocadas/IMG_9107.jpg` girada. **Adam elige el giro**: A 90° (puesto ahora: mango hacia abajo, sartén a la derecha) o B 270° (mango hacia arriba). Para cambiar: `giro` en `DECISIONES` de `fotos-v1.py` y pasar `fotos-v1 --solo ftor` + `procesar-fotos --estilo auto --solo ftor`.
+- Cheesecake: sin precio («Consultar», `precio: null`) hasta que Adam lo pase; sin descripción.
+
 **Beldi con foto, Cheesecake nuevo y ampliar mesa (2026-12-11, rama `zoom-animaciones`, sin merge ni push):**
 - Beldi: foto de la clienta (`aprobadas/beldi.jpg`). **Preguntar a Jana**: la lista «Incluye» (Msemen, Harcha, Baghrir, Aceitunas, Miel, Mermelada, Queso crema) no coincide con la foto (huevo frito, mortadela, aceite) y Baghrir ya no está en la carta.
 - Cheesecake (Dulces): 5,00 € con `pendiente: true` (por confirmar), sin descripción ni sabores (no se inventan; pedírselos a Jana), sin foto (no hay ninguna «cheesecake» en Descargas), alérgenos «Consulta…».

@@ -243,8 +243,8 @@ window.CARTA = {
           webp: true, alt: "Surtido de minidulces: pastelitos redondos con almendra y rollitos de hojaldre con pétalos de rosa en bandejas de madera"
         },
         {
-          // Nuevo (2026-12-11): precio pendiente de confirmar; sin descripción ni sabores hasta que Jana los diga; sin foto.
-          id: "cheesecake", nombre: "Cheesecake", precio: 5.00, pendiente: true,
+          // Nuevo (2026-12-11): sin precio hasta que Adam lo pase (null = "Consultar"); sin descripción ni sabores; sin foto.
+          id: "cheesecake", nombre: "Cheesecake", precio: null,
           alergenos: [], alergenosPendientes: true
         }
       ]

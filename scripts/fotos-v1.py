@@ -58,7 +58,9 @@ DECISIONES = {
     # Solo fotos aprobadas (regla de Adam, 2026-12-10): fotos-originales/aprobadas/ (las que manda la clienta) y
     # retocadas/. Ninguna foto de la sesión de fotos (salvo el yogur, que Adam mantiene). Producto sin foto aprobada =
     # sin foto. Todas sin LUT, ganancia ni enfoque ("aprobada"); solo encuadre y tamaño.
-    "ftor": {"foto": "aprobadas/ftor.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet",   # = retocadas/IMG_9107
+    # Ftor (2026-12-11): retocadas/IMG_9107.jpg tal cual, girada para que quede apaisada. Opciones enseñadas a Adam:
+    # giro 90 (mango de la sartén hacia abajo, a la derecha; arco corta 1,2 %) o 270 (mango hacia arriba; 0,4 %).
+    "ftor": {"foto": "retocadas/IMG_9107.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet",
              "alt": "Ftor visto desde arriba: dos huevos en sartén de hierro sobre un plato negro, con pan, aceitunas y aceite de oliva"},
     # Brunch: el producto es el plato Y la tabla (zumo, yogur, aceitunas); la máscara solo coge el plato: caja a mano.
     "brunch-jana": {"foto": "aprobadas/brunch-jana.jpg", "aprobada": True, "modelo": "birefnet", "caja": [0.02, 0.03, 0.97, 0.99]},

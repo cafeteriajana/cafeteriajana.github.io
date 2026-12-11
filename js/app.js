@@ -25,7 +25,9 @@
     return v === "" || v === null || v === undefined || (Array.isArray(v) && v.length === 0);
   }
   function num(i) { return (i < 9 ? "0" : "") + (i + 1); }
+  // null = aún sin precio (lo dirá Jana): se muestra "Consultar".
   function precio(p) {
+    if (p === null || p === undefined) return "Consultar";
     return p.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + C.config.moneda;
   }
   function alergeno(id) {

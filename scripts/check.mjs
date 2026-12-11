@@ -88,7 +88,9 @@ for (const s of CARTA.secciones) {
     idsPlato.add(p.id);
     if (!p.nombre) errores.push(`${donde}: falta nombre`);
     const esPrecio = (x) => typeof x === "number" && Number.isFinite(x) && x >= 0;
-    if (!esPrecio(p.precio)) errores.push(`${donde}: precio no es un número (${JSON.stringify(p.precio)})`);
+    // precio: null = aún sin precio (la web dice "Consultar"); nunca se inventa uno.
+    if (p.precio !== null && !esPrecio(p.precio)) errores.push(`${donde}: precio no es un número ni null (${JSON.stringify(p.precio)})`);
+    if (p.precio === null) avisos.push(`${donde}: sin precio (se muestra "Consultar")`);
     if (!Array.isArray(p.alergenos)) errores.push(`${donde}: alergenos debe ser una lista (aunque esté vacía)`);
     else for (const a of p.alergenos) if (!idsAlergeno.has(a)) errores.push(`${donde}: alérgeno desconocido "${a}"`);
     if (p.incluye !== undefined && !Array.isArray(p.incluye)) errores.push(`${donde}: incluye debe ser una lista`);

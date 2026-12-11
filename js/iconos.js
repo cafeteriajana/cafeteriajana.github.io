@@ -61,10 +61,14 @@
   // scripts/fotos-v1.py lee ARCO_D de aquí para comprobar que el arco no corta el producto: cambiarlo aquí y volver a
   // pasar fotos-v1 + procesar-fotos.
   var ARCO_D = "M2 100L2 58C2 53 0 49 0 40C0 14 14 6 46 4.5C55 4 59.5 2.5 62.5 0C65.5 2.5 70 4 79 4.5C111 6 125 14 125 40C125 49 123 53 123 58L123 100";
-  // Línea dorada (encima de la foto, justo por fuera del recorte; grosor fijo aunque se escale).
+  // Marco dorado doble (2026-12-11): línea exterior gruesa y otra interior fina, las dos cerradas por abajo con la base
+  // (Z). Grosor fijo aunque se escale (non-scaling-stroke); la separación la da el CSS (.arco-linea-ext más grande).
   function arcoLinea() {
-    return '<svg class="arco-linea" viewBox="0 0 125 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-      '<path d="' + ARCO_D + '" fill="none" vector-effect="non-scaling-stroke"/></svg>';
+    var linea = function (clase) {
+      return '<svg class="arco-linea ' + clase + '" viewBox="0 0 125 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+        '<path d="' + ARCO_D + 'Z" fill="none" vector-effect="non-scaling-stroke"/></svg>';
+    };
+    return linea("arco-linea-ext") + linea("arco-linea-int");
   }
   // Recorte de la foto (una vez por página): clipPath en unidades de la caja de la foto (0-1), cerrado por abajo.
   function arcoRecorte() {
@@ -76,7 +80,7 @@
   // Arco de marca para fotos ausentes (mismo arco morisco, solo la línea).
   function arco() {
     return '<svg class="arco" viewBox="0 0 125 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-      '<path d="' + ARCO_D + '" fill="none" stroke="var(--dorado)" stroke-width="1.25" vector-effect="non-scaling-stroke"/></svg>';
+      '<path d="' + ARCO_D + 'Z" fill="none" stroke="var(--dorado)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
   }
 
   // Separador: línea dorada con rombo central.
