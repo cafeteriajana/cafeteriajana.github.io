@@ -45,9 +45,9 @@ window.CARTA = {
     wifi: null,      // true / false; null = no se muestra
     terraza: null,   // true / false; null = no se muestra
     fotos: [],   // fotos del local: pendientes (img/local/<nombre>.jpg); vacío = no se muestra el apartado
-    // Varios tramos por día: [["08:00","13:00"],["17:00","20:00"]]; [] = cerrado.
+    // Varios tramos por día: ["09:00","20:30"]; [] = cerrado.
     horarioPendiente: true,
-    horario: { lun: [], mar: [], mie: [], jue: [], vie: [], sab: [], dom: [] }
+    horario: { mar: [], mie: [], jue: [], vie: [], sab: [], dom: [] }
   },
 
   alergenos: [
