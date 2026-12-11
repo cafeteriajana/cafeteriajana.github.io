@@ -51,7 +51,7 @@ for (const vista of VISTAS) {
     page.on("console", (m) => { if (m.type() === "error" && !(m.location().url || "").includes("/img/")) errores.push(m.text()); });
     page.on("requestfailed", (r) => { if (!r.url().includes("/img/")) errores.push("Falló " + r.url()); });
     // Las fotos WebP sí tienen que existir siempre (solo los JPG antiguos pueden faltar).
-    page.on("response", (r) => { if (r.status() >= 400 && r.url().endsWith(".webp")) errores.push(`${r.status()} ${r.url()}`); });
+    page.on("response", (r) => { if (r.status() >= 400 && r.url().split("?")[0].endsWith(".webp")) errores.push(`${r.status()} ${r.url()}`); });
     const peso = () => page.evaluate(() => Math.round(performance.getEntriesByType("resource").concat(performance.getEntriesByType("navigation")).reduce((s, e) => s + (e.transferSize || 0), 0) / 1024));
     await page.goto(base + p + ".html", { waitUntil: "networkidle" });
     const pesoInicial = await peso();
@@ -79,9 +79,9 @@ for (const vista of VISTAS) {
         .filter((el) => { const b = el.getBoundingClientRect(); return b.height < 43.5 && b.width > 0; })
         .slice(0, 10)
         .map((el) => el.textContent.trim().slice(0, 30) + " (" + Math.round(el.getBoundingClientRect().height) + "px)");
-      const webp = [...document.querySelectorAll('img[src$=".webp"]')];
+      const webp = [...document.querySelectorAll('img[src*=".webp"]')];
       const webpOk = webp.filter((i) => i.complete && i.naturalWidth > 0).length;
-      const usadas = [...new Set(webp.map((i) => (i.currentSrc.match(/-(600|1200)\.webp$/) || [])[1]).filter(Boolean))].join("/");
+      const usadas = [...new Set(webp.map((i) => (i.currentSrc.match(/-(600|1200)\.webp(\?|$)/) || [])[1]).filter(Boolean))].join("/");
       return { scrollWidth: document.documentElement.scrollWidth, ancho, salen, rotas, pequenos, webp: webp.length, webpOk, usadas };
     });
     const archivo = path.join(salida, `${p}-${vista.width}x${vista.height}.png`);

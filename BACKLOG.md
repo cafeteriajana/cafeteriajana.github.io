@@ -1,6 +1,13 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Fotos con la comida centrada (2026-12-11, rama `zoom-animaciones`, sin merge ni push):**
+- Regla nueva: la comida en el centro del arco (`comida` en `DECISIONES`, bebidas por el vaso enderezado). Ver CLAUDE.md.
+- Ftor: `aprobadas/ftor-nueva.jpg` girada 90° (opciones A 90° / B 270° / C vertical en `capturas/ftor-opciones.jpg`; la vertical corta los huevos). Si Adam prefiere 270°: `giro: 270` y `comida: [0.13, 0.20, 0.95, 0.91]`.
+- Las fotos llevan versión en la URL (`config.fotos`): el Ftor no cambiaba en el móvil porque `aprobadas/ftor.jpg` = IMG_9107 (la misma foto) y además el navegador guardaba la foto antigua en caché.
+- **Pendiente con Adam: nombre y precio del Crepe** (en el encargo venían en blanco: puesto «Crepe» y «Consultar»). Precio del Cheesecake, igual.
+- Comida que no se puede centrar del todo con su foto (pegada al borde): Tostada francesa (−13,5 % en vertical: las fresas tocan el borde de arriba), Beldi (−9 % vertical), Jana Bowl (−5 % horizontal; el zumo sigue cortado arriba), Bocadillo, Roll (−3 %), Tostada chocolate (−2 %). Cheesecake, Minidulces y Magdalenas integrales llenan toda la foto: el arco corta un poco las esquinas.
+
 **Revisión completa (2026-12-11, rama `zoom-animaciones`, sin merge ni push):**
 - Alérgenos: todos los productos pasan a «Consulta los alérgenos al personal» (`alergenosPendientes: true`); la página de Alérgenos no marca nada como apto. **Pendiente con la clienta: confirmar los que estaban estimados** (`revisar: true`, se quitaron de la web):
   - Ftor: gluten, huevo

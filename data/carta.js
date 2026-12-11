@@ -26,7 +26,9 @@
 window.CARTA = {
   config: {
     url: "https://cafeteriajana.github.io/",
-    moneda: "€"
+    moneda: "€",
+    // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
+    fotos: "2026-12-11c"
   },
 
   local: {
@@ -244,9 +246,20 @@ window.CARTA = {
           webp: true, alt: "Surtido de minidulces: pastelitos redondos con almendra y rollitos de hojaldre con pétalos de rosa en bandejas de madera"
         },
         {
-          // Nuevo (2026-12-11): sin precio hasta que Adam lo pase (null = "Consultar"); sin descripción ni sabores; sin foto.
+          // Nuevo (2026-12-11): sin precio hasta que Adam lo pase (null = "Consultar"); sin descripción. Sabores: los que
+          // se ven en la foto de la clienta (aprobadas/cheesecake.jpg).
           id: "cheesecake", nombre: "Cheesecake", precio: null,
-          alergenos: [], alergenosPendientes: true
+          opciones: ["Chocolate", "Frutos rojos"],
+          alergenos: [], alergenosPendientes: true,
+          webp: true, alt: "Cuatro cheesecakes en papel de horno: uno con crema y virutas de chocolate y tres con mermelada y frutos rojos"
+        },
+        {
+          // Nuevo (2026-12-11): nombre y precio en blanco en el encargo de Adam: «Crepe» (el del encargo) y sin precio
+          // («Consultar») hasta que los pase.
+          id: "crepe", nombre: "Crepe", precio: null,
+          descripcion: "Crepe con chocolate, plátano, nata y frutos rojos.",
+          alergenos: [], alergenosPendientes: true,
+          webp: true, alt: "Crepe doblada en triángulo con chocolate por encima, plátano en rodajas, nata, frambuesas, mora y arándano en un plato blanco"
         }
       ]
     },

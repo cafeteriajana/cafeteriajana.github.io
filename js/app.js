@@ -61,13 +61,16 @@
   function enArco(html) {
     return html ? '<span class="arco-marco">' + html + I.arcoLinea() + "</span>" : "";
   }
+  // Versión de las fotos (config.fotos en carta.js): cambia la URL cuando se rehacen las fotos, así el móvil no enseña
+  // la que tenía guardada en caché con el mismo nombre de archivo.
+  var V = C.config && C.config.fotos ? "?v=" + encodeURIComponent(C.config.fotos) : "";
   function fotoPlato(p, alt, extra) {
     extra = extra || {};
     if (!p.webp) return "";
     var base = "img/platos/" + p.id;
-    extra.srcset = base + "-600.webp 600w, " + base + "-1200.webp 1200w";
+    extra.srcset = base + "-600.webp" + V + " 600w, " + base + "-1200.webp" + V + " 1200w";
     extra.ancho = 1200; extra.alto = 960;   // fotos de platos 5:4 (fotos-v1.py)
-    return foto(base + "-600.webp", alt, extra);
+    return foto(base + "-600.webp" + V, alt, extra);
   }
   function sinFoto(img) {
     var fb = img.getAttribute("data-fallback");
@@ -229,10 +232,10 @@
       if (!p || abierto) return;
       origen = boton; abierto = true;
       var mini = boton.querySelector("img");
-      img.src = mini && mini.currentSrc ? mini.currentSrc : "img/platos/" + p.id + "-600.webp";   // la que ya está cargada
+      img.src = mini && mini.currentSrc ? mini.currentSrc : "img/platos/" + p.id + "-600.webp" + V;   // la que ya está cargada
       var grande = new Image();
       grande.onload = function () { if (abierto && origen === boton) img.src = grande.src; };
-      grande.src = "img/platos/" + p.id + "-1200.webp";
+      grande.src = "img/platos/" + p.id + "-1200.webp" + V;
       img.alt = p.alt || p.nombre;
       capa.setAttribute("aria-label", "Foto de " + p.nombre);
       capa.querySelector(".zoom-nombre").textContent = p.nombre;

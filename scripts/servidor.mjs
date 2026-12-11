@@ -55,7 +55,7 @@ export function crearServidor({ estilos = false, archivoSeleccion = path.join(ra
     if (estilos && (url === "/estilos" || url.startsWith("/estilos/"))) {
       const f = path.join(dirEstilos, url.slice("/estilos/".length).replace(/(^|\/)$/, "$1index.html"));
       if (!f.startsWith(dirEstilos + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
-      res.writeHead(200, { "content-type": TIPOS[path.extname(f)] || "application/octet-stream" });
+      res.writeHead(200, { "content-type": TIPOS[path.extname(f)] || "application/octet-stream", "cache-control": "no-cache" });
       return fs.createReadStream(f).pipe(res);
     }
     // Enlaces viejos de la prueba local (/jana-carta/...): a la raíz.
@@ -65,7 +65,7 @@ export function crearServidor({ estilos = false, archivoSeleccion = path.join(ra
     const primera = path.relative(raiz, f).split(path.sep)[0];
     // Con separador: /../jana-carta-x/ no debe llegar a una carpeta hermana.
     if (!f.startsWith(raiz + path.sep) || PRIVADAS.includes(primera) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
-    res.writeHead(200, { "content-type": TIPOS[path.extname(f)] || "application/octet-stream" });
+    res.writeHead(200, { "content-type": TIPOS[path.extname(f)] || "application/octet-stream", "cache-control": "no-cache" });
     fs.createReadStream(f).pipe(res);
   });
 }
