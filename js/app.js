@@ -622,7 +622,7 @@
       '<p class="qr-lema">' + esc(C.local.lema) + "</p>" +
       I.separador() +
       (urlLista ? '<img class="qr-codigo" src="img/qr.svg" alt="Código QR de la carta digital" width="300" height="300" onerror="JANA.qrPendiente(this)">' : qrPendienteHtml()) +
-      '<h1 class="qr-texto">Escanea y mira <em>nuestra carta</em></h1>' +
+      '<h1 class="qr-texto">Escaneja i mira <em>la nostra carta</em></h1>' +
       (ig ? '<p class="qr-ig">' + esc(ig.usuario) + "</p>" : "") +
       "</div>" +
       '<div class="qr-acciones">' + (urlLista ? '<button type="button" class="boton" id="imprimir">' + I.ui("imprimir") + "Imprimir</button>" : "") +
