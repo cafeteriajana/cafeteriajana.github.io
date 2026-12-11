@@ -1,5 +1,7 @@
-// Fotos de los platos COMPLETAS (2026-12-11, sin arcos): la foto aprobada tal cual, sin recortar, con la orientación EXIF
-// correcta, solo redimensionada a WebP de 600 y 1200 px de ancho (nunca se agranda), sin metadatos.
+// Fotos de los platos (2026-12-11): todas de COMida en la MISMA proporción 4:3 (RATIO; menos comida recortada en conjunto que 3:2:
+// pérdida media 26 % frente a 31 %). Se recorta solo lo necesario para llegar a 4:3, con la comida centrada (FOCO ajusta el
+// centro del recorte por foto: [x, y] en fracción, 0,5 = centro), con la orientación EXIF correcta, a WebP de 600 y 1200 px de
+// ancho (nunca se agranda), sin metadatos. Las bebidas transparentes no pasan por aquí.
 // Uso: npm run fotos-completas [-- --solo id,id]
 // Fuente de cada plato: FUENTES (carpeta fotos-originales/). Las bebidas con fondo transparente (`transparente: true` en
 // carta.js) NO pasan por aquí: se quedan con su WebP con alfa de img/platos/ (vaso centrado y entero), que la web pone sobre
@@ -27,6 +29,8 @@ const FUENTES = {
   "cheesecake": "aprobadas/cheesecake.jpg",
   "crepe": "aprobadas/crepe.jpg"
 };
+const RATIO = 4 / 3;
+const FOCO = { "yogur-granola": [0.5, 0.45], "tortitas-pistacho": [0.5, 0.55], "minidulces": [0.5, 0.58] };
 const solo = process.argv.includes("--solo") ? process.argv[process.argv.indexOf("--solo") + 1].split(",") : null;
 const { CARTA } = cargar();
 const platos = CARTA.secciones.flatMap((s) => s.platos).filter((p) => p.webp);
@@ -49,7 +53,13 @@ for (const p of platos) {
   if (!fuente) { console.error(`✗ ${p.id}: sin fuente en FUENTES`); process.exitCode = 1; continue; }
   const orig = path.join(raiz, "fotos-originales", fuente);
   if (solo && !solo.includes(p.id)) { const m = await sharp(path.join(carpeta, `${p.id}-1200.webp`)).metadata(); medidas[p.id] = [m.width, m.height]; continue; }
-  const buf = await sharp(orig).rotate().toBuffer();   // EXIF → orientación correcta; sin recorte
+  const rot = await sharp(orig).rotate().toBuffer();   // EXIF → orientación correcta
+  const { width: W, height: H } = await sharp(rot).metadata();
+  const cw = W / H > RATIO ? Math.round(H * RATIO) : W, ch = W / H > RATIO ? H : Math.round(W / RATIO);
+  const [fx, fy] = FOCO[p.id] || [0.5, 0.5];
+  const left = Math.max(0, Math.min(W - cw, Math.round(fx * W - cw / 2))), top = Math.max(0, Math.min(H - ch, Math.round(fy * H - ch / 2)));
+  const buf = await sharp(rot).extract({ left, top, width: cw, height: ch }).toBuffer();
+  if (cw < W || ch < H) console.log(`  recorte ${p.id}: ${Math.round((1 - (cw * ch) / (W * H)) * 100)} % de la foto`);
   let grande;
   for (const ancho of [1200, 600]) {
     const o = await webp(buf, ancho);
