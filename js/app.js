@@ -9,6 +9,8 @@
   var I = window.ICONOS;
   var app = document.getElementById("app");
   var pagina = document.body.getAttribute("data-page");
+  // Visita ya empezada: la pantalla de carga de la portada (index.html) solo sale si se abre la web por la portada.
+  try { sessionStorage.setItem("jana-visto", "1"); } catch (e) { /* sin sessionStorage: nada */ }
   if (!C || !I || !app) return;
 
   var DIAS = ["dom", "lun", "mar", "mie", "jue", "vie", "sab"];

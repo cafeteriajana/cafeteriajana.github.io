@@ -11,6 +11,50 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="inicio">
+  <!-- entrada:inicio · Pantalla de carga de la portada (solo aquí y solo la primera vez de la visita). Logo, lema y arco:
+       los mismos que local.nombre, local.lema y ARCO_D (check.sh lo comprueba). Sin JavaScript no sale; si algo falla,
+       se quita sola (temporizador aquí y, por si acaso, la animación «entrada-seguro» de styles.css). -->
+  <script>
+  (function () {
+    try {
+      if (sessionStorage.getItem("jana-visto")) return;
+      sessionStorage.setItem("jana-visto", "1");
+    } catch (e) { return; }
+    var c = navigator.connection;
+    if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) return;
+    var el = document.createElement("div"), fin = false;
+    el.className = "entrada";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<div class="entrada-fondo"></div><div class="entrada-marca"><div class="entrada-tinta">' +
+      '<svg class="entrada-arco" viewBox="0 0 125 100" preserveAspectRatio="none" focusable="false"><path d="M2 100L2 58C2 53 0 49 0 40C0 14 14 6 46 4.5C55 4 59.5 2.5 62.5 0C65.5 2.5 70 4 79 4.5C111 6 125 14 125 40C125 49 123 53 123 58L123 100Z"/></svg>' +
+      '<span class="entrada-logo">Jana</span><span class="entrada-lema">Desayunos y brunch marroquí</span></div></div>';
+    document.body.insertBefore(el, document.body.firstChild);
+    function quitar() { if (el.parentNode) el.parentNode.removeChild(el); fin = true; }
+    function saltar() { if (fin) return; fin = true; el.classList.add("entrada-salta"); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 220); }
+    setTimeout(quitar, 2600);                       // nunca se queda puesta
+    el.addEventListener("pointerdown", saltar);     // tocar la salta
+    addEventListener("keydown", saltar, { once: true });
+    el.addEventListener("animationend", function (e) { if (e.animationName === "entrada-fondo") quitar(); });
+    function arrancar() {
+      if (fin) return;
+      // El zoom se ancla en el hueco de la última «a» (medido sobre Great Vibes: fracción de la caja del logo)
+      var logo = el.querySelector(".entrada-logo"), marca = el.querySelector(".entrada-marca");
+      var l = logo.getBoundingClientRect(), m = marca.getBoundingClientRect();
+      marca.style.transformOrigin = (l.left - m.left + l.width * 0.876) + "px " + (l.top - m.top + l.height * 0.523) + "px";
+      el.classList.add("entrada-va");
+    }
+    // Solo con la letra del logo ya cargada (nunca otra letra en su lugar); si tarda, fuera.
+    var espera = setTimeout(saltar, 900);
+    var f = document.fonts;
+    if (!f || !f.load) { clearTimeout(espera); return saltar(); }
+    f.load('1em "Great Vibes"').then(function (r) {
+      clearTimeout(espera);
+      if (r && r.length) arrancar(); else saltar();
+    }, function () { clearTimeout(espera); saltar(); });
+  })();
+  </script>
+  <!-- entrada:fin -->
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <div id="app"></div>
   <!-- noscript:inicio -->
