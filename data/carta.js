@@ -257,7 +257,7 @@ window.CARTA = {
         {
           // Nuevo (2026-12-11): nombre y precio en blanco en el encargo de Adam: «Crepe» (el del encargo) y sin precio
           // («Consultar») hasta que los pase.
-          id: "crepe", nombre: "Crepe", precio: ,
+          id: "crepe", nombre: "Crepe", precio: 4.95,
           descripcion: "Crepe con chocolate, plátano, nata y frutos rojos.",
           alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Crepe doblada en triángulo con chocolate por encima, plátano en rodajas, nata, frambuesas, mora y arándano en un plato blanco"
