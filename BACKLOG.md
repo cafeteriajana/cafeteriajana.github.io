@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Pantalla de carga A MEDIAS (2026-12-11) en la rama `pantalla-carga`** (commit «WIP pantalla de carga, sin terminar»; NO va a main hasta terminarla). Hecho: script en `index.html` (sessionStorage `jana-visto`, también lo marca `app.js` en cualquier página; sin reduce-motion ni ahorro de datos; espera a Great Vibes; temporizador de seguridad y animación `entrada-seguro`), CSS `.entrada*` al final de `styles.css`, zoom anclado en el hueco de la última «a» (0,876 · 0,523 de la caja del logo). Probado en Chrome y WebKit a 390 y 1280: se quita sola, tocar la salta (~300 ms), no sale al recargar, al entrar por una sección ni con movimiento reducido, nada queda encima. Falta: el fundido sale demasiado pronto y las letras grandes flotan sobre la carta; plan: lema y arco fuera al empezar el zoom (30-42 %), crema hasta el 80 % y fundido 80-97 %, letras hasta el 90 %; volver a grabar fotogramas y actualizar CLAUDE.md/SNAPSHOT.md.
+
 **Auditoría final de diseño (2026-12-11, Impeccable audit + polish y Taste, capturas 390 y 1440):** contraste, tamaño de toque (≥ 44 px), títulos, `alt`, foco con teclado, movimiento reducido y desbordes, sin fallos. P1 arreglado: Alérgenos sin filtro ni tabla mientras no haya alérgenos confirmados. Pendientes (sin tocar, decisión de Adam):
 - P2 arreglados (2026-12-11): «Alérgenos» del inicio a fila entera; tarjeta de texto sola centrada; Desayunos con Jana Bowl el último (`ordenFijo`).
 - P3: anillo de foco de la foto rectangular alrededor del arco.
