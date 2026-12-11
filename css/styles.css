@@ -467,6 +467,7 @@ html.sin-scroll { overflow: hidden; }
 @media (min-width: 960px) {
   .tabla-scroll { display: block; }
   .lista-alergenos { display: none; }
+  .lista-alergenos.lista-sola { display: block; }   /* sin alérgenos confirmados: solo la lista (no hay tabla) */
   .filtro { padding: 1.5rem 1.75rem; }
 }
 

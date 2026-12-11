@@ -420,7 +420,7 @@
       '<section class="indice" aria-labelledby="indice-titulo"><h2 id="indice-titulo" class="indice-titulo">Nuestra <em>carta</em></h2>' +
       '<ul class="secciones">' + botones + "</ul></section>" +
       '<div class="destacados">' +
-        '<a class="destacado" href="alergenos.html"><span>Alérgenos<small>Filtra lo que no puedes tomar</small></span>' + I.ui("flecha") + "</a>" +
+        '<a class="destacado" href="alergenos.html"><span>Alérgenos<small>' + (todosLosPlatos().every(function (x) { return x.plato.alergenosPendientes; }) ? "Pendientes de confirmar: consulta al personal" : "Filtra lo que no puedes tomar") + '</small></span>' + I.ui("flecha") + "</a>" +
         (vacio(C.local.fotos) ? "" :   // sin fotos del local, "El local" no se enseña (como en el menú)
           '<a class="destacado" href="local.html"><span>El local<small>' + esc(resumenLocal()) + "</small></span>" + I.ui("flecha") + "</a>") +
       "</div>"
@@ -481,6 +481,18 @@
       }).join("") + "</ul></section>";
     }).join("");
 
+    // Mientras ningún plato tenga los alérgenos confirmados (decisión de Adam, 2026-12-11), el filtro no puede decir
+    // nada útil (todo saldría «Consulta al personal») y la tabla serían 14 columnas vacías: solo se pinta la lista
+    // por secciones con el aviso. En cuanto un plato tenga alérgenos confirmados, vuelven el filtro y la tabla.
+    if (todosLosPlatos().every(function (x) { return x.plato.alergenosPendientes; })) {
+      marco(
+        '<header class="titular"><h1>Tabla de <em>alérgenos</em></h1>' +
+        "<p>Los alérgenos de la carta están pendientes de confirmar. Si tienes alguna alergia o intolerancia, " +
+        "consulta al personal antes de pedir.</p></header>" +
+        '<div class="lista-alergenos lista-sola">' + lista + "</div>"
+      );
+      return;
+    }
     marco(
       '<header class="titular"><h1>Tabla de <em>alérgenos</em></h1>' +
       "<p>Marca lo que no puedes tomar y te indicamos qué platos son aptos para ti.</p></header>" +
