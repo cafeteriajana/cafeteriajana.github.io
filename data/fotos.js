@@ -1,0 +1,25 @@
+/* Tamaño (ancho, alto) de la foto grande de cada plato: lo genera npm run fotos-completas; no se edita a mano. */
+window.FOTOS = {
+  "brunch-jana": [1200, 1423],
+  "mini-brunch-jana": [1200, 1084],
+  "ftor": [1200, 1077],
+  "yogur-granola": [1200, 1360],
+  "tostada-tomate-huevo": [1200, 699],
+  "tostada-salmon-aguacate": [1200, 615],
+  "tostada-atun": [1200, 623],
+  "tostada-francesa": [1200, 961],
+  "msemen": [1200, 1200],
+  "bocadillo": [1200, 900],
+  "magdalenas": [1165, 1169],
+  "roll-nutella-pistacho": [1200, 1596],
+  "tortitas-pistacho": [1200, 1255],
+  "minidulces": [1085, 1359],
+  "cheesecake": [1200, 1222],
+  "crepe": [1200, 1336],
+  "te-marroqui": [1200, 960],
+  "batidos-cremosos": [1200, 960],
+  "zumo-naranja": [1200, 960],
+  "dragon-rojo": [1200, 960],
+  "zah-zah": [1200, 960],
+  "batido-proteinas-chocolate": [1200, 960]
+};

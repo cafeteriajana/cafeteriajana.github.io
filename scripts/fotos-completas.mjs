@@ -1,0 +1,64 @@
+// Fotos de los platos COMPLETAS (2026-12-11, sin arcos): la foto aprobada tal cual, sin recortar, con la orientación EXIF
+// correcta, solo redimensionada a WebP de 600 y 1200 px de ancho (nunca se agranda), sin metadatos.
+// Uso: npm run fotos-completas [-- --solo id,id]
+// Fuente de cada plato: FUENTES (carpeta fotos-originales/). Las bebidas con fondo transparente (`transparente: true` en
+// carta.js) NO pasan por aquí: se quedan con su WebP con alfa de img/platos/ (vaso centrado y entero), que la web pone sobre
+// un rectángulo crema redondeado. Escribe img/platos/<id>-600.webp y -1200.webp y data/fotos.js (tamaño de cada foto).
+import fs from "node:fs";
+import path from "node:path";
+import sharp from "sharp";
+import { cargar, raiz } from "./cargar-carta.mjs";
+
+const FUENTES = {
+  "brunch-jana": "aprobadas/brunch-jana-nueva.jpg",
+  "mini-brunch-jana": "aprobadas/mini-brunch-jana.jpg",
+  "yogur-granola": "aprobadas/yogur-granola.jpg",
+  "ftor": "aprobadas/ftor-nueva-2.jpg",
+  "tostada-atun": "aprobadas/tostada-atun.jpg",
+  "tostada-francesa": "aprobadas/tostada-francesa-nueva.jpg",
+  "tostada-tomate-huevo": "aprobadas/tostada-huevo.jpg",
+  "tostada-salmon-aguacate": "aprobadas/tostada-salmon.jpg",
+  "msemen": "aprobadas/msemen.jpg",
+  "bocadillo": "aprobadas/bocadillo.png",
+  "magdalenas": "retocadas/IMG_9105.jpg",
+  "roll-nutella-pistacho": "aprobadas/roll-foto.jpg",
+  "tortitas-pistacho": "nuevas/tortitas-pistacho.jpg",
+  "minidulces": "aprobadas/minidulces.jpg",
+  "cheesecake": "aprobadas/cheesecake.jpg",
+  "crepe": "aprobadas/crepe.jpg"
+};
+const solo = process.argv.includes("--solo") ? process.argv[process.argv.indexOf("--solo") + 1].split(",") : null;
+const { CARTA } = cargar();
+const platos = CARTA.secciones.flatMap((s) => s.platos).filter((p) => p.webp);
+const medidas = {};
+const carpeta = path.join(raiz, "img", "platos");
+
+async function webp(buf, ancho, sinAlfa) {
+  for (const q of [80, 74, 68, 62]) {
+    const out = await sharp(buf).resize({ width: ancho, withoutEnlargement: true }).webp({ quality: q }).toBuffer({ resolveWithObject: true });
+    if (out.data.length < 200 * 1024 || ancho < 1200 || q === 62) return out;
+  }
+}
+for (const p of platos) {
+  if (p.transparente) {   // se queda con su WebP con alfa; solo se mide
+    const m = await sharp(path.join(carpeta, `${p.id}-1200.webp`)).metadata();
+    medidas[p.id] = [m.width, m.height];
+    continue;
+  }
+  const fuente = FUENTES[p.id];
+  if (!fuente) { console.error(`✗ ${p.id}: sin fuente en FUENTES`); process.exitCode = 1; continue; }
+  const orig = path.join(raiz, "fotos-originales", fuente);
+  if (solo && !solo.includes(p.id)) { const m = await sharp(path.join(carpeta, `${p.id}-1200.webp`)).metadata(); medidas[p.id] = [m.width, m.height]; continue; }
+  const buf = await sharp(orig).rotate().toBuffer();   // EXIF → orientación correcta; sin recorte
+  let grande;
+  for (const ancho of [1200, 600]) {
+    const o = await webp(buf, ancho);
+    fs.writeFileSync(path.join(carpeta, `${p.id}-${ancho}.webp`), o.data);
+    if (ancho === 1200) grande = o;
+    else console.log(`✓ ${p.id} (${fuente}): ${grande.info.width}×${grande.info.height} · ${Math.round(grande.data.length / 1024)} KB / ${Math.round(o.data.length / 1024)} KB`);
+  }
+  medidas[p.id] = [grande.info.width, grande.info.height];
+}
+const txt = `/* Tamaño (ancho, alto) de la foto grande de cada plato: lo genera npm run fotos-completas; no se edita a mano. */\nwindow.FOTOS = {\n${Object.entries(medidas).map(([id, m]) => `  "${id}": [${m[0]}, ${m[1]}]`).join(",\n")}\n};\n`;
+fs.writeFileSync(path.join(raiz, "data", "fotos.js"), txt);
+console.log(`data/fotos.js: ${Object.keys(medidas).length} fotos`);

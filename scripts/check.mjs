@@ -161,7 +161,7 @@ for (const f of htmls) {
     const destino = path.join(path.dirname(rel(f)), u.split(/[?#]/)[0]);
     if (!existe(destino)) errores.push(`${rel(f)}: enlace roto "${u}"`);
   }
-  for (const sc of ["data/carta.js", "data/textos.js", "js/iconos.js", "js/app.js"]) if (!txt.includes(`src="${sc}"`)) errores.push(`${rel(f)}: falta <script src="${sc}">`);
+  for (const sc of ["data/carta.js", "data/textos.js", "data/fotos.js", "js/iconos.js", "js/app.js"]) if (!txt.includes(`src="${sc}"`)) errores.push(`${rel(f)}: falta <script src="${sc}">`);
   if (!/<body[^>]*\bdata-page="[a-z]+"/.test(txt)) errores.push(`${rel(f)}: falta <body data-page="...">`);
   if (!/<html[^>]*\blang="ca"/.test(txt)) errores.push(`${rel(f)}: falta lang="ca" (idioma por defecto; app.js lo cambia)`);
   // noscript sincronizado con los datos.

@@ -83,10 +83,14 @@
   // sizes: ficha a todo el ancho en móvil, media columna en tableta y ~360 px en ordenador.
   var SIZES_FICHA = "(min-width: 960px) 420px, (min-width: 600px) 50vw, 100vw";
   var SIZES_BOTON = "(min-width: 960px) 160px, 120px";
-  // Foto dentro del arco morisco: recortada con su forma (clip-path #arco-recorte) y con la línea dorada encima.
-  function enArco(html) {
-    return html ? '<span class="arco-marco">' + html + I.arcoLinea() + "</span>" : "";
+  // Foto COMPLETA en un rectángulo de esquinas redondeadas (sin recorte); --r = ancho / alto. Las bebidas con fondo transparente llevan crema detrás.
+  function enMarco(html, p) {
+    var d = dims(p);
+    return html ? '<span class="foto-marco' + (p && p.transparente ? " transparente" : "") + '" style="--r:' + (d[0] / d[1]).toFixed(4) + '">' + html + "</span>" : "";
   }
+  // Tamaño (ancho, alto) de la foto grande de cada plato (data/fotos.js, lo genera npm run fotos-completas).
+  var FOTOS = window.FOTOS || {};
+  function dims(p) { return (p && FOTOS[p.id]) || [1200, 960]; }
   // Versión de las fotos (config.fotos en carta.js): cambia la URL cuando se rehacen las fotos, así el móvil no enseña
   // la que tenía guardada en caché con el mismo nombre de archivo.
   var V = C.config && C.config.fotos ? "?v=" + encodeURIComponent(C.config.fotos) : "";
@@ -94,8 +98,9 @@
     extra = extra || {};
     if (!p.webp) return "";
     var base = "img/platos/" + p.id;
-    extra.srcset = base + "-600.webp" + V + " 600w, " + base + "-1200.webp" + V + " 1200w";
-    extra.ancho = 1200; extra.alto = 960;   // fotos de platos 5:4 (fotos-v1.py)
+    var d = dims(p);
+    extra.srcset = base + "-600.webp" + V + " 600w, " + base + "-1200.webp" + V + " " + d[0] + "w";
+    extra.ancho = d[0]; extra.alto = d[1];
     return foto(base + "-600.webp" + V, alt, extra);
   }
   function sinFoto(img) {
@@ -110,7 +115,7 @@
       div.setAttribute("aria-hidden", "true");
     }
     var marcador = img.getAttribute("data-marcador");
-    div.innerHTML = I.arco() + (marcador ? '<span aria-hidden="true">' + esc(marcador) + "</span>" : "");
+    div.innerHTML = (marcador ? '<span aria-hidden="true">' + esc(marcador) + "</span>" : "");
     img.onerror = null;
     if (img.parentNode) img.parentNode.replaceChild(div, img);
   }
@@ -187,7 +192,7 @@
   }
   function marco(contenido) {
     app.innerHTML = '<div class="marco">' + cabecera() +
-      '<div class="contenido"><main id="contenido" tabindex="-1">' + contenido + "</main>" + pie() + "</div></div>" + I.arcoRecorte();
+      '<div class="contenido"><main id="contenido" tabindex="-1">' + contenido + "</main>" + pie() + "</div></div>";
     centrarPestana();
     animar();
     zoom();
@@ -268,7 +273,7 @@
     capa.setAttribute("role", "dialog");
     capa.setAttribute("aria-modal", "true");
     capa.innerHTML = '<div class="zoom-velo"></div><button class="zoom-cerrar" type="button">' + I.ui("cerrar") + "</button>" +
-      '<figure class="zoom-figura">' + enArco('<img class="zoom-foto" alt="" width="1200" height="960" decoding="async">') +
+      '<figure class="zoom-figura">' + enMarco('<img class="zoom-foto" alt="" width="1200" height="960" decoding="async">') +
       '<figcaption class="zoom-pie"><span class="zoom-nombre"></span><span class="zoom-precio"></span></figcaption></figure>';
     // Solo está en el DOM mientras está abierto (sin <img> vacía en la página).
     var velo = capa.querySelector(".zoom-velo"), figura = capa.querySelector(".zoom-figura"), img = capa.querySelector(".zoom-foto"), cerrarBtn = capa.querySelector(".zoom-cerrar");
@@ -297,6 +302,10 @@
       grande.onload = function () { if (abierto && origen === boton) img.src = grande.src; };
       grande.src = "img/platos/" + p.id + "-1200.webp" + V;
       img.alt = tr(p.alt) || tr(p.nombre);
+      var dm = dims(p), mz = img.parentNode;
+      img.width = dm[0]; img.height = dm[1];
+      mz.style.setProperty("--r", (dm[0] / dm[1]).toFixed(4));
+      mz.classList.toggle("transparente", !!p.transparente);
       cerrarBtn.setAttribute("aria-label", X("cerrarFoto"));
       capa.setAttribute("aria-label", X("fotoDe", tr(p.nombre)));
       capa.querySelector(".zoom-nombre").textContent = tr(p.nombre);
@@ -401,12 +410,12 @@
       return '<li title="' + esc(a.nombre) + '">' + I.alergeno(id) + "<span>" + esc(a.nombre) + "</span></li>";
     }).join("") + "</ul>";
   }
-  // Ficha con foto nueva (webp): foto en arco; nombre y precio en la misma línea, como en la tarjeta de texto.
+  // Ficha con foto nueva (webp): foto completa; nombre y precio en la misma línea, como en la tarjeta de texto.
   function ficha(p, i) {
     return '<article class="ficha" id="' + esc(p.id) + '">' +
       // La foto es un botón: al tocarla (o la ficha) se abre en grande (zoom(), abajo).
       '<figure class="ficha-foto"><button class="foto-boton" type="button" data-zoom="' + esc(p.id) + '" aria-label="' + esc(X("verFoto", tr(p.nombre))) + '">' +
-      enArco(fotoPlato(p, tr(p.alt) || tr(p.nombre), { sizes: SIZES_FICHA, marcador: tr(p.nombre) })) + "</button></figure>" +
+      enMarco(fotoPlato(p, tr(p.alt) || tr(p.nombre), { sizes: SIZES_FICHA, marcador: tr(p.nombre) }), p) + "</button></figure>" +
       cabezaFicha(p, i) + '<div class="ficha-cuerpo">' + opciones(p) + cuerpoFicha(p) + "</div></article>";
   }
   // Plato aún sin foto de la sesión: tarjeta solo de texto, con el precio junto al nombre (nunca un hueco de foto).
@@ -465,8 +474,8 @@
     var botones = C.secciones.map(function (s, i) {
       var p = platoConFoto(s.platos), n = s.platos.length;
       return '<li><a class="boton-seccion" href="' + s.pagina + '">' +
-        (p ? '<span class="boton-seccion-foto">' + enArco(fotoPlato(p, "", { marcador: tr(p.nombre), sizes: SIZES_BOTON })) + "</span>"
-           : '<span class="boton-seccion-foto sin-foto" aria-hidden="true">' + I.arco() + "<span>" + num(i) + "</span></span>") +
+        (p ? '<span class="boton-seccion-foto">' + enMarco(fotoPlato(p, "", { marcador: tr(p.nombre), sizes: SIZES_BOTON }), p) + "</span>"
+           : '<span class="boton-seccion-foto sin-foto" aria-hidden="true">' + "<span>" + num(i) + "</span></span>") +
         '<span class="boton-seccion-texto"><span class="boton-seccion-num" aria-hidden="true">' + num(i) + "</span>" +
         '<span class="boton-seccion-titulo">' + titulo(s) + "</span>" +
         '<span class="boton-seccion-cuenta">' + n + " " + X(s.id === "bebidas" ? (n === 1 ? "bebida" : "bebidas") : (n === 1 ? "plato" : "platos")) + "</span></span>" +
@@ -481,7 +490,7 @@
           '<a class="boton boton-claro" href="alergenos.html">' + esc(X("navAlergenos")) + "</a>" +
         "</div></div>" +
         (portada ? '<div class="hero-foto">' +
-          enArco(fotoPlato(portada, tr(portada.alt) || tr(portada.nombre), { marcador: "", ansioso: true, sizes: "(min-width: 960px) 44rem, 100vw" })) +
+          enMarco(fotoPlato(portada, tr(portada.alt) || tr(portada.nombre), { marcador: "", ansioso: true, sizes: "(min-width: 960px) 44rem, 100vw" }), portada) +
         "</div>" : "") +
       "</section>" +
       '<section class="indice" aria-labelledby="indice-titulo"><h2 id="indice-titulo" class="indice-titulo">' + X("nuestraCartaH") + "</h2>" +

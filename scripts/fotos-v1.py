@@ -147,11 +147,13 @@ OBJ_ALTO_BEBIDA = 0.86   # bebidas: más aire arriba para que la pajita no toque
 BASE_BEBIDA, MARGEN_ARRIBA_BEBIDA, MARGEN_ABAJO_BEBIDA = 0.88, 0.07, 0.015
 
 
-# Arco morisco de las fichas (ARCO_D de js/iconos.js, caja 125 × 100 = la foto 5:4): el producto debe quedar dentro.
+# LEGADO (2026-12-11: la web ya no usa arcos; solo para regenerar las bebidas con alfa). Antes: arco morisco de las fichas ( caja 125 × 100 = la foto 5:4): el producto debe quedar dentro.
+ARCO_D = "M2 100L2 58C2 53 0 49 0 40C0 14 14 6 46 4.5C55 4 59.5 2.5 62.5 0C65.5 2.5 70 4 79 4.5C111 6 125 14 125 40C125 49 123 53 123 58L123 100"
+
+
 def _arco_poligono():
     import re
-    txt = (RAIZ / "js" / "iconos.js").read_text()
-    d = re.search(r'var ARCO_D = "([^"]+)"', txt).group(1)
+    d = ARCO_D
     toks = re.findall(r"[MLC]|-?[\d.]+", d)
     pts, i, cmd, cur = [], 0, None, (0.0, 0.0)
     while i < len(toks):

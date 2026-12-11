@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Sin arcos (2026-12-11, rama `sin-arcos`):** la clienta no quiere arcos ni fotos recortadas. Todas las fotos, completas y con esquinas redondeadas (15 px); WebP regenerados desde las aprobadas (`npm run fotos-completas`). **Propuesta pendiente (filas de ordenador):** donde en una misma fila hay fotos de proporción muy distinta (Tostadas: pan 2:1 junto a Tostada francesa 1,25:1; Dulces: Magdalenas cuadrada junto a Roll 3:4) la foto más baja queda centrada con franjas de tarjeta vacías arriba y abajo (hasta ~70 px), con los textos alineados. Opciones sin recortar comida: (A) dejarlo así; (B) foto pegada arriba y el hueco debajo; (C) caja de foto de altura fija con la foto entera «contenida» sobre crema suave (como las bebidas), todas iguales. Recomendado: C. Esperando respuesta de Adam.
+
 **Pantalla de carga más lenta (2026-12-11, rama `entrada-lenta`):** ~2,8 s; sale siempre al cargar/recargar la portada y no al volver desde otra sección con enlaces internos (la regla «solo la primera vez por visita» se quitó). Probada en Chromium y WebKit a 390.
 
 **Fotos nuevas de Tostadas y Ftor (2026-12-11, rama `fotos-tostadas`):** Ftor ← `aprobadas/ftor-nueva-2.jpg` (sin girar); Atún ← `tostada-atun.jpg`; Tostada francesa ← `tostada-francesa-nueva.jpg`; Tomate y huevo ← `tostada-huevo.jpg`; Salmón y aguacate ← `tostada-salmon.jpg`. Chocolate y plátano sigue sin foto. Descripciones sin tocar. **Confirmar con la clienta (la descripción no coincide con la foto):**

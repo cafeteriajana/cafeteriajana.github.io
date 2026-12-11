@@ -21,6 +21,8 @@
  *   muestra "Consulta los alérgenos al personal" (nunca alérgenos estimados).
  * - webp: true → foto nueva img/platos/<id>-600.webp y <id>-1200.webp (npm run procesar-fotos).
  *   alt: descripción de la foto (obligatorio con webp, en los tres idiomas).
+ * - transparente: true → foto con fondo transparente (bebidas): se pone sobre un rectángulo crema redondeado.
+ * - Las fotos se muestran COMPLETAS (sin recorte, esquinas redondeadas): npm run fotos-completas las genera y escribe data/fotos.js.
  * - Sección con bloques (Bebidas): bloques: [{ id, titulo, cursiva, nota }] y cada plato
  *   lleva bloque: "<id>"; la web los pinta en ese orden, con su título y su nota al final.
  * - pendiente: true  → precio orientativo; al cliente se le muestra igual,
@@ -38,7 +40,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-11g"
+    fotos: "2026-12-11h"
   },
 
   local: {
@@ -422,7 +424,7 @@ window.CARTA = {
           id: "te-marroqui", nombre: t("Te marroquí", "Té marroquí", "Moroccan tea"), precio: 2.50, bloque: "calientes",
           descripcion: t("Te verd amb menta fresca, servit en tetera.", "Té verde con hierbabuena fresca, servido en tetera.", "Green tea with fresh mint, served in a teapot."),
           alergenos: [], alergenosPendientes: true,
-          webp: true,
+          webp: true, transparente: true,
           alt: t("Tetera plateada de te marroquí i got de te amb menta sobre un tapet brodat i una safata plateada",
                  "Tetera plateada de té marroquí y vaso de té con hierbabuena sobre un tapete bordado y una bandeja plateada",
                  "Silver Moroccan tea teapot and a glass of mint tea on an embroidered cloth and a silver tray")
@@ -431,7 +433,7 @@ window.CARTA = {
           id: "batidos-cremosos", nombre: t("Batut cremós", "Batido cremoso", "Creamy shake"), precio: 5.50, pendiente: true, bloque: "calientes",
           opciones: ["Frappé", "Matcha", t("Cúrcuma", "Cúrcuma", "Turmeric")],
           alergenos: [], alergenosPendientes: true,
-          webp: true,
+          webp: true, transparente: true,
           alt: t("Tres batuts cremosos en gots ondulats: frappé de cafè, matcha i cúrcuma",
                  "Tres batidos cremosos en vasos ondulados: frappé de café, matcha y cúrcuma",
                  "Three creamy shakes in ribbed glasses: coffee frappé, matcha and turmeric")
@@ -459,7 +461,7 @@ window.CARTA = {
         {
           id: "zumo-naranja", nombre: t("Suc de taronja", "Zumo de naranja", "Orange juice"), precio: 4.80, bloque: "naturales",
           alergenos: [], alergenosPendientes: true,
-          webp: true,
+          webp: true, transparente: true,
           alt: t("Suc de taronja natural en copa alta amb escalmot, una rodanxa de taronja a la vora i un grill al peu",
                  "Zumo de naranja natural en copa alta con pajita, una rodaja de naranja en el borde y un gajo al pie",
                  "Fresh orange juice in a tall glass with a straw, an orange slice on the rim and a wedge at the base")
@@ -483,7 +485,7 @@ window.CARTA = {
           id: "dragon-rojo", nombre: t("Drac vermell", "Dragón rojo", "Red dragon"), precio: 6.25, bloque: "especiales",
           descripcion: t("Pitaia, mango, pinya i taronja.", "Pitaya, mango, piña y naranja.", "Pitaya, mango, pineapple and orange."),
           alergenos: [], alergenosPendientes: true,
-          webp: true,
+          webp: true, transparente: true,
           alt: t("Batut Drac vermell de pitaia, de color fúcsia, en copa alta amb escalmot i fruits vermells amb menta al peu",
                  "Batido Dragón rojo de pitaya, de color fucsia, en copa alta con pajita y frutos rojos con hierbabuena al pie",
                  "Red dragon pitaya shake, fuchsia in colour, in a tall glass with a straw and red berries with mint at the base")
@@ -494,7 +496,7 @@ window.CARTA = {
                          "Aguacate y frutos secos con toppings de Kit Kat, Oreo, Kinder Bueno y fruta fresca.",
                          "Avocado and nuts with Kit Kat, Oreo, Kinder Bueno and fresh fruit toppings."),
           alergenos: [], alergenosPendientes: true,
-          webp: true,
+          webp: true, transparente: true,
           alt: t("Zah zah en gerra de vidre amb fils de xocolata, nata, maduixa, mango, plàtan, fruits secs i una barreta de xocolata",
                  "Zah zah en jarra de cristal con hilos de chocolate, nata, fresa, mango, plátano, frutos secos y una barrita de chocolate",
                  "Zah zah in a glass jar with chocolate drizzle, cream, strawberry, mango, banana, nuts and a chocolate bar")
@@ -516,7 +518,7 @@ window.CARTA = {
         {
           id: "batido-proteinas-chocolate", nombre: t("Batut de proteïnes de xocolata", "Batido de proteínas de chocolate", "Chocolate protein shake"), precio: 6.80, bloque: "especiales",
           alergenos: [], alergenosPendientes: true,
-          webp: true,
+          webp: true, transparente: true,
           alt: t("Batut de proteïnes de xocolata en copa alta amb escalmot i onces de xocolata al peu",
                  "Batido de proteínas de chocolate en copa alta con pajita y onzas de chocolate al pie",
                  "Chocolate protein shake in a tall glass with a straw and chocolate squares at the base")
