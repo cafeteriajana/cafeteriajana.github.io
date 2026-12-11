@@ -25,7 +25,7 @@
  */
 window.CARTA = {
   config: {
-    url: "https://cafeteriajana.github.io/",
+    url: "https://janacafeteria.com/",
     moneda: "€",
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
     fotos: "2026-12-11d"
@@ -234,7 +234,7 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "Pancakes-pistacho", nombre: "Pancakes de pistacho", precio: 4.90,
+          id: "tortitas-pistacho", nombre: "Pancakes de pistacho", precio: 4.90,
           descripcion: "Pancakes con crema de pistacho y pistacho picado.",
           opciones: ["Nutella", "Pistacho"],
           alergenos: [], alergenosPendientes: true,
