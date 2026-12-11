@@ -38,7 +38,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-11f"
+    fotos: "2026-12-11g"
   },
 
   local: {
@@ -143,7 +143,11 @@ window.CARTA = {
           bebida: t("cafè o te de la casa", "café o té de la casa", "coffee or house tea"),
           opcionesTitulo: t("Inclou beguda:", "Incluye bebida:", "Drink included:"),
           opciones: [t("Cafè", "Café", "Coffee"), t("Te de la casa", "Té de la casa", "House tea")],
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Ftor vist des de dalt: dos ous en una paella de ferro negra sobre una safata negra, amb pa de sèsam, olives i oli d'oliva",
+                 "Ftor visto desde arriba: dos huevos en una sartén de hierro negra sobre una bandeja negra, con pan de sésamo, aceitunas y aceite de oliva",
+                 "Ftor seen from above: two eggs in a black cast-iron pan on a black tray, with sesame bread, olives and olive oil")
         },
         {
           id: "desayuno-beldi", nombre: "Beldi", precio: 9.95,
@@ -182,7 +186,7 @@ window.CARTA = {
       intro: t("Les torrades del nostre Brunch Jana, també soltes, i la torrada francesa.",
                "Las tostadas de nuestro Brunch Jana, también sueltas, y la tostada francesa.",
                "The toasts from our Brunch Jana, also available on their own, and the French toast."),
-      // Sin fotos desde 2026-12-11 (clienta): tarjetas de texto hasta que lleguen las nuevas.
+      // Fotos nuevas de la clienta (2026-12-11) en 4 tostadas; chocolate y plátano sigue sin foto (tarjeta de texto).
       platos: [
         {
           id: "tostada-chocolate-platano", nombre: t("Xocolata i plàtan", "Chocolate y plátano", "Chocolate and banana"), precio: 4.50, pendiente: true,
@@ -192,24 +196,40 @@ window.CARTA = {
         {
           id: "tostada-tomate-huevo", nombre: t("Tomàquet i ou", "Tomate y huevo", "Tomato and egg"), precio: 6.95,
           descripcion: t("Tomàquet, fulles verdes i ou a la planxa.", "Tomate, hojas verdes y huevo a la plancha.", "Tomato, salad leaves and griddled egg."),
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Torrada de pa rústic amb formatge, alvocat i dos ous a la planxa sobre una taula de fusta",
+                 "Tostada de pan rústico con queso, aguacate y dos huevos a la plancha sobre una tabla de madera",
+                 "Rustic bread toast with cheese, avocado and two griddled eggs on a wooden board")
         },
         {
           id: "tostada-salmon-aguacate", nombre: t("Salmó i alvocat", "Salmón y aguacate", "Salmon and avocado"), precio: 6.95,
           descripcion: t("Alvocat, salmó fumat i llavors de rosella.", "Aguacate, salmón ahumado y semillas de amapola.", "Avocado, smoked salmon and poppy seeds."),
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Torrada amb formatge cremós, alvocat i salmó fumat sobre una taula de fusta",
+                 "Tostada con queso crema, aguacate y salmón ahumado sobre una tabla de madera",
+                 "Toast with cream cheese, avocado and smoked salmon on a wooden board")
         },
         {
           id: "tostada-atun", nombre: t("Tonyina", "Atún", "Tuna"), precio: 6.95,
           descripcion: t("Tonyina, tomàquet cherry i brots verds.", "Atún, tomate cherry y brotes verdes.", "Tuna, cherry tomatoes and green shoots."),
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Torrada amb tonyina, alvocat, rúcula i olives negres en una safata de fusta ovalada",
+                 "Tostada con atún, aguacate, rúcula y aceitunas negras en una bandeja de madera ovalada",
+                 "Toast with tuna, avocado, rocket and black olives on an oval wooden tray")
         },
         {
           id: "tostada-francesa", nombre: t("Torrada francesa", "Tostada francesa", "French toast"), precio: 6.95,
           descripcion: t("Dues torrades de brioix daurat amb plàtan, fruits vermells, mel i festuc.",
                          "Dos tostadas de brioche dorado con plátano, frutos rojos, miel y pistacho.",
                          "Two slices of golden brioche toast with banana, red berries, honey and pistachio."),
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Dues torrades franceses amb plàtan, maduixes, sucre llustre i un bol de nata en un plat negre",
+                 "Dos tostadas francesas con plátano, fresas, azúcar glas y un cuenco de nata en un plato negro",
+                 "Two slices of French toast with banana, strawberries, icing sugar and a bowl of whipped cream on a black plate")
         }
       ]
     },

@@ -67,6 +67,13 @@ DECISIONES = {
     #     "ftor": {"foto": "aprobadas/ftor-nueva.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet",
     #              "comida": [0.05, 0.09, 0.87, 0.80],
     #              "alt": "Ftor visto desde arriba: dos huevos en sartén de hierro sobre una bandeja negra, con pan, aceitunas y aceite de oliva"},
+    # 2026-12-11 (clienta): fotos nuevas ya retocadas (aprobadas/): Ftor (ftor-nueva-2.jpg, ya bien orientada: sin giro) y
+    # tres tostadas + tostada francesa. Tostada de chocolate y plátano: sin foto aún.
+    "ftor": {"foto": "aprobadas/ftor-nueva-2.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.04, 0.20, 0.98, 0.91]},
+    "tostada-atun": {"foto": "aprobadas/tostada-atun.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.09, 0.10, 0.89, 0.82]},
+    "tostada-francesa": {"foto": "aprobadas/tostada-francesa-nueva.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.08, 0.13, 0.93, 0.72]},
+    "tostada-tomate-huevo": {"foto": "aprobadas/tostada-huevo.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.04, 0.06, 0.96, 0.86]},
+    "tostada-salmon-aguacate": {"foto": "aprobadas/tostada-salmon.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.05, 0.05, 0.96, 0.82]},
     # Brunch: el producto es el plato Y la tabla (zumo, yogur, aceitunas); la máscara solo coge el plato: caja a mano.
     # 2026-12-11 (clienta): foto nueva aprobadas/brunch-jana-nueva.jpg (janabrunchnueava.jpg): bandeja redonda vertical; girada 90° para que quepa apaisada.
     "brunch-jana": {"foto": "aprobadas/brunch-jana-nueva.jpg", "comida": [0.0, 0.07, 1.0, 0.99], "aprobada": True, "giro": 90, "modelo": "birefnet"},
@@ -86,7 +93,7 @@ DECISIONES = {
     # por reflejo se probó (2026-12-11): con la veta en diagonal sale una espiga en la costura. Se deja tal cual.
     #     "desayuno-beldi": {"foto": "aprobadas/beldi.jpg", "comida": [0.09, 0.17, 0.98, 0.72], "aprobada": True, "modelo": "birefnet"},
     # Tostada tomate y huevo: sin foto hasta que Adam mande la nueva (2026-12-10).
-    # Tostadas SIN FOTO desde 2026-12-11 (clienta, hasta que lleguen las nuevas); entradas comentadas. Antes: capturas del móvil (aprobadas/<id>.png); <id>-foto.jpg es solo la foto, sin barras ni botones.
+    # (histórico) Tostadas sin foto desde 2026-12-11 (clienta, hasta que lleguen las nuevas); entradas comentadas. Antes: capturas del móvil (aprobadas/<id>.png); <id>-foto.jpg es solo la foto, sin barras ni botones.
     # "tostada-chocolate-platano": {"foto": "aprobadas/tostada-chocolate-platano-foto.jpg", "comida": [0.09, 0.14, 0.86, 0.82], "aprobada": True, "modelo": "birefnet", "alejar": 0.08},
     # "tostada-salmon-aguacate": {"foto": "aprobadas/tostada-salmon-aguacate-foto.jpg", "comida": [0.09, 0.12, 0.90, 0.88], "aprobada": True, "modelo": "birefnet"},
     # "tostada-atun": {"foto": "aprobadas/tostada-atun-foto.jpg", "comida": [0.04, 0.14, 0.93, 0.82], "aprobada": True, "modelo": "birefnet"},

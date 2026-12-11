@@ -1,6 +1,12 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Fotos nuevas de Tostadas y Ftor (2026-12-11, rama `fotos-tostadas`):** Ftor ← `aprobadas/ftor-nueva-2.jpg` (sin girar); Atún ← `tostada-atun.jpg`; Tostada francesa ← `tostada-francesa-nueva.jpg`; Tomate y huevo ← `tostada-huevo.jpg`; Salmón y aguacate ← `tostada-salmon.jpg`. Chocolate y plátano sigue sin foto. Descripciones sin tocar. **Confirmar con la clienta (la descripción no coincide con la foto):**
+- Atún: la foto lleva aguacate y aceitunas negras, no tomate cherry.
+- Tostada francesa: la foto lleva fresas, azúcar glas y nata; no se ve pistacho ni miel.
+- Tomate y huevo: la foto lleva queso, aguacate y dos huevos; no se ve tomate ni hojas.
+- Las fotos de tostada son 2:1 y el arco es 5:4: en Atún, Tomate y huevo y Salmón los extremos del pan quedan cortados (la foto no da para más; no se inventa mesa).
+
 **Correcciones de la clienta (2026-12-11, rama `correcciones-clienta`, juntada en `main`; push lo hace Adam):**
 - Idiomas hechos (CA por defecto, ES, EN). Estructura: (1) `data/carta.js`: todo texto traducible es `t("ca","es","en")` junto al producto; una cadena normal = igual en los tres (nombres marroquíes: Ftor, Beldi, Msemen, Harcha, Zah zah, Pastela, Brewat). (2) `data/textos.js`: interfaz (`TEXTOS.ca/es/en`, mismas claves; `check.sh` lo comprueba). (3) `app.js`: `tr()` y `X()`, idioma en `localStorage["jana-idioma"]` (try/catch), `<html lang>`, título y descripción por idioma; selector «CA · ES · EN» en la cabecera (dentro de `.cabecera-marca`); cambiar de idioma repinta sin recargar ni animar. (4) Precios sin cambios; `variantes` para un producto con varios tipos (Magdalenas). (5) `capturas.mjs --idioma xx --paginas a,b`.
 - Hecho: Beldi + Embutido; Brunch con `aprobadas/brunch-jana-nueva.jpg` (de `janabrunchnueava.jpg`, girada 90°); Tostadas sin fotos (tarjetas de texto; **pendiente: fotos nuevas de la clienta**; entradas de `fotos-v1.py` comentadas); «Especialidades de la casa» (panes) con relleno a elegir como etiquetas; «Salados» («Bocadillos, bikinis y salados.»); «Dulces» con Magdalenas únicas (Normal 1,65 € · Integral 1,95 €, foto de las integrales); Cheesecake con aviso de disponibilidad; Bebidas sin Agua grande ni Violeta; títulos de portada y menú iguales.
