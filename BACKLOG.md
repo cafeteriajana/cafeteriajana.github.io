@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Filas alineadas y vasos (2026-12-11, rama `zoom-animaciones`, sin merge ni push):** tarjetas de una fila con la misma altura, alérgenos abajo y nombre/precio alineados (subgrid), en Desayunos, Tostadas, Salados (texto), Dulces y Bebidas (calientes y especiales) a 1280 y 1440 (390 = una columna). Bebidas: vaso centrado (sin adornos) y base de todos los vasos al 88 % del alto (`vaso` en `fotos-v1.py`). Batido cremoso y Té quedan más abajo en el arco (aire arriba) por alinear la base.
+
 **Rama `zoom-animaciones` (2026-12-11): sin merge ni push hasta el OK de Adam.**
 - Foto ampliada al tocar la foto o la ficha (JS propio en `zoom()`): foto de 1200 px, nombre y precio; cierra tocando fuera, con la X, con Esc y deslizando hacia abajo; foco a la X y vuelta a la ficha; scroll de fondo bloqueado; escala desde la ficha (280 ms al abrir, 200 ms al cerrar). Fichas sin foto: nada.
 - Entradas: títulos fundido + 12 px (450 ms); índice de secciones y fichas escalonados 50 ms, solo la primera vez. Curvas de `emil-design-eng`. Todo apagado con `prefers-reduced-motion`.

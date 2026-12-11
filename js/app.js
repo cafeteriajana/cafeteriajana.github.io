@@ -337,14 +337,17 @@
       // La foto es un botón: al tocarla (o la ficha) se abre en grande (zoom(), abajo).
       '<figure class="ficha-foto"><button class="foto-boton" type="button" data-zoom="' + esc(p.id) + '" aria-label="Ver foto de ' + esc(p.nombre) + '">' +
       fotoPlato(p, p.alt || p.nombre, { sizes: SIZES_FICHA, marcador: p.nombre }) + "</button></figure>" +
-      '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" + tituloPrecio(p) +
-      opciones(p) + cuerpoFicha(p) + "</div></article>";
+      cabezaFicha(p, i) + '<div class="ficha-cuerpo">' + opciones(p) + cuerpoFicha(p) + "</div></article>";
   }
   // Plato aún sin foto de la sesión: tarjeta solo de texto, con el precio junto al nombre (nunca un hueco de foto).
   function fichaTexto(p, i) {
     return '<article class="ficha ficha-texto" id="' + esc(p.id) + '">' +
-      '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" + tituloPrecio(p) +
-      opciones(p) + cuerpoFicha(p) + "</div></article>";
+      cabezaFicha(p, i) + '<div class="ficha-cuerpo">' + opciones(p) + cuerpoFicha(p) + "</div></article>";
+  }
+  // Número + nombre y precio. Va aparte del cuerpo: en filas de fichas (desde 600 px) la cabeza de todas las tarjetas de
+  // una fila tiene la misma altura (subgrid), así un nombre en dos líneas no descuadra el texto de las demás.
+  function cabezaFicha(p, i) {
+    return '<div class="ficha-cabeza"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" + tituloPrecio(p) + "</div>";
   }
   // Nombre y precio en la misma línea (precio en texto, sin sello), igual en todas las fichas.
   function tituloPrecio(p) {

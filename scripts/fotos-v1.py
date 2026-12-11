@@ -88,10 +88,10 @@ DECISIONES = {
     # (IMG_9103-<copa>-zona.png) deja fuera de la máscara lo que asoma de las copas de al lado.
     # Cada copa conserva el adorno de la mesa que tapa parte de su pie (frutos rojos, gajo de naranja, chocolate):
     # quitarlo dejaría el pie con un agujero y no se inventa.
-    "dragon-rojo": {"foto": "retocadas/recortes/IMG_9103-dragon.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet", "zona": "retocadas/recortes/IMG_9103-dragon-zona.png"},
-    "zumo-naranja": {"foto": "retocadas/recortes/IMG_9103-naranja.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet", "zona": "retocadas/recortes/IMG_9103-naranja-zona.png"},
-    "batido-proteinas-chocolate": {"foto": "retocadas/recortes/IMG_9103-chocolate.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet", "zona": "retocadas/recortes/IMG_9103-chocolate-zona.png"},
-    "zah-zah": {"foto": "retocadas/IMG_9102.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
+    "dragon-rojo": {"foto": "retocadas/recortes/IMG_9103-dragon.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet", "zona": "retocadas/recortes/IMG_9103-dragon-zona.png", "vaso": [0.580, 0.878]},
+    "zumo-naranja": {"foto": "retocadas/recortes/IMG_9103-naranja.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet", "zona": "retocadas/recortes/IMG_9103-naranja-zona.png", "vaso": [0.468, 0.903]},
+    "batido-proteinas-chocolate": {"foto": "retocadas/recortes/IMG_9103-chocolate.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet", "zona": "retocadas/recortes/IMG_9103-chocolate-zona.png", "vaso": [0.464, 0.914]},
+    "zah-zah": {"foto": "retocadas/IMG_9102.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet", "vaso": [0.528, None]},
     # Junto al té (no es portada de sección): basta con que quepa en la ficha (ancho 0,87), así sale más grande.
     "batidos-cremosos": {"foto": "retocadas/IMG_9098.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet",
                          "ancho": ANCHO_FICHA},
@@ -104,6 +104,14 @@ OCUPACION = 0.587          # medida en ftor-desayuno-marroqui_cenital_2.jpg (ent
 ASPECTO = 0.8
 OBJ_ANCHO, OBJ_ALTO = 0.85, 0.94
 OBJ_ALTO_BEBIDA = 0.86   # bebidas: más aire arriba para que la pajita no toque la curva del arco
+# Bebidas (2026-12-11): se centra el VASO, no el vaso + los adornos de la mesa (frutos rojos, gajo de naranja, chocolate),
+# y la base del vaso queda a la misma altura en todas: BASE_BEBIDA del alto de la foto 5:4. "vaso": [x, base] en fracción
+# de la foto (tras el giro): x = eje del vaso (centro del cuerpo, filas 40-70 % de su alto, sin pajita ni adornos);
+# base = punto más bajo del pie del vaso (medido por columnas a los lados del adorno). None o sin "vaso": centro y
+# borde de abajo de la caja de la máscara (té, batidos cremosos: no hay adornos sueltos). Medido con la máscara de
+# preparar(); si cambia la foto o el recorte, volver a medir. Margen: 7 % arriba (pajita lejos de la curva del arco),
+# 1,5 % abajo (adornos que bajan del pie) y el ancho OBJ_ANCHO a cada lado del eje.
+BASE_BEBIDA, MARGEN_ARRIBA_BEBIDA, MARGEN_ABAJO_BEBIDA = 0.88, 0.07, 0.015
 
 
 def mascara(d, img):
@@ -295,13 +303,22 @@ def main():
         alto_obj = OBJ_ALTO_BEBIDA if d.get("estilo") == "blanco" else OBJ_ALTO
         cw = max(pw / OBJ_ANCHO, ph / (alto_obj * ASPECTO)) * (1 + d.get("alejar", 0))
         if bebida:   # fondo blanco: el lienzo puede ser mayor que la foto (el fondo se sustituye)
-            lado = int(np.ceil(cw))
-            lz, mz = recorte(img, m, b, lado)
-            cuadro = estilo_blanco(lz, mz, d.get("cenital"), d.get("pie", False), not d.get("aprobada"))
+            v = d.get("vaso") or [None, None]
+            ex = v[0] * img.width if v[0] is not None else (x0 + x1) / 2      # eje del vaso
+            base = v[1] * img.height if v[1] is not None else y1               # base del vaso
+            # alto de la foto 5:4: que quepan la pajita arriba, los adornos abajo y lo más ancho a cada lado del eje
+            alto = max((base - y0) / (BASE_BEBIDA - MARGEN_ARRIBA_BEBIDA),
+                       max(0, y1 - base) / (1 - BASE_BEBIDA - MARGEN_ABAJO_BEBIDA),
+                       2 * max(ex - x0, x1 - ex) / OBJ_ANCHO * ASPECTO) * (1 + d.get("alejar", 0))
+            lado = int(np.ceil(alto / ASPECTO))
             alto = round(lado * ASPECTO)
+            cy = base - (BASE_BEBIDA - 0.5) * alto                           # centro del encuadre
+            lz, mz = recorte(img, m, (ex, cy, ex, cy), lado)
+            cuadro = estilo_blanco(lz, mz, d.get("cenital"), d.get("pie", False), not d.get("aprobada"))
             final = cuadro.crop((0, (lado - alto) // 2, lado, (lado - alto) // 2 + alto))
             X, Y, cw, ch = 0, 0, lado, alto
-            rel = [0.5 - pw / 2 / lado, 0.5 - ph / 2 / alto, 0.5 + pw / 2 / lado, 0.5 + ph / 2 / alto]
+            fx, fy = round(ex) - lado / 2, round(cy) - alto / 2   # esquina del encuadre en la foto
+            rel = [(x0 - fx) / lado, (y0 - fy) / alto, (x1 - fx) / lado, (y1 - fy) / alto]
         else:        # plato: la foto ORIGINAL con su fondo real; solo encuadre (nunca fondo inventado)
             maximo = min(img.width, img.height / ASPECTO)
             if cw > maximo:
