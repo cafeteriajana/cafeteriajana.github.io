@@ -33,7 +33,7 @@ window.CARTA = {
 
   local: {
     nombre: "Jana",
-    lema: "Desayunos y brunch marroquí",
+    lema: "Café, brunch i molt més",
     historia: {
       texto: "Jana es una cafetería de desayunos y brunch marroquí: msemen, harcha, baghrir y té con hierbabuena para empezar el día. Muy pronto os contaremos nuestra historia.",
       pendiente: true
