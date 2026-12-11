@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Pantalla de carga más lenta (2026-12-11, rama `entrada-lenta`):** ~2,8 s; sale siempre al cargar/recargar la portada y no al volver desde otra sección con enlaces internos (la regla «solo la primera vez por visita» se quitó). Probada en Chromium y WebKit a 390.
+
 **Fotos nuevas de Tostadas y Ftor (2026-12-11, rama `fotos-tostadas`):** Ftor ← `aprobadas/ftor-nueva-2.jpg` (sin girar); Atún ← `tostada-atun.jpg`; Tostada francesa ← `tostada-francesa-nueva.jpg`; Tomate y huevo ← `tostada-huevo.jpg`; Salmón y aguacate ← `tostada-salmon.jpg`. Chocolate y plátano sigue sin foto. Descripciones sin tocar. **Confirmar con la clienta (la descripción no coincide con la foto):**
 - Atún: la foto lleva aguacate y aceitunas negras, no tomate cherry.
 - Tostada francesa: la foto lleva fresas, azúcar glas y nata; no se ve pistacho ni miel.

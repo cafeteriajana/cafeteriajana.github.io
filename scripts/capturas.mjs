@@ -49,8 +49,8 @@ for (const vista of VISTAS) {
   const ctx = await navegador.newContext({ viewport: vista, deviceScaleFactor: vista.width < 960 ? 2 : 1 });
   // Idioma de la carta (se guarda en localStorage "jana-idioma"); sin --idioma, el de por defecto (catalán).
   if (idioma) await ctx.addInitScript((l) => { try { localStorage.setItem("jana-idioma", l); } catch (e) {} }, idioma);
-  // La pantalla de carga solo sale la primera vez: las capturas no la quieren.
-  await ctx.addInitScript(() => { try { sessionStorage.setItem("jana-visto", "1"); } catch (e) {} });
+  // La pantalla de carga sale al cargar la portada: las capturas no la quieren.
+  await ctx.addInitScript(() => { try { sessionStorage.setItem("jana-sin-entrada", "1"); } catch (e) {} });
   for (const p of PAGINAS) {
     const page = await ctx.newPage();
     const errores = [];

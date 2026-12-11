@@ -4,8 +4,9 @@
 // Efecto: el logo negro sobre el crema de la carta, centrado; el crema es un rectángulo enorme con un AGUJERO exacto
 // en el hueco de una «a» del logo, y la cámara «entra» por ese hueco (zoom exponencial hacia la cámara) hasta que el
 // hueco llena la pantalla y se ve la carta. Es un vector (no una imagen escalada): los bordes salen nítidos a cualquier zoom.
-// Reglas: solo la primera vez de la visita (sessionStorage) y solo en la portada; tocar (o una tecla) la salta; sin
-// animación con prefers-reduced-motion o ahorro de datos; si algo falla, o a los 2,6 s, se quita sola (nunca atasca);
+// Reglas: solo en la portada y siempre al cargarla (también al recargar), no al volver a ella desde otra página de la carta;
+// tocar (o una tecla) la salta; sin animación con prefers-reduced-motion o ahorro de datos; si algo falla, o a los 4,2 s,
+// se quita sola (nunca atasca);
 // no bloquea la carga (el script es pequeño y la carta se pinta debajo mientras tanto).
 import fs from "node:fs";
 import path from "node:path";
@@ -71,8 +72,11 @@ export function bloqueEntrada() {
     if (!el) return;
     function quitar() { if (el.parentNode) el.parentNode.removeChild(el); }
     try {
-      if (sessionStorage.getItem("jana-visto")) return quitar();   // solo la primera vez de la visita
-      sessionStorage.setItem("jana-visto", "1");
+      // Sale siempre al cargar la portada (también al recargar), salvo al llegar desde otra página de la carta por un
+      // enlace interno (o atrás/adelante). «jana-sin-entrada» en sessionStorage la apaga (lo usan las capturas de prueba).
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], tipo = nav ? nav.type : "navigate";
+      var interno = document.referrer && document.referrer.indexOf(location.origin + "/") === 0;
+      if (sessionStorage.getItem("jana-sin-entrada") || tipo === "back_forward" || (tipo === "navigate" && interno)) return quitar();
       var c = navigator.connection;
       if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches || (c && c.saveData)) return quitar();
       var svg = el.firstChild, g = svg.firstChild, fin = false, raf = 0, t0 = 0;
@@ -82,7 +86,7 @@ export function bloqueEntrada() {
       var caja = svg.getBoundingClientRect(), ppu = caja.width / ${W};
       var px = caja.left + ax * ppu, py = caja.top + ay * ppu;
       var R = Math.sqrt(Math.pow(Math.max(px, innerWidth - px), 2) + Math.pow(Math.max(py, innerHeight - py), 2));
-      var S = Math.max(2, R * 1.05 / (r * ppu)), PAUSA = 380, ZOOM = 1120;   // 1,5 s en total
+      var S = Math.max(2, R * 1.05 / (r * ppu)), PAUSA = 1100, ZOOM = 1700;   // 2,8 s en total: logo quieto 1,1 s y zoom suave
       // cubic-bezier(0.77, 0, 0.175, 1) (--ease-in-out): arranca despacio, entra deprisa, frena al abrirse la carta
       function curva(x) {
         var lo = 0, hi = 1, t = x, i;
@@ -109,7 +113,7 @@ export function bloqueEntrada() {
       }
       el.addEventListener("pointerdown", saltar);
       addEventListener("keydown", saltar, { once: true });
-      setTimeout(function () { fin = true; quitar(); }, 2600);   // nunca se queda puesta
+      setTimeout(function () { fin = true; quitar(); }, 4200);   // nunca se queda puesta
       raf = requestAnimationFrame(paso);
     } catch (e) { quitar(); }
   })();
