@@ -1,6 +1,11 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Rama `zoom-animaciones` (2026-12-11): sin merge ni push hasta el OK de Adam.**
+- Foto ampliada al tocar la foto o la ficha (JS propio en `zoom()`): foto de 1200 px, nombre y precio; cierra tocando fuera, con la X, con Esc y deslizando hacia abajo; foco a la X y vuelta a la ficha; scroll de fondo bloqueado; escala desde la ficha (280 ms al abrir, 200 ms al cerrar). Fichas sin foto: nada.
+- Entradas: títulos fundido + 12 px (450 ms); índice de secciones y fichas escalonados 50 ms, solo la primera vez. Curvas de `emil-design-eng`. Todo apagado con `prefers-reduced-motion`.
+- Probado con Playwright a 390 y 1280 (Ftor, Brunch, Té, Roll; tocar fuera, X, Esc, deslizar): sin errores de consola, CLS 0, mismo scroll al cerrar. **Falta probarlo en un móvil de verdad** (deslizar para cerrar).
+
 **URL nueva (2026-12-11):** repo transferido a la organización `cafeteriajana` y renombrado `cafeteriajana.github.io`; la carta está en **`https://cafeteriajana.github.io/`** (raíz). `config.url`, QR (`img/qr.svg`), servidor local, capturas, medir-ocupacion, `package.json` y README al día. **Antes de imprimir los QR: comprobar que `https://cafeteriajana.github.io/` abre la carta tras el push** (Settings → Pages: rama `main`, carpeta `/`).
 
 **Jana Bowl (2026-12-11):** «Yogur con granola» pasa a llamarse «Jana Bowl»; foto sin girar (plátano a la derecha). En 5:4 no cabe todo: bowl entero, se corta un poco la parte de arriba del zumo y la punta del plátano.

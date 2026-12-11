@@ -148,6 +148,7 @@
       '<div class="contenido"><main id="contenido" tabindex="-1">' + contenido + "</main>" + pie() + "</div></div>";
     centrarPestana();
     animar();
+    zoom();
   }
   function centrarPestana() {
     var lista = app.querySelector(".nav-lista");
@@ -156,25 +157,165 @@
     var li = activa.parentNode;
     lista.scrollLeft = li.offsetLeft - (lista.clientWidth - li.offsetWidth) / 2;
   }
+  // Entradas (emil-design-eng: transform y opacity, --ease-out, solo la primera vez que entran en pantalla):
+  // - títulos (.titular, .bloque-titulo, .indice-titulo): fundido + 12 px, 450 ms;
+  // - fichas e índice de secciones: fundido + 10 px, escalonados 50 ms (máx. 4 pasos) entre los que entran a la vez.
+  // Si un scroll rápido salta elementos de un grupo, al mostrar uno se muestran también los anteriores.
+  // Con prefers-reduced-motion (o sin IntersectionObserver) no se anima nada.
   function animar() {
     var reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducir || !("IntersectionObserver" in window)) return;
     document.documentElement.classList.add("anima");
-    // Las fichas que entran a la vez se escalonan 70 ms (máx. 3 pasos) para que no salten en bloque.
-    // Si un scroll rápido salta fichas, al mostrar una se muestran también las anteriores.
-    var fichas = [].slice.call(app.querySelectorAll(".ficha"));
+    var titulos = [].slice.call(app.querySelectorAll(".titular, .bloque-titulo, .indice-titulo"));
+    var grupo = [].slice.call(app.querySelectorAll(".ficha, .secciones > li"));
+    titulos.forEach(function (t) { t.classList.add("aparece"); });
+    grupo.forEach(function (f) { f.classList.add("aparece"); });
     var io = new IntersectionObserver(function (entradas) {
       var n = 0;
       entradas.forEach(function (e) {
         if (!e.isIntersecting) return;
-        for (var k = fichas.indexOf(e.target); k >= 0 && !fichas[k].classList.contains("visible"); k--) {
-          fichas[k].style.setProperty("--retraso", Math.min(n++, 3) * 70 + "ms");
-          fichas[k].classList.add("visible");
-          io.unobserve(fichas[k]);
+        var k = grupo.indexOf(e.target);
+        if (k < 0) { e.target.classList.add("visible"); io.unobserve(e.target); return; }
+        for (; k >= 0 && !grupo[k].classList.contains("visible"); k--) {
+          grupo[k].style.setProperty("--retraso", Math.min(n++, 4) * 50 + "ms");
+          grupo[k].classList.add("visible");
+          io.unobserve(grupo[k]);
         }
       });
     }, { rootMargin: "0px 0px -5% 0px" });
-    fichas.forEach(function (f) { io.observe(f); });
+    titulos.concat(grupo).forEach(function (f) { io.observe(f); });
+  }
+
+  // Foto ampliada: al tocar la foto o la ficha de un plato con foto, la foto de 1200 px a pantalla completa
+  // sobre un velo oscuro, con nombre y precio. Se cierra tocando fuera, con la X, deslizando hacia abajo
+  // (móvil) o con Esc. Abre con escala desde la ficha (280 ms) y cierra hacia ella (200 ms); con Esc o con
+  // prefers-reduced-motion, sin animación. Bloquea el scroll de fondo; el foco va a la X y vuelve a la foto.
+  function zoom() {
+    if (!app.querySelector("[data-zoom]")) return;
+    var reducir = function () { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; };
+    var capa = document.createElement("div");
+    capa.className = "zoom";
+    capa.hidden = true;
+    capa.setAttribute("role", "dialog");
+    capa.setAttribute("aria-modal", "true");
+    capa.innerHTML = '<div class="zoom-velo"></div><button class="zoom-cerrar" type="button" aria-label="Cerrar foto">' + I.ui("cerrar") + "</button>" +
+      '<figure class="zoom-figura"><img class="zoom-foto" alt="" width="1200" height="960" decoding="async">' +
+      '<figcaption class="zoom-pie"><span class="zoom-nombre"></span><span class="zoom-precio"></span></figcaption></figure>';
+    // Solo está en el DOM mientras está abierto (sin <img> vacía en la página).
+    var velo = capa.querySelector(".zoom-velo"), figura = capa.querySelector(".zoom-figura"), img = capa.querySelector(".zoom-foto"), cerrarBtn = capa.querySelector(".zoom-cerrar");
+    var origen = null, abierto = false;
+    var CURVA = "cubic-bezier(0.23, 1, 0.32, 1)";   // = --ease-out
+
+    function plato(id) {
+      for (var s = 0; s < C.secciones.length; s++)
+        for (var k = 0; k < C.secciones[s].platos.length; k++) if (C.secciones[s].platos[k].id === id) return C.secciones[s].platos[k];
+    }
+    // Escala y desplazamiento que llevan la foto grande al sitio de la foto de la ficha (solo transform).
+    function desdeFicha() {
+      var a = origen && origen.querySelector("img"), b = img.getBoundingClientRect();
+      if (!a || !b.width) return null;
+      var r = a.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return null;   // la ficha no se ve: solo fundido
+      return "translate(" + (r.left + r.width / 2 - (b.left + b.width / 2)) + "px," + (r.top + r.height / 2 - (b.top + b.height / 2)) + "px) scale(" + (r.width / b.width) + ")";
+    }
+    function abrir(boton) {
+      var p = plato(boton.getAttribute("data-zoom"));
+      if (!p || abierto) return;
+      origen = boton; abierto = true;
+      var mini = boton.querySelector("img");
+      img.src = mini && mini.currentSrc ? mini.currentSrc : "img/platos/" + p.id + "-600.webp";   // la que ya está cargada
+      var grande = new Image();
+      grande.onload = function () { if (abierto && origen === boton) img.src = grande.src; };
+      grande.src = "img/platos/" + p.id + "-1200.webp";
+      img.alt = p.alt || p.nombre;
+      capa.setAttribute("aria-label", "Foto de " + p.nombre);
+      capa.querySelector(".zoom-nombre").textContent = p.nombre;
+      capa.querySelector(".zoom-precio").textContent = precio(p.precio);
+      var ancho = window.innerWidth - document.documentElement.clientWidth;   // sin salto al quitar la barra de scroll
+      document.documentElement.classList.add("sin-scroll");
+      if (ancho > 0) document.documentElement.style.paddingRight = ancho + "px";
+      document.body.appendChild(capa);
+      capa.hidden = false;
+      cerrarBtn.focus({ preventScroll: true });
+      if (reducir()) return;
+      var t = desdeFicha();
+      velo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });   // solo el fondo; la foto no se transparenta
+      cerrarBtn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+      figura.animate(t ? [{ transform: t }, { transform: "none" }] : [{ transform: "scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }],
+        { duration: 280, easing: CURVA });
+    }
+    function cerrar(animado) {
+      if (!abierto) return;
+      abierto = false;
+      var fin = function () {
+        capa.hidden = true;
+        figura.style.transform = ""; velo.style.opacity = "";
+        img.removeAttribute("src");
+        capa.remove();
+        document.documentElement.classList.remove("sin-scroll");
+        document.documentElement.style.paddingRight = "";
+        if (origen) origen.focus({ preventScroll: true });
+      };
+      if (!animado || reducir()) return fin();
+      var t = desdeFicha(), actual = getComputedStyle(figura).transform;
+      figura.animate([{ transform: actual === "none" ? "none" : actual, opacity: 1 }, t ? { transform: t, opacity: 1 } : { transform: "translateY(24px) scale(.96)", opacity: 0 }],
+        { duration: 200, easing: CURVA, fill: "forwards" });
+      capa.querySelector(".zoom-pie").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" });
+      cerrarBtn.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" });
+      velo.animate([{ opacity: getComputedStyle(velo).opacity }, { opacity: 0 }], { duration: 200, easing: "ease-out", fill: "forwards" })
+        .onfinish = function () { capa.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); }); fin(); };
+    }
+
+    // Tocar la foto o cualquier parte de la ficha (salvo enlaces o botones de dentro) abre la foto.
+    app.addEventListener("click", function (e) {
+      var boton = e.target.closest("[data-zoom]");
+      if (!boton) {
+        var f = e.target.closest(".ficha");
+        if (!f || e.target.closest("a, button") || String(window.getSelection && window.getSelection())) return;
+        boton = f.querySelector("[data-zoom]");
+      }
+      if (boton) abrir(boton);
+    });
+    cerrarBtn.addEventListener("click", function () { cerrar(true); });
+    capa.addEventListener("click", function (e) {
+      if (arrastre.movido) { arrastre.movido = false; return; }
+      if (!e.target.closest(".zoom-foto, .zoom-pie, .zoom-cerrar")) cerrar(true);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!abierto) return;
+      if (e.key === "Escape") { e.preventDefault(); cerrar(false); }   // teclado: sin animación
+      else if (e.key === "Tab") { e.preventDefault(); cerrarBtn.focus(); }   // el único control del diálogo
+    });
+
+    // Deslizar hacia abajo para cerrar (móvil): la foto sigue al dedo y el velo se aclara; se cierra si baja
+    // más de 90 px o con un gesto rápido (velocidad > 0,11 px/ms); si no, vuelve a su sitio.
+    var arrastre = { id: null, y: 0, t: 0, dy: 0, v: 0, movido: false };
+    capa.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" || arrastre.id !== null || e.target.closest(".zoom-cerrar")) return;
+      arrastre.id = e.pointerId; arrastre.y = e.clientY; arrastre.t = Date.now(); arrastre.dy = 0; arrastre.v = 0;
+      figura.getAnimations().forEach(function (a) { a.cancel(); });
+    });
+    capa.addEventListener("pointermove", function (e) {
+      if (e.pointerId !== arrastre.id) return;
+      var dy = e.clientY - arrastre.y, ahora = Date.now();
+      dy = dy > 0 ? dy : dy / 4;   // hacia arriba, con freno
+      arrastre.v = (dy - arrastre.dy) / Math.max(1, ahora - arrastre.t);   // velocidad del último tramo (px/ms)
+      arrastre.dy = dy; arrastre.t = ahora;
+      if (Math.abs(arrastre.dy) > 4) arrastre.movido = true;
+      figura.style.transform = "translateY(" + arrastre.dy + "px)";
+      velo.style.opacity = String(Math.max(0.35, 1 - Math.max(0, arrastre.dy) / 500));
+    });
+    function soltar(e) {
+      if (e.pointerId !== arrastre.id) return;
+      arrastre.id = null;
+      var v = Date.now() - arrastre.t > 100 ? 0 : arrastre.v;   // si el dedo se paró antes de soltar, no hay impulso
+      if (arrastre.dy > 90 || (arrastre.dy > 20 && v > 0.11)) return cerrar(true);
+      var desde = figura.style.transform;
+      figura.style.transform = ""; velo.style.opacity = "";
+      if (desde && !reducir()) figura.animate([{ transform: desde }, { transform: "none" }], { duration: 200, easing: CURVA });
+    }
+    capa.addEventListener("pointerup", soltar);
+    capa.addEventListener("pointercancel", soltar);
   }
 
   /* ---------- ficha de plato ---------- */
@@ -193,7 +334,9 @@
   // Ficha con foto nueva (webp): foto en arco; nombre y precio en la misma línea, como en la tarjeta de texto.
   function ficha(p, i) {
     return '<article class="ficha" id="' + esc(p.id) + '">' +
-      '<figure class="ficha-foto">' + fotoPlato(p, p.alt || p.nombre, { sizes: SIZES_FICHA, marcador: p.nombre }) + "</figure>" +
+      // La foto es un botón: al tocarla (o la ficha) se abre en grande (zoom(), abajo).
+      '<figure class="ficha-foto"><button class="foto-boton" type="button" data-zoom="' + esc(p.id) + '" aria-label="Ver foto de ' + esc(p.nombre) + '">' +
+      fotoPlato(p, p.alt || p.nombre, { sizes: SIZES_FICHA, marcador: p.nombre }) + "</button></figure>" +
       '<div class="ficha-cuerpo"><p class="ficha-num" aria-hidden="true">' + num(i) + "</p>" + tituloPrecio(p) +
       opciones(p) + cuerpoFicha(p) + "</div></article>";
   }

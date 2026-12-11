@@ -18,6 +18,8 @@
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* curvas de emil-design-eng */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --velo: rgba(22, 13, 7, 0.9);      /* fondo de la foto ampliada */
+  --sobre-velo: #fbf6ef;             /* texto sobre el velo (= papel) */
 
   --radio-arco: 50% 50% 0 0 / 38% 38% 0 0;
   --radio-ficha: 14px;
@@ -243,16 +245,52 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 }
 
 /* ---------- Movimiento (emil-design-eng) ----------
-   1. Entrada de fichas: fundido + 10 px, escalonado por JS (--retraso), solo con html.anima.
+   1. Entradas, solo la primera vez y solo con html.anima (JS, IntersectionObserver): títulos con fundido + 12 px
+      (450 ms); fichas e índice de secciones con fundido + 10 px (400 ms), escalonados 50 ms por JS (--retraso).
+   4. Foto ampliada (.zoom): escala desde la ficha al abrir (280 ms) y hacia ella al cerrar (200 ms), por JS (WAAPI).
    2. Cambio de página: View Transitions entre documentos; la barra lateral no se mueve.
    3. Al pulsar: escala 0,97 en 160 ms. Hover solo con ratón (hover: hover) and (pointer: fine).
    Con prefers-reduced-motion todo queda quieto y visible. */
-.anima .ficha {
+.anima .aparece {
   opacity: 0; transform: translateY(10px);
-  transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+  transition: opacity .4s var(--ease-out), transform .4s var(--ease-out);
   transition-delay: var(--retraso, 0ms);
 }
-.anima .ficha.visible { opacity: 1; transform: none; }
+.anima .titular.aparece, .anima .bloque-titulo.aparece, .anima .indice-titulo.aparece {
+  transform: translateY(12px); transition-duration: .45s;
+}
+.anima .aparece.visible { opacity: 1; transform: none; }
+
+/* Foto de la ficha: es un botón que abre la foto ampliada */
+.foto-boton { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  cursor: zoom-in; border-radius: var(--radio-arco); -webkit-tap-highlight-color: transparent; }
+.foto-boton .foto { display: block; }
+.foto-boton:focus-visible { outline: 2px solid var(--chocolate); outline-offset: 3px; }
+.ficha:has(.foto-boton) { cursor: zoom-in; }
+.ficha:has(.foto-boton) a, .ficha:has(.foto-boton) button:not(.foto-boton) { cursor: pointer; }
+
+/* Foto ampliada */
+html.sin-scroll { overflow: hidden; }
+.zoom { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  padding: max(3.5rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+  overscroll-behavior: contain; touch-action: none; cursor: zoom-out; }
+.zoom[hidden] { display: none; }
+.zoom-velo { position: absolute; inset: 0; background: var(--velo); }
+.zoom-figura, .zoom-cerrar { z-index: 1; }
+.zoom-figura { position: relative; }
+.zoom-figura { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .9rem;
+  width: min(100%, 1100px, calc((100dvh - 9rem) * 1.25)); will-change: transform; cursor: default; }
+.zoom-foto { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover;
+  border-radius: var(--radio-ficha); background: var(--chocolate); user-select: none; -webkit-user-drag: none; }
+.zoom-pie { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%; color: var(--sobre-velo); }
+.zoom-nombre { font-family: var(--f-titulo); font-size: clamp(1.4rem, 4.5vw, 2rem); line-height: 1.15; }
+.zoom-precio { flex: none; font-family: var(--f-precio); font-size: clamp(1.5rem, 4.5vw, 2rem); letter-spacing: .02em; }
+.zoom-cerrar { position: absolute; top: max(.75rem, env(safe-area-inset-top)); right: max(.75rem, env(safe-area-inset-right));
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--papel); color: var(--chocolate); cursor: pointer; transition: transform .16s var(--ease-out); }
+.zoom-cerrar .icono { width: 22px; height: 22px; }
+.zoom-cerrar:active { transform: scale(.94); }
+.zoom-cerrar:focus-visible { outline: 2px solid var(--sobre-velo); outline-offset: 3px; }
 
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: .14s ease-out both salir; }
@@ -286,7 +324,8 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .anima .ficha { opacity: 1; transform: none; transition: none; }
+  .anima .aparece { opacity: 1; transform: none; transition: none; }
+  .zoom-cerrar { transition: none; }
   @view-transition { navigation: none; }
   .boton, .boton-seccion, .destacado, .chip, .nav-lista a, .boton-borrar, .logo, .boton-seccion .foto { transition: none; }
   .boton:hover, .destacado:hover, .boton-seccion:hover, .boton-seccion:hover .foto,
@@ -557,7 +596,8 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 @media print {
   .cabecera, .skip, .pie, .qr-acciones, .filtro { display: none; }
   body { background: none; }
-  .anima .ficha { opacity: 1; transform: none; }
+  .anima .aparece { opacity: 1; transform: none; }
+  .zoom { display: none; }
   body[data-page="qr"] { margin: 0; }
   .qr-pagina { min-height: 0; padding: 0; display: block; }
   .qr-hoja { width: 105mm; height: 148mm; border: 0; }
