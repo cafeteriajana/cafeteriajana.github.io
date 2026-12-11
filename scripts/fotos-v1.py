@@ -66,7 +66,7 @@ DECISIONES = {
     "brunch-jana": {"foto": "aprobadas/brunch-jana.jpg", "aprobada": True, "modelo": "birefnet", "caja": [0.02, 0.03, 0.97, 0.99]},
     "yogur-granola": {"foto": "aprobadas/yogur-granola.jpg", "aprobada": True, "modelo": "birefnet", "caja": [0.0, 0.11, 1.0, 0.81]},   # JanaBowl.JPG
     # Mini Brunch: tabla con dos tostadas y aceitunas, zumo y la tetera de la bebida: toda la escena (caja a mano).
-    "mini-brunch-jana": {"foto": "aprobadas/mini-brunch-jana.jpg", "aprobada": True, "modelo": "birefnet", "caja": [0.0, 0.0, 1.0, 1.0]},
+    "mini-brunch-jana": {"foto": "aprobadas/mini-brunch-jana.jpg", "aprobada": True, "modelo": "birefnet", "caja": [0.0, 0.0, 1.0, 0.89]},
     "msemen": {"foto": "aprobadas/msemen.jpg", "aprobada": True, "modelo": "birefnet"},
     "bocadillo": {"foto": "aprobadas/bocadillo.png", "aprobada": True, "modelo": "birefnet"},
     "tostada-francesa": {"foto": "aprobadas/tostada-francesa.jpg", "aprobada": True, "modelo": "birefnet"},

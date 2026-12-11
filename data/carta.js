@@ -18,7 +18,8 @@
  *   lleva bloque: "<id>"; la web los pinta en ese orden, con su título y su nota al final.
  * - pendiente: true  → precio orientativo; al cliente se le muestra igual,
  *   solo sale un aviso en la consola del navegador en index.html.
- * - revisar: true    → alérgenos estimados por ingredientes; confirmar con cocina.
+ * - alergenosPendientes: true (con alergenos: []) → sin confirmar: "Consulta los alérgenos al personal"
+ *   y nunca "apto". Desde 2026-12-11 todos los productos (los estimados de antes, en BACKLOG.md).
  * - Campos del local vacíos ("", null, []) no se muestran.
  * Tras editar: ejecuta scripts/check.sh (y npm run noscript si cambias el teléfono).
  */
@@ -76,16 +77,16 @@ window.CARTA = {
           incluye: ["Huevos a la sartén", "Aceitunas", "Aceite de oliva", "Pan"],
           bebida: "café o té de la casa",
           opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té de la casa"],
-          alergenos: ["gluten", "huevo"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Ftor visto desde arriba: dos huevos en sartén de hierro sobre un plato negro, con pan, aceitunas y aceite de oliva"
         },
         {
           id: "desayuno-beldi", nombre: "Beldi", precio: 9.50,
           descripcion: "El auténtico desayuno tradicional marroquí.",
-          incluye: ["Msemen", "Harcha", "Baghrir", "Aceitunas", "Miel", "Mermelada", "Queso crema"],
+          incluye: ["Msemen", "Harcha", "Aceitunas", "Miel", "Mermelada", "Queso crema"],
           bebida: "café o té marroquí",
           opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
-          alergenos: ["gluten", "lacteos"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Beldi: tabla de madera con huevo frito en sartén pequeña, pan, harcha, miel, mermelada, queso crema, aceitunas y mortadela"
         },
         {
@@ -108,13 +109,13 @@ window.CARTA = {
           ],
           bebida: "café o té marroquí",
           opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
-          alergenos: ["gluten", "huevo", "pescado", "lacteos", "frutos-cascara"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Brunch Jana visto desde arriba: plato blanco con cuatro tostadas (chocolate y plátano, atún, huevo, salmón y aguacate) junto a una tabla de madera con zumo de naranja"
         },
         {
           id: "yogur-granola", nombre: "Jana Bowl", precio: 9.00,
           descripcion: "Yogur, granola y frutos rojos.",
-          alergenos: ["lacteos", "gluten", "frutos-cascara"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Jana Bowl: yogur con granola, arándanos, fresas, frambuesas y hierbabuena en un cuenco sobre un plato blanco, con plátano y un vaso de zumo de naranja"
         }
       ]
@@ -127,24 +128,24 @@ window.CARTA = {
         {
           id: "tostada-chocolate-platano", nombre: "Chocolate y plátano", precio: 4.50, pendiente: true,
           descripcion: "Crema de cacao, plátano, frutos rojos y nueces.",
-          alergenos: ["gluten", "lacteos", "frutos-cascara"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Tostada con crema de cacao, rodajas de plátano, arándanos, nueces y una almendra sobre una tabla de madera"
         },
         {
           id: "tostada-tomate-huevo", nombre: "Tomate y huevo", precio: 6.95,
           descripcion: "Tomate, hojas verdes y huevo a la plancha.",
-          alergenos: ["gluten", "huevo"], revisar: true
+          alergenos: [], alergenosPendientes: true
         },
         {
           id: "tostada-salmon-aguacate", nombre: "Salmón y aguacate", precio: 6.95,
           descripcion: "Aguacate, salmón ahumado y semillas de amapola.",
-          alergenos: ["gluten", "pescado"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Tostada con queso crema, salmón ahumado, láminas de aguacate y semillas sobre una tabla de madera"
         },
         {
           id: "tostada-atun", nombre: "Atún", precio: 6.95,
           descripcion: "Atún, tomate cherry y brotes verdes.",
-          alergenos: ["gluten", "pescado"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Tostada con atún, tomates cherry, aceitunas y rúcula sobre una tabla de madera"
         },
         {
@@ -164,14 +165,14 @@ window.CARTA = {
           id: "msemen", nombre: "Msemen", precio: 2.50, pendiente: true,
           explica: "Torta hojaldrada a la plancha.",
           descripcion: "Doblada en cuadrado.",
-          alergenos: ["gluten", "lacteos"], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Msemen doblados en cuadrado, dorados a la plancha, apilados en una cesta"
         },
         {
           id: "harcha", nombre: "Harcha", precio: 2.50, pendiente: true,
           explica: "Pan de sémola.",
           descripcion: "Tierno por dentro y tostado por fuera.",
-          alergenos: ["gluten", "lacteos"], revisar: true
+          alergenos: [], alergenosPendientes: true
         }
       ]
     },
@@ -264,7 +265,7 @@ window.CARTA = {
         {
           id: "te-marroqui", nombre: "Té marroquí", precio: 2.50, bloque: "calientes",
           descripcion: "Té verde con hierbabuena fresca, servido en tetera.",
-          alergenos: [], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Tetera plateada de té marroquí y vaso de té con hierbabuena sobre un tapete bordado y una bandeja plateada"
         },
         {
@@ -275,7 +276,7 @@ window.CARTA = {
         },
         {
           id: "cafe", nombre: "Café solo", precio: 1.50, bloque: "calientes",
-          alergenos: [], revisar: true
+          alergenos: [], alergenosPendientes: true
         },
         {
           id: "cortado", nombre: "Cortado", precio: 1.60, bloque: "calientes",
@@ -355,7 +356,7 @@ window.CARTA = {
         },
         {
           id: "zumo-naranja", nombre: "Zumo de naranja", precio: 4.80, bloque: "naturales",
-          alergenos: [], revisar: true,
+          alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Zumo de naranja natural en copa alta con pajita, una rodaja de naranja en el borde y un gajo al pie"
         },
         {

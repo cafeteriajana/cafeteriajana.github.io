@@ -1,6 +1,25 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Revisión completa (2026-12-11, rama `zoom-animaciones`, sin merge ni push):**
+- Alérgenos: todos los productos pasan a «Consulta los alérgenos al personal» (`alergenosPendientes: true`); la página de Alérgenos no marca nada como apto. **Pendiente con la clienta: confirmar los que estaban estimados** (`revisar: true`, se quitaron de la web):
+  - Ftor: gluten, huevo
+  - Beldi: gluten, lácteos
+  - Brunch Jana: gluten, huevo, pescado, lácteos, frutos de cáscara
+  - Jana Bowl: lácteos, gluten, frutos de cáscara
+  - Tostada chocolate y plátano: gluten, lácteos, frutos de cáscara
+  - Tostada tomate y huevo: gluten, huevo
+  - Tostada salmón y aguacate: gluten, pescado
+  - Tostada atún: gluten, pescado
+  - Msemen: gluten, lácteos
+  - Harcha: gluten, lácteos
+  - Té marroquí, Café solo, Zumo de naranja: estaban como «sin alérgenos» (lista vacía, `revisar`), así que salían como aptos para todo: también pendientes.
+- **Pendiente con la clienta: Beldi «Incluye»** (Msemen, Harcha, Aceitunas, Miel, Mermelada, Queso crema; Baghrir quitado porque ya no está en la carta) no coincide con la foto: en la foto hay huevo frito en sartén y mortadela, que no están en la lista. No se inventa nada.
+- **Pendiente con la clienta: descripciones** del Bocadillo y del Jana Bowl (la foto del Jana Bowl lleva zumo y plátano con chocolate).
+- Jana Bowl: el arco corta la parte de arriba del vaso de zumo y no tiene arreglo con esta foto (vertical; en 5:4 no caben el zumo y el bowl enteros; girada, el vaso toca el lado del arco y el bowl se corta). Hace falta otra foto más abierta o aceptar el corte.
+- Mini Brunch: tetera entera (encuadre pegado arriba); a cambio se corta el borde de abajo de la tabla (las tostadas, enteras).
+- Inicio: «42 bebidas»; sin hueco entre portada y «Nuestra carta» a 1280. Ficha sola en su fila: centrada.
+
 **Marco doble, Ftor y Cheesecake (2026-12-11, rama `zoom-animaciones`, sin merge ni push):**
 - Arco: marco dorado doble (2,5 px fuera + 1 px dentro, ~4,5 px de hueco), cerrado con base, interior crema dorado (ventana) en bebidas. Arreglado el descentrado (17/31 px → 17/17 px). Probado en WebKit a 375, 390 y 1280.
 - Ftor: `retocadas/IMG_9107.jpg` girada. **Adam elige el giro**: A 90° (puesto ahora: mango hacia abajo, sartén a la derecha) o B 270° (mango hacia arriba). Para cambiar: `giro` en `DECISIONES` de `fotos-v1.py` y pasar `fotos-v1 --solo ftor` + `procesar-fotos --estilo auto --solo ftor`.

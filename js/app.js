@@ -399,7 +399,7 @@
            : '<span class="boton-seccion-foto sin-foto" aria-hidden="true">' + I.arco() + "<span>" + num(i) + "</span></span>") +
         '<span class="boton-seccion-texto"><span class="boton-seccion-num" aria-hidden="true">' + num(i) + "</span>" +
         '<span class="boton-seccion-titulo">' + titulo(s) + "</span>" +
-        '<span class="boton-seccion-cuenta">' + n + (n === 1 ? " plato" : " platos") + "</span></span>" +
+        '<span class="boton-seccion-cuenta">' + n + " " + (s.id === "bebidas" ? (n === 1 ? "bebida" : "bebidas") : (n === 1 ? "plato" : "platos")) + "</span></span>" +
         I.ui("flecha", "boton-seccion-flecha") + "</a></li>";
     }).join("");
     marco(
@@ -494,6 +494,7 @@
     var resumen = app.querySelector(".resumen");
     var borrar = app.querySelector(".boton-borrar");
     var total = todosLosPlatos().length;
+    var confirmados = todosLosPlatos().filter(function (x) { return !x.plato.alergenosPendientes; }).length;
 
     function aplicar() {
       var aptos = 0;
@@ -519,7 +520,10 @@
       app.querySelectorAll(".col-alergeno").forEach(function (th, i) {
         th.classList.toggle("marcado", seleccion.indexOf(C.alergenos[i].id) >= 0);
       });
-      resumen.textContent = seleccion.length ? aptos + " de " + total + " platos aptos para ti." : "Puedes marcar varios.";
+      // Mientras ningún plato tenga los alérgenos confirmados no se cuenta "0 de N aptos": se remite al personal.
+      resumen.textContent = !seleccion.length ? "Puedes marcar varios." :
+        confirmados ? aptos + " de " + total + " platos aptos para ti." :
+        "Los alérgenos están pendientes de confirmar: consulta al personal.";
       borrar.hidden = !seleccion.length;
     }
     app.querySelectorAll(".chip").forEach(function (b) {
