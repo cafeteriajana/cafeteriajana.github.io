@@ -636,6 +636,17 @@ html.sin-scroll { overflow: hidden; }
   }
 }
 
+/* Caja de foto de las fichas (desde 600 px, decisión de la clienta 2026-12-11): todas del mismo alto (5:4), con la foto ENTERA
+   dentro, centrada, sobre el mismo crema suave que las bebidas y esquinas de --radio-foto; nunca se recorta. En móvil (1 columna)
+   la foto ocupa todo el ancho con su proporción, sin caja. */
+@media (min-width: 600px) {
+  .ficha-foto .foto-marco { aspect-ratio: 5 / 4; background: var(--ventana-luz); }
+  .ficha-foto .foto-marco > .foto {
+    position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%;
+    border-radius: var(--radio-foto);
+  }
+}
+
 /* Pantalla ancha: tres columnas si la sección tiene 3 platos (desde 1440: antes, la foto queda pequeña) */
 @media (min-width: 1440px) {
   .rejilla-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
