@@ -234,10 +234,11 @@ window.CARTA = {
           alergenos: [], alergenosPendientes: true
         },
         {
-          id: "tortitas-pistacho", nombre: "Tortitas de pistacho", precio: 4.90,
-          descripcion: "Tortitas con crema de pistacho y pistacho picado.",
+          id: "Pancakes-pistacho", nombre: "Pancakes de pistacho", precio: 4.90,
+          descripcion: "Pancakes con crema de pistacho y pistacho picado.",
+          opciones: ["Nutella", "Pistacho"],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Tortitas apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás"
+          webp: true, alt: "Pancakes apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás"
         },
         {
           id: "minidulces", nombre: "Minidulces", precio: 1.65,
@@ -256,7 +257,7 @@ window.CARTA = {
         {
           // Nuevo (2026-12-11): nombre y precio en blanco en el encargo de Adam: «Crepe» (el del encargo) y sin precio
           // («Consultar») hasta que los pase.
-          id: "crepe", nombre: "Crepe", precio: null,
+          id: "crepe", nombre: "Crepe", precio: ,
           descripcion: "Crepe con chocolate, plátano, nata y frutos rojos.",
           alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Crepe doblada en triángulo con chocolate por encima, plátano en rodajas, nata, frambuesas, mora y arándano en un plato blanco"
