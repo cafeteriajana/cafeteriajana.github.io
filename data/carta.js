@@ -238,7 +238,7 @@ window.CARTA = {
           descripcion: "Pancakes con crema de pistacho y pistacho picado.",
           opciones: ["Nutella", "Pistacho"],
           alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Pancakes apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás"
+          webp: true, alt: "Tortitas apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás"
         },
         {
           id: "minidulces", nombre: "Minidulces", precio: 1.65,
