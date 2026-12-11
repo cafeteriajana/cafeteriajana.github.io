@@ -72,6 +72,8 @@ window.CARTA = {
       id: "desayunos", pagina: "desayunos.html", nav: "Desayunos",
       titulo: "Desayunos", cursiva: "& brunch",
       intro: "Cuatro fórmulas para empezar el día, todas con bebida, y nuestro Jana Bowl.",
+      // Orden de Adam (2026-12-11): las cuatro fórmulas y Jana Bowl el último, aunque se mezclen fichas con foto y sin foto.
+      ordenFijo: true,
       platos: [
         {
           id: "brunch-jana", nombre: "Brunch Jana", precio: 15.00,

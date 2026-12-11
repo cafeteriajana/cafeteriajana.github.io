@@ -635,13 +635,29 @@
     marco(
       '<header class="titular titular-seccion"><p class="titular-num" aria-hidden="true">' + num(i) + "</p>" +
       "<h1>" + titulo(sec) + "</h1>" + (vacio(sec.intro) ? "" : '<p class="titular-intro">' + esc(sec.intro) + "</p>") + "</header>" +
-      (vacio(sec.bloques) ? rejillas(sec.platos) : bloques(sec))
+      (vacio(sec.bloques) ? rejillas(sec.platos, sec.ordenFijo) : bloques(sec))
     );
   }
 
   // Platos con foto en la rejilla de fichas; los que aún no tienen foto, después, en tarjetas de texto
   // (mismo orden relativo; la numeración sigue el orden en pantalla).
-  function rejillas(platos) {
+  function rejillas(platos, enOrden) {
+    // enOrden (sección con ordenFijo: true): se respeta el orden de carta.js aunque se mezclen fichas con foto y
+    // tarjetas de texto: cada tramo seguido del mismo tipo va en su rejilla, con la numeración seguida.
+    if (enOrden) {
+      var tramos = [];
+      platos.forEach(function (p, k) {
+        var t = tramos[tramos.length - 1];
+        if (t && !!t.foto === !!p.webp) t.platos.push({ p: p, k: k });
+        else tramos.push({ foto: !!p.webp, platos: [{ p: p, k: k }] });
+      });
+      return tramos.map(function (t, n) {
+        var tras = n ? (t.foto ? " tras-texto" : " tras-fotos") : "";
+        return t.foto
+          ? '<div class="rejilla' + (t.platos.length % 3 === 0 ? " rejilla-3" : "") + tras + '">' + t.platos.map(function (x) { return ficha(x.p, x.k); }).join("") + "</div>"
+          : '<div class="rejilla-texto' + tras + '">' + t.platos.map(function (x) { return fichaTexto(x.p, x.k); }).join("") + "</div>";
+      }).join("");
+    }
     var con = platos.filter(function (p) { return p.webp; });
     var sin = platos.filter(function (p) { return !p.webp; });
     var html = "";

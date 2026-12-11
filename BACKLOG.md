@@ -2,9 +2,7 @@
 
 ## >RESUME HERE
 **Auditoría final de diseño (2026-12-11, Impeccable audit + polish y Taste, capturas 390 y 1440):** contraste, tamaño de toque (≥ 44 px), títulos, `alt`, foco con teclado, movimiento reducido y desbordes, sin fallos. P1 arreglado: Alérgenos sin filtro ni tabla mientras no haya alérgenos confirmados. Pendientes (sin tocar, decisión de Adam):
-- P2: inicio en ordenador: el acceso «Alérgenos» queda solo en media fila (antes iba con «El local», oculto).
-- P2: tarjeta de texto sola en su fila (Tostadas: Tomate y huevo; Panes: Harcha) alineada a la izquierda bajo una ficha con foto centrada.
-- P2: Desayunos: Jana Bowl sale 3.º (las fichas con foto van antes que las de texto).
+- P2 arreglados (2026-12-11): «Alérgenos» del inicio a fila entera; tarjeta de texto sola centrada; Desayunos con Jana Bowl el último (`ordenFijo`).
 - P3: anillo de foco de la foto rectangular alrededor del arco.
 - P3: números «01 —» encima de cada título y ficha (las guías los desaconsejan; son de la marca, se dejan).
 
