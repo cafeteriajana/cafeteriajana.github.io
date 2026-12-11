@@ -1,6 +1,11 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Beldi con foto, Cheesecake nuevo y ampliar mesa (2026-12-11, rama `zoom-animaciones`, sin merge ni push):**
+- Beldi: foto de la clienta (`aprobadas/beldi.jpg`). **Preguntar a Jana**: la lista «Incluye» (Msemen, Harcha, Baghrir, Aceitunas, Miel, Mermelada, Queso crema) no coincide con la foto (huevo frito, mortadela, aceite) y Baghrir ya no está en la carta.
+- Cheesecake (Dulces): 5,00 € con `pendiente: true` (por confirmar), sin descripción ni sabores (no se inventan; pedírselos a Jana), sin foto (no hay ninguna «cheesecake» en Descargas), alérgenos «Consulta…».
+- Ampliar la mesa por reflejo para que el arco no corte: Magdalenas y Beldi probados y descartados (se notaba con zoom); Magdalenas integrales y Minidulces no se pueden (producto pegado al borde). Siguen con el corte del arco (Magdalenas 5 %, Minidulces 7 %, Integrales 10 %, Beldi 2 %). Solución real: fotos con más mesa alrededor.
+
 **Arco morisco y un solo color (2026-12-11, rama `zoom-animaciones`, sin merge ni push):** tarjeta entera crema (`--papel`); bebidas en WebP con alfa (sin halo, comprobado sobre crema y sobre oscuro); arco de herradura apuntado en SVG (línea dorada 1,25 px + recorte de la foto con la misma forma) en fichas, portada, portadas de sección y foto ampliada. Bebidas: el arco no corta ninguna. **Platos: la foto original ya está al máximo (no se puede alejar sin inventar fondo) y el arco recorta algo de los bordes**: Magdalenas integrales 10 %, Minidulces 7 %, Magdalenas 5 %, Mini Brunch 4 %, Msemen 4 %, Salmón 4 %, Brunch 3 %, el resto ≤ 2 % (con el arco anterior: 8 %, 4 %, 4 %, 2 %, 1 %, 3 %, 1 %). Para que salgan enteros, fotos con más mesa alrededor.
 
 **Filas alineadas y vasos (2026-12-11, rama `zoom-animaciones`, sin merge ni push):** tarjetas de una fila con la misma altura, alérgenos abajo y nombre/precio alineados (subgrid), en Desayunos, Tostadas, Salados (texto), Dulces y Bebidas (calientes y especiales) a 1280 y 1440 (390 = una columna). Bebidas: vaso centrado (sin adornos) y base de todos los vasos al 88 % del alto (`vaso` en `fotos-v1.py`). Batido cremoso y Té quedan más abajo en el arco (aire arriba) por alinear la base.

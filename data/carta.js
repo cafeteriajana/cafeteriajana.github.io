@@ -85,7 +85,8 @@ window.CARTA = {
           incluye: ["Msemen", "Harcha", "Baghrir", "Aceitunas", "Miel", "Mermelada", "Queso crema"],
           bebida: "café o té marroquí",
           opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
-          alergenos: ["gluten", "lacteos"], revisar: true
+          alergenos: ["gluten", "lacteos"], revisar: true,
+          webp: true, alt: "Beldi: tabla de madera con huevo frito en sartén pequeña, pan, harcha, miel, mermelada, queso crema, aceitunas y mortadela"
         },
         {
           id: "mini-brunch-jana", nombre: "Mini Brunch Jana", precio: 9.50,
@@ -240,6 +241,11 @@ window.CARTA = {
           descripcion: "Surtido de minidulces. Precio por unidad.",
           alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Surtido de minidulces: pastelitos redondos con almendra y rollitos de hojaldre con pétalos de rosa en bandejas de madera"
+        },
+        {
+          // Nuevo (2026-12-11): precio pendiente de confirmar; sin descripción ni sabores hasta que Jana los diga; sin foto.
+          id: "cheesecake", nombre: "Cheesecake", precio: 5.00, pendiente: true,
+          alergenos: [], alergenosPendientes: true
         }
       ]
     },

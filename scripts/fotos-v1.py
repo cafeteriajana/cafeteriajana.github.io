@@ -69,12 +69,19 @@ DECISIONES = {
     "bocadillo": {"foto": "aprobadas/bocadillo.png", "aprobada": True, "modelo": "birefnet"},
     "tostada-francesa": {"foto": "aprobadas/tostada-francesa.jpg", "aprobada": True, "modelo": "birefnet"},
     "minidulces": {"foto": "aprobadas/minidulces.jpg", "aprobada": True, "modelo": "birefnet"},
+    # Beldi (2026-12-11): foto de la clienta (~/Downloads/beldi.jpg), tal cual; bandeja entera con la sartén y la mortadela.
+    # La foto es 4:3: en 5:4 la bandeja llega justo a los lados y el arco roza sus extremos (1,8 %). Ampliar la mesa de abajo
+    # por reflejo se probó (2026-12-11): con la veta en diagonal sale una espiga en la costura. Se deja tal cual.
+    "desayuno-beldi": {"foto": "aprobadas/beldi.jpg", "aprobada": True, "modelo": "birefnet"},
     # Tostada tomate y huevo: sin foto hasta que Adam mande la nueva (2026-12-10).
     # Tostadas: capturas del móvil (aprobadas/<id>.png); <id>-foto.jpg es solo la foto, sin barras ni botones.
     "tostada-chocolate-platano": {"foto": "aprobadas/tostada-chocolate-platano-foto.jpg", "aprobada": True, "modelo": "birefnet", "alejar": 0.08},
     "tostada-salmon-aguacate": {"foto": "aprobadas/tostada-salmon-aguacate-foto.jpg", "aprobada": True, "modelo": "birefnet"},
     "tostada-atun": {"foto": "aprobadas/tostada-atun-foto.jpg", "aprobada": True, "modelo": "birefnet"},
     # Bandeja con muchas magdalenas que sigue fuera de la foto por los lados: se ve un trozo.
+    # Ampliar la mesa por reflejo (ampliar) se probó el 2026-12-11 (arriba 70 px y abajo 60 px, y solo arriba): con zoom
+    # se notaban las costuras del reflejo y las bandas repetidas, y solo bajaba el corte del arco de 5,3 % a 3,0 % (los
+    # lados no se pueden ampliar: las magdalenas tocan el borde). Se deja tal cual (decisión de Adam: si se nota, no).
     "magdalenas": {"foto": "aprobadas/magdalena.jpg", "aprobada": True, "modelo": "birefnet"},
     "magdalenas-integrales": {"foto": "retocadas/IMG_9105.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet",
                               "alt": "Cuatro magdalenas integrales con semillas de girasol, calabaza y sésamo en una bandeja de madera"},
@@ -157,6 +164,51 @@ def fuera_del_arco(mascara_encuadre):
     ImageDraw.Draw(lienzo).polygon([(x * w / 125, y * h / 100) for x, y in ARCO] + [(121 * w / 125, h + 20), (4 * w / 125, h + 20)], fill=255)
     dentro = ndimage.binary_erosion(np.asarray(lienzo) > 128, iterations=max(1, round(MARGEN_ARCO * w)))[:h]
     return float((m & ~dentro).sum() / m.sum())
+
+
+def ampliar(img, m, b, franjas):
+    """Amplía la foto por arriba y/o abajo SIN IA y sin tocar el producto: refleja (ida y vuelta) la franja de mesa pegada
+    al borde (franjas = {"arriba": px, "abajo": px}: alto de la franja limpia, lejos del producto) y la difumina cada vez
+    más lejos del borde (horizontal, como la veta), para que no se vea el patrón repetido. Amplía lo que haga falta para
+    que el encuadre 5:4 pueda usar todo el ancho de la foto. Devuelve foto, máscara (ceros en lo ampliado) y caja."""
+    W, H = img.size
+    falta = max(0, round(W * ASPECTO) - H)
+    lados = [k for k in ("arriba", "abajo") if franjas.get(k)]
+    if not falta or not lados:
+        return img, m, b
+    pads = {k: (falta // len(lados) + (falta % len(lados) if k == lados[0] else 0)) for k in lados}
+    arr = pe.a_np(img)
+
+    def banda(franja, n, desde_arriba):
+        f = arr[:franja] if desde_arriba else arr[H - franja:][::-1]      # franja ordenada desde el borde hacia dentro
+        t = np.arange(1, n + 1)
+        ciclo = (t - 1) % (2 * franja)
+        idx = np.where(ciclo < franja, ciclo, 2 * franja - 1 - ciclo)      # espejo de ida y vuelta
+        bnd = f[idx]                                                       # fila t: la más cercana al borde primero
+        # difuminado creciente con la distancia al borde (mezcla de versiones cada vez más borrosas)
+        sig = [0, 6, 16, 34]
+        borrosas = [bnd if s_ == 0 else np.stack([ndimage.gaussian_filter(bnd[..., c], (s_ * 0.8, s_)) for c in range(3)], 2) for s_ in sig]
+        pos = np.clip(t / n, 0, 1) * (len(sig) - 1)
+        out = np.zeros_like(bnd)
+        for k in range(len(sig) - 1):
+            w = np.clip(1 - np.abs(pos - k), 0, 1)[:, None, None]
+            out += borrosas[k] * w
+        w = np.clip(pos - (len(sig) - 2), 0, 1)[:, None, None]
+        out += borrosas[-1] * w
+        return out if not desde_arriba else out[::-1]                      # arriba: la fila más lejana va primero
+
+    partes = []
+    if "arriba" in pads:
+        partes.append(banda(franjas["arriba"], pads["arriba"], True))
+    partes.append(arr)
+    if "abajo" in pads:
+        partes.append(banda(franjas["abajo"], pads["abajo"], False))     # fila más cercana al borde, primero
+    nueva = pe.a_img(np.clip(np.concatenate(partes, 0), 0, 1))
+    arriba = pads.get("arriba", 0)
+    mm = Image.new("L", nueva.size, 0)
+    mm.paste(m, (0, arriba))
+    x0, y0, x1, y1 = b
+    return nueva, mm, (x0, y0 + arriba, x1, y1 + arriba)
 
 
 def encuadre(d, img, m, b, alto_obj, alejar):
@@ -416,6 +468,8 @@ def main():
         if solo and id_ not in solo:
             continue
         img, m, b, _ = preparar(d)
+        if d.get("ampliar"):   # mesa ampliada por reflejo (sin IA), solo donde la franja del borde es mesa
+            img, m, b = ampliar(img, m, b, d["ampliar"])
         if d.get("caja"):   # caja del producto a mano (fracción de la foto), cuando la máscara no coge todo
             c = d["caja"]
             b = (round(c[0] * img.width), round(c[1] * img.height), round(c[2] * img.width), round(c[3] * img.height))
