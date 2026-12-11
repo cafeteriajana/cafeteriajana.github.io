@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Orden de Desayunos (2026-12-11):** Brunch Jana, Mini Brunch Jana, Ftor y Beldi (los dos sin foto, decisión de Adam). Jana Bowl sale 3.º en la web porque las fichas con foto van antes que las de texto; si Adam lo quiere al final, hay que quitarle la foto o cambiar esa regla.
+
 **Fotos con la comida centrada (2026-12-11, rama `zoom-animaciones`, sin merge ni push):**
 - Regla nueva: la comida en el centro del arco (`comida` en `DECISIONES`, bebidas por el vaso enderezado). Ver CLAUDE.md.
 - Ftor: `aprobadas/ftor-nueva.jpg` girada 90° (opciones A 90° / B 270° / C vertical en `capturas/ftor-opciones.jpg`; la vertical corta los huevos). Si Adam prefiere 270°: `giro: 270` y `comida: [0.13, 0.20, 0.95, 0.91]`.

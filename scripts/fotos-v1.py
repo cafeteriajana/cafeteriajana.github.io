@@ -58,14 +58,15 @@ DECISIONES = {
     # Solo fotos aprobadas (regla de Adam, 2026-12-10): fotos-originales/aprobadas/ (las que manda la clienta) y
     # retocadas/. Ninguna foto de la sesión de fotos (salvo el yogur, que Adam mantiene). Producto sin foto aprobada =
     # sin foto. Todas sin LUT, ganancia ni enfoque ("aprobada"); solo encuadre y tamaño.
+    # Ftor y Beldi: SIN FOTO desde 2026-12-11 (decisión de Adam): tarjeta de texto. Se dejan comentadas por si vuelven.
     # Ftor (2026-12-11, 4.º cambio): aprobadas/ftor-nueva.jpg (bandeja negra ovalada, sartén con dos huevos arriba, pan,
     # aceitunas y aceite), vertical. En vertical la comida no cabe entera en 5:4 (ocupa el 80 % del alto) y el arco corta
     # los huevos: girada. Opciones enseñadas a Adam: 90° (elegida: mango de la sartén hacia abajo; comida entera y
     # centrada) y 270° (mango hacia arriba; también entera). Cajas de comida: 90° [0.05, 0.09, 0.87, 0.80];
     # 270° [0.13, 0.20, 0.95, 0.91]; vertical [0.11, 0.15, 0.78, 0.95].
-    "ftor": {"foto": "aprobadas/ftor-nueva.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet",
-             "comida": [0.05, 0.09, 0.87, 0.80],
-             "alt": "Ftor visto desde arriba: dos huevos en sartén de hierro sobre una bandeja negra, con pan, aceitunas y aceite de oliva"},
+    #     "ftor": {"foto": "aprobadas/ftor-nueva.jpg", "aprobada": True, "giro": 90, "modelo": "birefnet",
+    #              "comida": [0.05, 0.09, 0.87, 0.80],
+    #              "alt": "Ftor visto desde arriba: dos huevos en sartén de hierro sobre una bandeja negra, con pan, aceitunas y aceite de oliva"},
     # Brunch: el producto es el plato Y la tabla (zumo, yogur, aceitunas); la máscara solo coge el plato: caja a mano.
     "brunch-jana": {"foto": "aprobadas/brunch-jana.jpg", "comida": [0.02, 0.03, 0.95, 0.96], "aprobada": True, "modelo": "birefnet", "caja": [0.02, 0.03, 0.97, 0.99]},
     "yogur-granola": {"foto": "aprobadas/yogur-granola.jpg", "comida": [0.08, 0.01, 0.82, 0.84], "aprobada": True, "modelo": "birefnet", "caja": [0.0, 0.11, 1.0, 0.81]},   # JanaBowl.JPG
@@ -82,7 +83,7 @@ DECISIONES = {
     # Beldi (2026-12-11): foto de la clienta (~/Downloads/beldi.jpg), tal cual; bandeja entera con la sartén y la mortadela.
     # La foto es 4:3: en 5:4 la bandeja llega justo a los lados y el arco roza sus extremos (1,8 %). Ampliar la mesa de abajo
     # por reflejo se probó (2026-12-11): con la veta en diagonal sale una espiga en la costura. Se deja tal cual.
-    "desayuno-beldi": {"foto": "aprobadas/beldi.jpg", "comida": [0.09, 0.17, 0.98, 0.72], "aprobada": True, "modelo": "birefnet"},
+    #     "desayuno-beldi": {"foto": "aprobadas/beldi.jpg", "comida": [0.09, 0.17, 0.98, 0.72], "aprobada": True, "modelo": "birefnet"},
     # Tostada tomate y huevo: sin foto hasta que Adam mande la nueva (2026-12-10).
     # Tostadas: capturas del móvil (aprobadas/<id>.png); <id>-foto.jpg es solo la foto, sin barras ni botones.
     "tostada-chocolate-platano": {"foto": "aprobadas/tostada-chocolate-platano-foto.jpg", "comida": [0.09, 0.14, 0.86, 0.82], "aprobada": True, "modelo": "birefnet", "alejar": 0.08},
@@ -123,7 +124,7 @@ DECISIONES = {
                          "ancho": ANCHO_FICHA},
     # retocadas/IMG_9099 (café): no se usa (decisión de Adam).
 }
-REFERENCIA = "ftor"
+REFERENCIA = "ftor"   # solo nombre (OCUPACION es fija)
 OCUPACION = 0.587          # medida en ftor-desayuno-marroqui_cenital_2.jpg (entrega v1; ya no se usa)
 # Encuadre (2026-12-10): fotos 5:4, el arco las enseña enteras. El producto llena el 85 % del ancho o el 94 % del alto
 # (lo que llegue antes), centrado y sin cortar. Platos: foto original con su fondo; bebidas: fondo blanco.

@@ -28,7 +28,7 @@ window.CARTA = {
     url: "https://cafeteriajana.github.io/",
     moneda: "€",
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-11c"
+    fotos: "2026-12-11d"
   },
 
   local: {
@@ -74,33 +74,6 @@ window.CARTA = {
       intro: "Cuatro fórmulas para empezar el día, todas con bebida, y nuestro Jana Bowl.",
       platos: [
         {
-          id: "ftor", nombre: "Ftor (desayuno marroquí)", precio: 5.95,
-          descripcion: "Desayuno tradicional marroquí.",
-          incluye: ["Huevos a la sartén", "Aceitunas", "Aceite de oliva", "Pan"],
-          bebida: "café o té de la casa",
-          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té de la casa"],
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Ftor visto desde arriba: dos huevos en sartén de hierro sobre un plato negro, con pan, aceitunas y aceite de oliva"
-        },
-        {
-          id: "desayuno-beldi", nombre: "Beldi", precio: 9.50,
-          descripcion: "El auténtico desayuno tradicional marroquí.",
-          incluye: ["Msemen", "Harcha", "Aceitunas", "Miel", "Mermelada", "Queso crema"],
-          bebida: "café o té marroquí",
-          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Beldi: tabla de madera con huevo frito en sartén pequeña, pan, harcha, miel, mermelada, queso crema, aceitunas y mortadela"
-        },
-        {
-          id: "mini-brunch-jana", nombre: "Mini Brunch Jana", precio: 9.50,
-          descripcion: "Lo justo para empezar bien el día.",
-          incluye: ["2 tostadas a elegir", "Zumo de naranja (pequeño)", "Aceitunas"],
-          bebida: "café o té marroquí",
-          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
-          alergenos: [], alergenosPendientes: true,
-          webp: true, alt: "Mini Brunch Jana: tabla de madera con dos tostadas y aceitunas, un vaso de zumo de naranja y té marroquí en tetera"
-        },
-        {
           id: "brunch-jana", nombre: "Brunch Jana", precio: 15.00,
           descripcion: "Nuestro brunch completo.",
           incluye: [
@@ -113,6 +86,31 @@ window.CARTA = {
           opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
           alergenos: [], alergenosPendientes: true,
           webp: true, alt: "Brunch Jana visto desde arriba: plato blanco con cuatro tostadas (chocolate y plátano, atún, huevo, salmón y aguacate) junto a una tabla de madera con zumo de naranja"
+        },
+        {
+          id: "mini-brunch-jana", nombre: "Mini Brunch Jana", precio: 9.50,
+          descripcion: "Lo justo para empezar bien el día.",
+          incluye: ["2 tostadas a elegir", "Zumo de naranja (pequeño)", "Aceitunas"],
+          bebida: "café o té marroquí",
+          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
+          alergenos: [], alergenosPendientes: true,
+          webp: true, alt: "Mini Brunch Jana: tabla de madera con dos tostadas y aceitunas, un vaso de zumo de naranja y té marroquí en tetera"
+        },
+        {
+          id: "ftor", nombre: "Ftor (desayuno marroquí)", precio: 5.95,
+          descripcion: "Desayuno tradicional marroquí.",
+          incluye: ["Huevos a la sartén", "Aceitunas", "Aceite de oliva", "Pan"],
+          bebida: "café o té de la casa",
+          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té de la casa"],
+          alergenos: [], alergenosPendientes: true
+        },
+        {
+          id: "desayuno-beldi", nombre: "Beldi", precio: 9.50,
+          descripcion: "El auténtico desayuno tradicional marroquí.",
+          incluye: ["Msemen", "Harcha", "Aceitunas", "Miel", "Mermelada", "Queso crema"],
+          bebida: "café o té marroquí",
+          opcionesTitulo: "Incluye bebida:", opciones: ["Café", "Té marroquí"],
+          alergenos: [], alergenosPendientes: true
         },
         {
           id: "yogur-granola", nombre: "Jana Bowl", precio: 9.00,
