@@ -9,7 +9,6 @@
   --sombra: rgba(34, 21, 12, 0.08);
   --sombra-fuerte: rgba(34, 21, 12, 0.35);
 
-  --f-logo: "Great Vibes", cursive;
   --f-titulo: "Cormorant Garamond", Georgia, serif;
   --f-texto: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-precio: "Bebas Neue", "Arial Narrow", sans-serif-condensed, sans-serif;   /* prueba: "Anton" */
@@ -75,10 +74,11 @@ noscript p { padding: 2rem var(--hueco); font-size: 1.1rem; }
   padding: 0 max(var(--hueco), env(safe-area-inset-left, 0px));
 }
 .logo {
-  font-family: var(--f-logo); font-weight: 400; font-size: 2.3rem; line-height: 1;
   text-decoration: none; color: var(--chocolate);
-  display: inline-flex; align-items: center; min-height: 44px; padding-top: .2rem;
+  display: inline-flex; align-items: center; min-height: 44px;
 }
+.logo-img { display: block; height: auto; }   /* img/logo-jana.svg, 1136 × 639 */
+.logo .logo-img { width: 4.6rem; }
 .cabecera-lema, .cabecera-horario, .cabecera .separador { display: none; }
 [data-page="inicio"] .cabecera { top: 0; }
 [data-page="inicio"] .cabecera-marca { display: none; }
@@ -380,7 +380,8 @@ html.sin-scroll { overflow: hidden; }
 .hero { margin-bottom: 3rem; }
 .hero .foto, .hero .foto-vacia { aspect-ratio: 5 / 4;   /* fotos de platos 5:4: se ven enteras */ }
 .hero-texto { text-align: center; }
-.hero h1 { font-family: var(--f-logo); font-weight: 400; font-size: clamp(5rem, 26vw, 9rem); line-height: .9; padding-top: .1em; }
+.hero h1 { line-height: 0; }
+.hero h1 .logo-img { width: clamp(12rem, 58vw, 17rem); margin: 0 auto; }
 .hero-lema { font-family: var(--f-titulo); font-style: italic; font-size: 1.4rem; color: var(--tinta-suave); margin-top: 1.25rem; }
 .hero .pastilla { margin-top: 1.25rem; }
 .hero-acciones { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 1.75rem; }
@@ -510,7 +511,8 @@ html.sin-scroll { overflow: hidden; }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 8mm 9mm; text-align: center;
 }
-.qr-logo { font-family: var(--f-logo); font-size: 4.2rem; line-height: 1; }
+.qr-logo { line-height: 0; margin-bottom: .6rem; }
+.qr-logo .logo-img { width: 42mm; max-width: 60%; margin: 0 auto; }
 .qr-lema { font-family: var(--f-titulo); font-style: italic; color: var(--tinta-suave); font-size: 1.05rem; }
 .qr-hoja .separador { width: 70%; margin: .9rem 0 1.1rem; }
 .qr-codigo { width: 58%; height: auto; }
@@ -547,7 +549,7 @@ html.sin-scroll { overflow: hidden; }
   }
   .cabecera-marca, [data-page="inicio"] .cabecera-marca { display: block; height: auto; padding: 0 .75rem; }
   [data-page="inicio"] .cabecera-lema { display: none; }
-  .logo { font-size: 4.4rem; }
+  .logo .logo-img { width: 9rem; }
   .cabecera-lema { display: block; font-family: var(--f-titulo); font-style: italic; font-size: 1.15rem; color: var(--tinta-suave); margin-top: .35rem; }
   .cabecera .separador { display: flex; margin: 1.75rem .75rem 1.25rem; }
   .cabecera nav { flex: 1; display: flex; flex-direction: column; }
@@ -613,7 +615,7 @@ html.sin-scroll { overflow: hidden; }
     margin-bottom: clamp(3.5rem, 7vh, 5rem);   /* sin alto mínimo: la foto 5:4 deja ya la portada a su medida (antes, ~200 px vacíos hasta "Nuestra carta") */
   }
   .hero-texto { text-align: left; }
-  .hero h1 { font-size: clamp(8rem, 12vw, 15rem); margin-left: -.06em; }
+  .hero h1 .logo-img { width: clamp(17rem, 22vw, 26rem); margin: 0; }
   .hero-lema { font-size: clamp(1.5rem, 1.8vw, 2rem); margin-top: 1.75rem; }
   .hero-acciones { justify-content: flex-start; margin-top: 2.5rem; }
   .hero-foto { margin: 0; justify-self: end; width: 100%; max-width: 44rem; }

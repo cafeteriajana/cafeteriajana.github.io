@@ -34,6 +34,10 @@
     for (var i = 0; i < C.alergenos.length; i++) if (C.alergenos[i].id === id) return C.alergenos[i];
     return { id: id, nombre: id };
   }
+  // Logo (2026-12-11): vector negro de la marca (letras JANA con la taza), sin el lema de abajo. El nombre va en el alt.
+  function logo(clase) {
+    return '<img class="logo-img' + (clase ? " " + clase : "") + '" src="img/logo-jana.svg" alt="' + esc(C.local.nombre) + '" width="1136" height="639">';
+  }
   function titulo(sec) { return esc(sec.titulo) + " <em>" + esc(sec.cursiva) + "</em>"; }
   function todosLosPlatos() {
     var out = [];
@@ -142,7 +146,7 @@
     }).join("");
     return '<header class="cabecera">' +
       '<div class="cabecera-marca"><a class="logo" href="index.html"' + (pagina === "inicio" ? ' aria-current="page"' : "") + ">" +
-      esc(C.local.nombre) + '</a><p class="cabecera-lema">' + esc(C.local.lema) + "</p></div>" +
+      logo() + '</a><p class="cabecera-lema">' + esc(C.local.lema) + "</p></div>" +
       I.separador() +
       '<nav aria-label="Secciones de la carta"><ul class="nav-lista">' + lis + "</ul></nav>" +
       (hoy ? '<div class="cabecera-horario"><p>' + esc(hoy) + '</p><a href="local.html#horario">Ver horario</a></div>' : "") +
@@ -407,7 +411,7 @@
     }).join("");
     marco(
       '<section class="hero">' +
-        '<div class="hero-texto"><h1>' + esc(C.local.nombre) + '</h1><p class="hero-lema">' + esc(C.local.lema) + "</p>" +
+        '<div class="hero-texto"><h1>' + logo() + '</h1><p class="hero-lema">' + esc(C.local.lema) + "</p>" +
         (hoy ? '<p class="pastilla">' + I.ui("reloj") + esc(hoy) + "</p>" : "") +
         '<div class="hero-acciones">' +
           (primera ? '<a class="boton" href="' + primera.pagina + '">Ver la carta' + I.ui("flecha") + "</a>" : "") +
@@ -618,7 +622,7 @@
     var ig = instagram();
     var urlLista = !/TU_USUARIO/.test(String(C.config.url || ""));
     app.innerHTML = '<main id="contenido" class="qr-pagina" tabindex="-1"><div class="qr-hoja">' +
-      '<p class="qr-logo">' + esc(C.local.nombre) + "</p>" +
+      '<p class="qr-logo">' + logo() + "</p>" +
       '<p class="qr-lema">' + esc(C.local.lema) + "</p>" +
       I.separador() +
       (urlLista ? '<img class="qr-codigo" src="img/qr.svg" alt="Código QR de la carta digital" width="300" height="300" onerror="JANA.qrPendiente(this)">' : qrPendienteHtml()) +
