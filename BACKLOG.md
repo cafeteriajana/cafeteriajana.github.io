@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Prueba de velocidad y móviles (2026-12-12):** 64 combinaciones (8 páginas × iPhone SE, 13 y 15 Pro Max y iPad Mini en WebKit; Pixel 5, Galaxy S9+, Galaxy S8 y un móvil de 320 px en Chrome): sin errores de consola, sin recursos 404, sin fotos rotas y sin desbordes horizontales. Velocidad (Pixel 5, CPU ×4 más lenta, servidor local SIN compresión; en GitHub Pages el texto va comprimido): 4G buena, primera pintura ~0,4 s y foto principal ~1,0 s; 4G lenta (Slow 4G), ~1,3 s y ~4,5 s; 3G, ~4 s y 17–24 s. Peso de la primera carga: ~0,8 MB en el inicio (la foto grande del Brunch, 181 KB, es lo más pesado), 0,8–1,2 MB en páginas de platos (en móvil de alta densidad se descargan las fotos de 1200 px, 80–170 KB cada una). Fuentes de Google Fonts con `display=swap` y `preconnect`. Mejora pendiente si se quiere más rapidez en 3G: variantes de 900 px y calidad WebP 72 (−20 % de peso). No probado: Safari/Chrome reales en móvil físico, Firefox, Android antiguos.
+
 **Bocadillos de embutido 2026-12-12:** la foto (`bocatas-embutido.png`) lleva jamón cocido y queso (el tipo 3); no hay foto de fuet ni chorizo. Textos catalanes por revisar (Entrepans d'embotit, fuet de gall dindi, xoriç).
 
 **Bocadillos 2026-12-12:** Adam dijo «dividiremos bocadillos en 2» y solo dio la parte vegetal; el Entrepà (6,50 €, foto del plato) queda como estaba. Confirmar si el Entrepà cambia de nombre o de tipo. Textos catalanes nuevos por revisar (Entrepans vegetals, Vegetal de tonyina/pollastre/alvocat/mediterrani).

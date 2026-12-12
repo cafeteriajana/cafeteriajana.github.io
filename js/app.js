@@ -73,7 +73,7 @@
     extra = extra || {};
     return '<img class="foto ' + (extra.clase || "") + '" src="' + esc(src) + '" alt="' + esc(alt) + '"' +
       (extra.srcset ? ' srcset="' + esc(extra.srcset) + '" sizes="' + esc(extra.sizes || "100vw") + '"' : "") +
-      ' width="' + (extra.ancho || 1200) + '" height="' + (extra.alto || 900) + '" loading="' + (extra.ansioso ? "eager" : "lazy") + '" decoding="async"' +
+      ' width="' + (extra.ancho || 1200) + '" height="' + (extra.alto || 900) + '" loading="' + (extra.ansioso ? "eager" : "lazy") + '"' + (extra.ansioso ? ' fetchpriority="high"' : "") + ' decoding="async"' +
        ' data-marcador="' + esc(extra.marcador != null ? extra.marcador : alt) + '"' +
       (extra.fallback ? ' data-fallback="' + esc(extra.fallback) + '"' : "") +
       ' onerror="JANA.sinFoto(this)">';
