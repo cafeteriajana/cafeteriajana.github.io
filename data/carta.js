@@ -16,6 +16,7 @@
  *   ("Nutella · Pistacho"); opcionesTitulo (opcional) va delante ("Incluye bebida:").
  *   Si el plato tiene opciones, no se pinta además la pastilla de "bebida".
  * - opciones: lista de textos; una opción con precio es { nombre: t(...), total: 3.00 } (lo que vale el pan con ese extra, precio TOTAL: pan + extra; el aceite, 2,00 €).
+ * - variantes también puede llevar `detalle` (t): texto pequeño bajo el nombre del tipo (ingredientes).
  * - variantes: [{ nombre: t(...), precio: 1.65 }, ...] → un producto con varios tipos y su precio ("Normal 1,65 € ·
  *   Integral 1,95 €"); el plato lleva precio: null.
  * - alergenosPendientes: true → alérgenos sin confirmar: alergenos va vacío y la web
@@ -41,7 +42,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-12g"
+    fotos: "2026-12-12h"
   },
 
   local: {
@@ -343,6 +344,28 @@ window.CARTA = {
           alt: t("Entrepà embolicat amb paper en un plat blanc amb amanida de cogombre, tomàquet, remolatxa i taronja, i dues salses",
                  "Bocadillo envuelto en papel en un plato blanco con ensalada de pepino, tomate, remolacha y naranja, y dos salsas",
                  "Sandwich wrapped in paper on a white plate with a salad of cucumber, tomato, beetroot and orange, and two sauces")
+        },
+        {
+          // Nuevo (2026-12-12, Adam): «Bocadillos vegetales», segunda parte de los bocadillos (el Entrepà sigue aparte). Cinco tipos con
+          // precio; los ingredientes de cada uno van en `detalle`.
+          id: "bocadillos-vegetales", nombre: t("Entrepans vegetals", "Bocadillos vegetales", "Salad sandwiches"), precio: null,
+          variantes: [
+            { nombre: t("Vegetal de tonyina", "Vegetal de atún", "Tuna salad"), precio: 4.50,
+              detalle: t("Tonyina, enciam, tomàquet, ou dur i maionesa.", "Atún, lechuga, tomate, huevo duro y mayonesa.", "Tuna, lettuce, tomato, hard-boiled egg and mayonnaise.") },
+            { nombre: t("Vegetal de pollastre", "Vegetal de pollo", "Chicken salad"), precio: 5.00,
+              detalle: t("Pollastre a la planxa, enciam, tomàquet i salsa de la casa.", "Pollo a la plancha, lechuga, tomate y salsa de la casa.", "Grilled chicken, lettuce, tomato and house sauce.") },
+            { nombre: t("Vegetal d'alvocat", "Vegetal de aguacate", "Avocado salad"), precio: 5.50,
+              detalle: t("Alvocat, tomàquet, rúcula i formatge.", "Aguacate, tomate, rúcula y queso.", "Avocado, tomato, arugula and cheese.") },
+            { nombre: t("Vegetal mediterrani", "Vegetal mediterráneo", "Mediterranean salad"), precio: 5.00,
+              detalle: t("Albergínia, pebrots rostits i formatge fos.", "Berenjena, pimientos asados y queso fundido.", "Aubergine, roasted peppers and melted cheese.") },
+            { nombre: t("Vegetal Jana", "Vegetal Jana", "Jana salad"), precio: 5.95,
+              detalle: t("Pollastre, alvocat i pastanaga ratllada.", "Pollo, aguacate y zanahoria rallada.", "Chicken, avocado and grated carrot.") }
+          ],
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Entrepà vegetal en pa de barra amb enciam, tomàquet, ceba vermella, cogombre, pastanaga i pebrot sobre un plat blanc",
+                 "Bocadillo vegetal en pan de barra con lechuga, tomate, cebolla roja, pepino, zanahoria y pimiento sobre un plato blanco",
+                 "Salad sandwich on a baguette with lettuce, tomato, red onion, cucumber, carrot and pepper on a white plate")
         },
         {
           id: "bikini", nombre: "Bikini", precio: null,

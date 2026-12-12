@@ -31,6 +31,7 @@ const FUENTES = {
   "bizcocho-chocolate": "aprobadas/bizcocho-chocolate.png",
   "mini-pizzas": "aprobadas/minipizza.png",
   "taco-frances": "aprobadas/taco-frances.png",
+  "bocadillos-vegetales": "aprobadas/bocatas.png",
   "bocadillo": "aprobadas/bocadillo.png",
   "magdalenas": "retocadas/IMG_9105.jpg",
   "roll-nutella-pistacho": "aprobadas/roll-foto.jpg",

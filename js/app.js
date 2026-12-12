@@ -442,7 +442,7 @@
   function precioHtml(p, clase) {
     if (vacio(p.variantes)) return '<p class="' + clase + '"><span class="sr">' + esc(X("precio")) + "</span>" + precio(p.precio) + "</p>";
     return '<div class="' + clase + ' precio-variantes' + (p.variantes.length > 3 ? " precio-lista" : "") + '"><span class="sr">' + esc(X("precio")) + "</span>" + p.variantes.map(function (v) {
-      return '<p><span class="variante-nombre">' + esc(tr(v.nombre)) + '</span> <span class="variante-precio">' + precio(v.precio) + "</span></p>";
+      return '<p><span class="variante-nombre">' + esc(tr(v.nombre)) + (v.detalle ? '<small class="variante-detalle">' + esc(tr(v.detalle)) + "</small>" : "") + '</span> <span class="variante-precio">' + precio(v.precio) + "</span></p>";
     }).join("") + "</div>";
   }
   // Opciones o sabores: etiquetas pequeñas bajo el nombre, siempre visibles ("Nutella · Pistacho").

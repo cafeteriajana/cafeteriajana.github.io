@@ -115,7 +115,7 @@ for (const s of CARTA.secciones) {
     if (p.precio !== null && !esPrecio(p.precio)) errores.push(`${donde}: precio no es un número ni null (${JSON.stringify(p.precio)})`);
     // variantes: un producto con varios tipos y su precio (el plato lleva precio: null).
     if (p.variantes !== undefined) {
-      if (!Array.isArray(p.variantes) || p.variantes.length < 2 || p.variantes.some((v) => !completo(v.nombre) || !esPrecio(v.precio))) errores.push(`${donde}: variantes debe ser una lista de al menos 2 con nombre (3 idiomas) y precio`);
+      if (!Array.isArray(p.variantes) || p.variantes.length < 2 || p.variantes.some((v) => !completo(v.nombre) || !esPrecio(v.precio) || (v.detalle !== undefined && !completo(v.detalle)))) errores.push(`${donde}: variantes debe ser una lista de al menos 2 con nombre (3 idiomas) y precio`);
       if (p.precio !== null) errores.push(`${donde}: con variantes el precio del plato va en null`);
     } else if (p.precio === null) avisos.push(`${donde}: sin precio (se muestra "Consultar")`);
     if (!Array.isArray(p.alergenos)) errores.push(`${donde}: alergenos debe ser una lista (aunque esté vacía)`);
