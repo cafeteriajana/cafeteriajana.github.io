@@ -450,7 +450,12 @@
     if (vacio(p.opciones)) return "";
     return '<p class="opciones">' + (vacio(p.opcionesTitulo) ? '<span class="sr">' + esc(X("opciones")) + "</span>" :
       '<span class="opciones-titulo">' + esc(tr(p.opcionesTitulo)) + "</span>") +
-      p.opciones.map(function (o) { return '<span class="opcion">' + esc(tr(o)) + "</span>"; }).join("") + "</p>";
+      p.opciones.map(function (o) {
+        // Opción con precio: { nombre, total } = lo que vale el pan con ese extra (precio total, no el suplemento)
+        var extra = o && o.total !== undefined && o.nombre !== undefined;
+        return '<span class="opcion">' + esc(tr(extra ? o.nombre : o)) +
+          (extra ? ' <span class="opcion-precio">(' + precio(o.total).replace(/\s/g, "\u00a0") + " " + esc(X("total")) + ")</span>" : "") + "</span>";
+      }).join("") + "</p>";
   }
   function cuerpoFicha(p) {
     var inc = vacio(p.incluye) ? "" :

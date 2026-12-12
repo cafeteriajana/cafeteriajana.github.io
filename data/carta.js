@@ -15,6 +15,7 @@
  * - opciones: [t(...), "Nutella"] → etiquetas pequeñas bajo el nombre, siempre visibles
  *   ("Nutella · Pistacho"); opcionesTitulo (opcional) va delante ("Incluye bebida:").
  *   Si el plato tiene opciones, no se pinta además la pastilla de "bebida".
+ * - opciones: lista de textos; una opción con precio es { nombre: t(...), total: 3.00 } (lo que vale el pan con ese extra, precio TOTAL; sin total = sin recargo).
  * - variantes: [{ nombre: t(...), precio: 1.65 }, ...] → un producto con varios tipos y su precio ("Normal 1,65 € ·
  *   Integral 1,95 €"); el plato lleva precio: null.
  * - alergenosPendientes: true → alérgenos sin confirmar: alergenos va vacío y la web
@@ -256,11 +257,11 @@ window.CARTA = {
           descripcion: t("Doblegada en quadrat.", "Doblada en cuadrado.", "Folded into a square."),
           opcionesTitulo: t("Farcit a escollir:", "Relleno a elegir:", "Filling of your choice:"),
           opciones: [
-            "Nutella",
-            t("Formatge cremós", "Queso crema", "Cream cheese"),
-            t("Formatge", "Queso", "Cheese"),
+            { nombre: "Nutella", total: 3.50 },
+            { nombre: t("Formatge cremós", "Queso crema", "Cream cheese"), total: 3.00 },
+            { nombre: t("Formatge", "Queso", "Cheese"), total: 3.00 },
             t("Oli d'oliva", "Aceite de oliva", "Olive oil"),
-            t("Mel", "Miel", "Honey")
+            { nombre: t("Mel", "Miel", "Honey"), total: 3.00 }
           ],
           alergenos: [], alergenosPendientes: true,
           webp: true,
@@ -295,11 +296,11 @@ window.CARTA = {
           descripcion: t("Tendre per dins i torrat per fora.", "Tierno por dentro y tostado por fuera.", "Soft inside, toasted outside."),
           opcionesTitulo: t("Farcit a escollir:", "Relleno a elegir:", "Filling of your choice:"),
           opciones: [
-            "Nutella",
-            t("Formatge cremós", "Queso crema", "Cream cheese"),
-            t("Formatge", "Queso", "Cheese"),
+            { nombre: "Nutella", total: 3.50 },
+            { nombre: t("Formatge cremós", "Queso crema", "Cream cheese"), total: 3.00 },
+            { nombre: t("Formatge", "Queso", "Cheese"), total: 3.00 },
             t("Oli d'oliva", "Aceite de oliva", "Olive oil"),
-            t("Mel", "Miel", "Honey")
+            { nombre: t("Mel", "Miel", "Honey"), total: 3.00 }
           ],
           alergenos: [], alergenosPendientes: true,
           webp: true,
