@@ -42,7 +42,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-12h"
+    fotos: "2026-12-12i"
   },
 
   local: {
@@ -366,6 +366,19 @@ window.CARTA = {
           alt: t("Entrepà vegetal en pa de barra amb enciam, tomàquet, ceba vermella, cogombre, pastanaga i pebrot sobre un plat blanc",
                  "Bocadillo vegetal en pan de barra con lechuga, tomate, cebolla roja, pepino, zanahoria y pimiento sobre un plato blanco",
                  "Salad sandwich on a baguette with lettuce, tomato, red onion, cucumber, carrot and pepper on a white plate")
+        },
+        {
+          // Nuevo (2026-12-12, Adam): bocadillos de embutido, todo halal («(halal)» en cada tipo). El «3@» del mensaje se leyó como 3 €.
+          id: "bocadillos-embutido", nombre: t("Entrepans d'embotit", "Bocadillos de embutido", "Cold cuts sandwiches"), precio: null,
+          variantes: [
+            { nombre: t("Entrepà de fuet de gall dindi (halal)", "Bocadillo de fuet de pavo (halal)", "Turkey fuet sandwich (halal)"), precio: 3.00 },
+            { nombre: t("Entrepà de xoriç (halal)", "Bocadillo de chorizo (halal)", "Chorizo sandwich (halal)"), precio: 3.00 }
+          ],
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Entrepà de pa de barra amb pernil dolç i formatge en un plat blanc",
+                 "Bocadillo de pan de barra con jamón cocido y queso en un plato blanco",
+                 "Baguette sandwich with cooked ham and cheese on a white plate")
         },
         {
           id: "bikini", nombre: "Bikini", precio: null,

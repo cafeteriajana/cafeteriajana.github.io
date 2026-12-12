@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Bocadillos de embutido 2026-12-12:** la foto (`bocatas-embutido.png`) lleva jamón cocido y queso, pero los tipos son fuet de pavo y chorizo: confirmar con la clienta o pedir otra foto. Precio «3@» leído como 3 €. Textos catalanes por revisar (Entrepans d'embotit, fuet de gall dindi, xoriç).
+
 **Bocadillos 2026-12-12:** Adam dijo «dividiremos bocadillos en 2» y solo dio la parte vegetal; el Entrepà (6,50 €, foto del plato) queda como estaba. Confirmar si el Entrepà cambia de nombre o de tipo. Textos catalanes nuevos por revisar (Entrepans vegetals, Vegetal de tonyina/pollastre/alvocat/mediterrani).
 
 **Fotos y productos nuevos 2026-12-12 (hecho):** Beldi, Brunch, Harcha, Msemen, Bikini (3 tipos con precio), Msemen farcit (6 tipos) y Sfenj (0,70 €, solo sábado y domingo); `config.fotos` = `2026-12-12b`. Pendiente de revisar con la clienta: nombre catalán «Msemen farcit» / «Bikini de la casa» → «De la casa», «Gall dindi i formatge», textos catalanes nuevos; el «Incluye» del Brunch dice «ou i formatge» y la foto nueva no lleva huevo; la foto del Bikini es pequeña (600 px); en ordenador el Msemen se queda con un hueco bajo el nombre porque la ficha de al lado (Msemen farcit) tiene seis precios.
