@@ -41,7 +41,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-12e"
+    fotos: "2026-12-12f"
   },
 
   local: {
@@ -365,7 +365,11 @@ window.CARTA = {
         {
           id: "mini-pizzas", nombre: t("Mini-pizzes", "Mini-pizzas", "Mini pizzas"), precio: 2.00,
           descripcion: t("Mini-pizzes artesanes fetes a mà.", "Mini-pizzas artesanales hechas a mano.", "Handmade artisan mini pizzas."),
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Mini-pizza amb formatge fos, tomàquet, olives negres, pebrot i alfàbrega sobre una post de fusta",
+                 "Mini-pizza con queso fundido, tomate, aceitunas negras, pimiento y albahaca sobre una tabla de madera",
+                 "Mini pizza with melted cheese, tomato, black olives, pepper and basil on a wooden board")
         },
         {
           id: "pastela-brewat", nombre: t("Pastela i brewat", "Pastela y brewat", "Pastela and brewat"), precio: 3.50,
