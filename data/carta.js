@@ -41,7 +41,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-12d"
+    fotos: "2026-12-12e"
   },
 
   local: {
@@ -193,12 +193,16 @@ window.CARTA = {
       intro: t("Les torrades del nostre Brunch Jana, també soltes, i la torrada francesa.",
                "Las tostadas de nuestro Brunch Jana, también sueltas, y la tostada francesa.",
                "The toasts from our Brunch Jana, also available on their own, and the French toast."),
-      // Fotos nuevas de la clienta (2026-12-11) en 4 tostadas; chocolate y plátano sigue sin foto (tarjeta de texto).
+      // Fotos nuevas de la clienta (2026-12-11) en 4 tostadas; chocolate y plátano con foto desde 2026-12-12.
       platos: [
         {
           id: "tostada-chocolate-platano", nombre: t("Xocolata i plàtan", "Chocolate y plátano", "Chocolate and banana"), precio: 6.95, pendiente: true,
           descripcion: t("Crema de cacau, plàtan, fruits vermells i nous.", "Crema de cacao, plátano, frutos rojos y nueces.", "Cocoa spread, banana, red berries and walnuts."),
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Torrada amb crema de cacau, plàtan, maduixes i nabius en una safata ovalada de fusta",
+                 "Tostada con crema de cacao, plátano, fresas y arándanos en una bandeja ovalada de madera",
+                 "Toast with cocoa spread, banana, strawberries and blueberries on an oval wooden tray")
         },
         {
           id: "tostada-tomate-huevo", nombre: t("Ou i formatge", "Huevo y queso", "Egg and cheese"), precio: 6.95,
@@ -409,7 +413,11 @@ window.CARTA = {
         },
         {
           id: "bizcocho-chocolate", nombre: t("Bescuit de xocolata", "Bizcocho de chocolate", "Chocolate sponge cake"), precio: 4.80,
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Bescuit de xocolata tallat en vuit porcions, cobert de xocolata i ametlla laminada, en un plat de vidre",
+                 "Bizcocho de chocolate cortado en ocho porciones, cubierto de chocolate y almendra laminada, en un plato de cristal",
+                 "Chocolate sponge cake cut into eight slices, covered in chocolate and flaked almonds, on a glass plate")
         },
         {
           id: "tortitas-pistacho", nombre: t("Pancakes de festuc", "Pancakes de pistacho", "Pistachio pancakes"), precio: 4.90,

@@ -27,6 +27,8 @@ const FUENTES = {
   "msemen-relleno": "aprobadas/msemen-relleno.jpg",
   "sfenj": "aprobadas/sfenj.jpg",
   "pastela-brewat": "aprobadas/brewat.jpg",
+  "tostada-chocolate-platano": "aprobadas/tostada-chocolate.jpg",
+  "bizcocho-chocolate": "aprobadas/bizcocho-chocolate.png",
   "bocadillo": "aprobadas/bocadillo.png",
   "magdalenas": "retocadas/IMG_9105.jpg",
   "roll-nutella-pistacho": "aprobadas/roll-foto.jpg",
