@@ -214,7 +214,7 @@ window.CARTA = {
                  "Rustic bread toast with cheese, avocado and two griddled eggs on a wooden board")
         },
         {
-          id: "tostada-salmon-aguacate", nombre: t("Salmó i alvocat", "Salmón y aguacate", "Salmon and avocado"), precio: 6.95,
+          id: "tostada-salmon-aguacate", nombre: t("Salmó i alvocat", "Salmón y aguacate", "Salmon and avocado"), precio: 7.50,
           descripcion: t("Alvocat, salmó fumat i llavors de rosella.", "Aguacate, salmón ahumado y semillas de amapola.", "Avocado, smoked salmon and poppy seeds."),
           alergenos: [], alergenosPendientes: true,
           webp: true,
