@@ -33,7 +33,6 @@ const FUENTES = {
   "taco-frances": "aprobadas/taco-frances.png",
   "bocadillos-vegetales": "aprobadas/bocatas.png",
   "bocadillos-embutido": "aprobadas/bocatas-embutido.png",
-  "bocadillo": "aprobadas/bocadillo.png",
   "magdalenas": "retocadas/IMG_9105.jpg",
   "roll-nutella-pistacho": "aprobadas/roll-foto.jpg",
   "tortitas-pistacho": "nuevas/tortitas-pistacho.jpg",

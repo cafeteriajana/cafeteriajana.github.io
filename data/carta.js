@@ -332,21 +332,13 @@ window.CARTA = {
       id: "salados", pagina: "salados.html",
       nav: t("Salats", "Salados", "Savoury"),
       titulo: t("Salats", "Salados", "Savoury"), cursiva: "",
-      meta: t("Entrepà, bikini, taco francès, mini-pizzes i pastela: el salat de Jana.",
-              "Bocadillo, bikini, taco francés, mini-pizzas y pastela: lo salado de Jana.",
-              "Sandwich, bikini, French tacos, mini pizzas and pastela: Jana's savoury dishes."),
+      meta: t("Entrepans vegetals i d'embotit, bikini, taco francès, mini-pizzes i pastela: el salat de Jana.",
+              "Bocadillos vegetales y de embutido, bikini, taco francés, mini-pizzas y pastela: lo salado de Jana.",
+              "Salad and cold cuts sandwiches, bikini, French tacos, mini pizzas and pastela: Jana's savoury dishes."),
       intro: t("Entrepans, bikinis i salats.", "Bocadillos, bikinis y salados.", "Sandwiches, bikinis and savoury bites."),
       platos: [
         {
-          id: "bocadillo", nombre: t("Entrepà", "Bocadillo", "Sandwich"), precio: 6.50,
-          alergenos: [], alergenosPendientes: true,
-          webp: true,
-          alt: t("Entrepà embolicat amb paper en un plat blanc amb amanida de cogombre, tomàquet, remolatxa i taronja, i dues salses",
-                 "Bocadillo envuelto en papel en un plato blanco con ensalada de pepino, tomate, remolacha y naranja, y dos salsas",
-                 "Sandwich wrapped in paper on a white plate with a salad of cucumber, tomato, beetroot and orange, and two sauces")
-        },
-        {
-          // Nuevo (2026-12-12, Adam): «Bocadillos vegetales», segunda parte de los bocadillos (el Entrepà sigue aparte). Cinco tipos con
+          // Nuevo (2026-12-12, Adam): «Bocadillos vegetales», los bocadillos de Salados son solo vegetales y de embutido (el Entrepà de 6,50 € se borró el 2026-12-12). Cinco tipos con
           // precio; los ingredientes de cada uno van en `detalle`.
           id: "bocadillos-vegetales", nombre: t("Entrepans vegetals", "Bocadillos vegetales", "Salad sandwiches"), precio: null,
           variantes: [
