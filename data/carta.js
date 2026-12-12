@@ -92,9 +92,9 @@ window.CARTA = {
       meta: t("Ftor, Beldi i Brunch Jana: esmorzars marroquins amb cafè o te inclòs.",
               "Ftor, Beldi y Brunch Jana: desayunos marroquíes con café o té incluido.",
               "Ftor, Beldi and Brunch Jana: Moroccan breakfasts with coffee or tea included."),
-      intro: t("Quatre fórmules per començar el dia, totes amb beguda, i el nostre Jana Bowl.",
-               "Cuatro fórmulas para empezar el día, todas con bebida, y nuestro Jana Bowl.",
-               "Four ways to start the day, all with a drink, and our Jana Bowl."),
+      intro: t("El plaer de començar bé el dia.",
+               "El placer de empezar bien el día.",
+               "The pleasure of starting the day well."),
       // Orden de Adam (2026-12-11): las cuatro fórmulas y Jana Bowl el último, aunque se mezclen fichas con foto y sin foto.
       ordenFijo: true,
       platos: [
