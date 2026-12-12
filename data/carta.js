@@ -55,10 +55,28 @@ window.CARTA = {
         "Jana is a Moroccan breakfast and brunch café: msemen, harcha, baghrir and mint tea to start the day. Very soon we will tell you our story."),
       pendiente: true
     },
-    direccion: "",
-    mapsUrl: "",
-    telefono: "",
-    instagram: "",
+    // Datos reales (2026-12-12, Adam): se usan en la sección «Vine a visitar-nos» del inicio.
+    direccion: "Avinguda de Jaume I, 348, Terrassa, Barcelona",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Avinguda+de+Jaume+I+348+Terrassa+Barcelona",
+    telefono: "+34 668 54 53 13",
+    instagram: "jana.Terrassa",
+    // Sección del inicio «Vine a visitar-nos» (textos tal como los pasó Adam; el horario estructurado de abajo sigue pendiente).
+    visita: {
+      titulo: t("Vine a visitar-nos", "Ven a visitarnos", "Come and visit us"),
+      lema: t("Petits plaers, grans moments.", "Pequeños placeres, grandes momentos.", "Small pleasures, big moments."),
+      horarioT: t("Horari d'obertura", "Horario de apertura", "Opening hours"),
+      horario: [
+        { dias: t("De dimarts a dissabte", "De martes a sábado", "Tuesday to Saturday"), horas: "9.00 – 20.30 h" },
+        { dias: t("Diumenge", "Domingo", "Sunday"), horas: "9.00 – 14.00 h" },
+        { dias: t("Dilluns", "Lunes", "Monday"), cerrado: t("Tancat", "Cerrado", "Closed") }
+      ],
+      dondeT: t("On som", "Dónde estamos", "Find us"),
+      direccion: ["Avinguda de Jaume I, 348", "Terrassa, Barcelona"],
+      contactoT: t("Contacte i reserves", "Contacto y reservas", "Contact and bookings"),
+      telefonoT: t("Telèfon i WhatsApp", "Teléfono y WhatsApp", "Phone and WhatsApp"),
+      instagramT: t("Segueix-nos a Instagram", "Síguenos en Instagram", "Follow us on Instagram"),
+      firma: t("JANA · Cafè, brunch i molt més.", "JANA · Café, brunch y mucho más.", "JANA · Coffee, brunch and much more.")
+    },
     wifi: null,      // true / false; null = no se muestra
     terraza: null,   // true / false; null = no se muestra
     fotos: [],   // fotos del local: pendientes (img/local/<nombre>.jpg); vacío = no se muestra el apartado

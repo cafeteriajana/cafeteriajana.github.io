@@ -245,7 +245,7 @@
     var reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducir || repintado || !("IntersectionObserver" in window)) return;
     document.documentElement.classList.add("anima");
-    var titulos = [].slice.call(app.querySelectorAll(".titular, .bloque-titulo, .indice-titulo"));
+    var titulos = [].slice.call(app.querySelectorAll(".titular, .bloque-titulo, .indice-titulo, .visita"));
     var grupo = [].slice.call(app.querySelectorAll(".ficha, .secciones > li"));
     titulos.forEach(function (t) { t.classList.add("aparece"); });
     grupo.forEach(function (f) { f.classList.add("aparece"); });
@@ -514,10 +514,38 @@
         '<a class="destacado" href="alergenos.html"><span>' + esc(X("navAlergenos")) + "<small>" + esc(todosLosPlatos().every(function (x) { return x.plato.alergenosPendientes; }) ? X("pendientes") : X("filtra")) + '</small></span>' + I.ui("flecha") + "</a>" +
         (vacio(C.local.fotos) ? "" :   // sin fotos del local, "El local" no se enseña (como en el menú)
           '<a class="destacado" href="local.html"><span>' + esc(X("navLocal")) + "<small>" + esc(resumenLocal()) + "</small></span>" + I.ui("flecha") + "</a>") +
-      "</div>"
+      "</div>" +
+      visita()
     );
     avisosConsola();
   };
+
+  // Sección «Vine a visitar-nos» del inicio: horario, dirección, contacto e Instagram en cuatro bloques cortos con icono.
+  function visita() {
+    var L = C.local, V = L.visita;
+    if (!V) return "";
+    var tel = String(L.telefono || "").replace(/[^\d+]/g, ""), ig = instagram();
+    var bloque = function (icono, titulo, cuerpo) {
+      return '<div class="visita-bloque"><span class="visita-icono" aria-hidden="true">' + I.ui(icono) + "</span>" +
+        '<h3 class="visita-etiqueta">' + esc(tr(titulo)) + "</h3>" + cuerpo + "</div>";
+    };
+    var horas = '<dl class="visita-horas">' + V.horario.map(function (h) {
+      return "<div><dt>" + esc(tr(h.dias)) + "</dt><dd>" + (h.cerrado ? esc(tr(h.cerrado)) : esc(h.horas)) + "</dd></div>";
+    }).join("") + "</dl>";
+    var donde = '<p class="visita-dato">' + V.direccion.map(esc).join("<br>") + "</p>" +
+      (vacio(L.mapsUrl) ? "" : '<a class="visita-enlace" href="' + esc(L.mapsUrl) + '" target="_blank" rel="noopener">' + esc(X("llegar")) + "</a>");
+    var contacto = '<p class="visita-dato"><span class="visita-pequeno">' + esc(tr(V.telefonoT)) + '</span><br><a href="tel:' + esc(tel) + '">' + esc(L.telefono) + "</a></p>" +
+      '<a class="visita-enlace" href="https://wa.me/' + esc(tel.replace(/^\+/, "")) + '" target="_blank" rel="noopener">WhatsApp</a>';
+    var insta = ig ? '<p class="visita-dato"><a href="' + esc(ig.url) + '" target="_blank" rel="noopener">' + esc(ig.usuario) + "</a></p>" : "";
+    return '<section class="visita" aria-labelledby="visita-titulo">' +
+      '<div class="visita-cab"><h2 id="visita-titulo" class="visita-titulo">' + esc(tr(V.titulo)) + '</h2><p class="visita-lema">' + esc(tr(V.lema)) + "</p></div>" +
+      I.separador() +
+      '<div class="visita-rejilla">' +
+        bloque("reloj", V.horarioT, horas) + bloque("mapa", V.dondeT, donde) + bloque("telefono", V.contactoT, contacto) +
+        (ig ? bloque("instagram", V.instagramT, insta) : "") +
+      "</div>" +
+      '<p class="visita-firma">' + esc(tr(V.firma)) + "</p></section>";
+  }
 
   // Subtítulo de "El local" según los datos que existan (no promete horario ni contacto vacíos).
   function resumenLocal() {
