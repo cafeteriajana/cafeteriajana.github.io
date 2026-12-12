@@ -368,11 +368,13 @@ window.CARTA = {
                  "Salad sandwich on a baguette with lettuce, tomato, red onion, cucumber, carrot and pepper on a white plate")
         },
         {
-          // Nuevo (2026-12-12, Adam): bocadillos de embutido, todo halal («(halal)» en cada tipo). El «3@» del mensaje se leyó como 3 €.
+          // Nuevo (2026-12-12, Adam): bocadillos de embutido, todo halal («(halal)» en cada tipo). Cuatro tipos (datos de Adam; el «3@» del primer mensaje era 3 €).
           id: "bocadillos-embutido", nombre: t("Entrepans d'embotit", "Bocadillos de embutido", "Cold cuts sandwiches"), precio: null,
           variantes: [
             { nombre: t("Entrepà de fuet de gall dindi (halal)", "Bocadillo de fuet de pavo (halal)", "Turkey fuet sandwich (halal)"), precio: 3.00 },
-            { nombre: t("Entrepà de xoriç (halal)", "Bocadillo de chorizo (halal)", "Chorizo sandwich (halal)"), precio: 3.00 }
+            { nombre: t("Entrepà de xoriç (halal)", "Bocadillo de chorizo (halal)", "Chorizo sandwich (halal)"), precio: 3.00 },
+            { nombre: t("Entrepà de pernil dolç i formatge (halal)", "Bocadillo de jamón dulce y queso (halal)", "Cooked ham and cheese sandwich (halal)"), precio: 3.50 },
+            { nombre: t("Entrepà de formatge (halal)", "Bocadillo de queso (halal)", "Cheese sandwich (halal)"), precio: 3.00 }
           ],
           alergenos: [], alergenosPendientes: true,
           webp: true,

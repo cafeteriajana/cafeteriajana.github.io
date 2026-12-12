@@ -1,7 +1,7 @@
 # BACKLOG
 
 ## >RESUME HERE
-**Bocadillos de embutido 2026-12-12:** la foto (`bocatas-embutido.png`) lleva jamón cocido y queso, pero los tipos son fuet de pavo y chorizo: confirmar con la clienta o pedir otra foto. Precio «3@» leído como 3 €. Textos catalanes por revisar (Entrepans d'embotit, fuet de gall dindi, xoriç).
+**Bocadillos de embutido 2026-12-12:** la foto (`bocatas-embutido.png`) lleva jamón cocido y queso (el tipo 3); no hay foto de fuet ni chorizo. Textos catalanes por revisar (Entrepans d'embotit, fuet de gall dindi, xoriç).
 
 **Bocadillos 2026-12-12:** Adam dijo «dividiremos bocadillos en 2» y solo dio la parte vegetal; el Entrepà (6,50 €, foto del plato) queda como estaba. Confirmar si el Entrepà cambia de nombre o de tipo. Textos catalanes nuevos por revisar (Entrepans vegetals, Vegetal de tonyina/pollastre/alvocat/mediterrani).
 
