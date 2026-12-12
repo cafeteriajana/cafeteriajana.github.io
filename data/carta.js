@@ -158,6 +158,7 @@ window.CARTA = {
           descripcion: t("L'autèntic esmorzar tradicional marroquí.", "El auténtico desayuno tradicional marroquí.", "The authentic traditional Moroccan breakfast."),
           incluye: [
             "Msemen", "Harcha",
+            t("Ou", "Huevo", "Egg"),
             t("Olives", "Aceitunas", "Olives"),
             t("Mel", "Miel", "Honey"),
             t("Melmelada", "Mermelada", "Jam"),
