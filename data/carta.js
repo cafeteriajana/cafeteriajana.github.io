@@ -191,7 +191,7 @@ window.CARTA = {
       // Fotos nuevas de la clienta (2026-12-11) en 4 tostadas; chocolate y plátano sigue sin foto (tarjeta de texto).
       platos: [
         {
-          id: "tostada-chocolate-platano", nombre: t("Xocolata i plàtan", "Chocolate y plátano", "Chocolate and banana"), precio: 4.50, pendiente: true,
+          id: "tostada-chocolate-platano", nombre: t("Xocolata i plàtan", "Chocolate y plátano", "Chocolate and banana"), precio: 6.95, pendiente: true,
           descripcion: t("Crema de cacau, plàtan, fruits vermells i nous.", "Crema de cacao, plátano, frutos rojos y nueces.", "Cocoa spread, banana, red berries and walnuts."),
           alergenos: [], alergenosPendientes: true
         },
@@ -223,7 +223,7 @@ window.CARTA = {
                  "Toast with tuna, avocado, rocket and black olives on an oval wooden tray")
         },
         {
-          id: "tostada-francesa", nombre: t("Torrada francesa", "Tostada francesa", "French toast"), precio: 6.95,
+          id: "tostada-francesa", nombre: t("Torrada francesa", "Tostada francesa", "French toast"), precio: 7.00,
           descripcion: t("Dues torrades de brioix daurat amb plàtan, fruits vermells, mel i festuc.",
                          "Dos tostadas de brioche dorado con plátano, frutos rojos, miel y pistacho.",
                          "Two slices of golden brioche toast with banana, red berries, honey and pistachio."),
@@ -247,7 +247,7 @@ window.CARTA = {
                "The breads of a Moroccan breakfast, to order on their own."),
       platos: [
         {
-          id: "msemen", nombre: "Msemen", precio: 2.50, pendiente: true,
+          id: "msemen", nombre: "Msemen", precio: 1.80, pendiente: true,
           explica: t("Coca fullada a la planxa.", "Torta hojaldrada a la plancha.", "Flaky flatbread cooked on the griddle."),
           descripcion: t("Doblegada en quadrat.", "Doblada en cuadrado.", "Folded into a square."),
           opcionesTitulo: t("Farcit a escollir:", "Relleno a elegir:", "Filling of your choice:"),
@@ -265,7 +265,7 @@ window.CARTA = {
                  "Msemen folded into squares, golden from the griddle, stacked in a basket")
         },
         {
-          id: "harcha", nombre: "Harcha", precio: 2.50, pendiente: true,
+          id: "harcha", nombre: "Harcha", precio: 1.80, pendiente: true,
           explica: t("Pa de sèmola.", "Pan de sémola.", "Semolina bread."),
           descripcion: t("Tendre per dins i torrat per fora.", "Tierno por dentro y tostado por fuera.", "Soft inside, toasted outside."),
           opcionesTitulo: t("Farcit a escollir:", "Relleno a elegir:", "Filling of your choice:"),
