@@ -40,7 +40,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-12b"
+    fotos: "2026-12-12c"
   },
 
   local: {
@@ -364,7 +364,11 @@ window.CARTA = {
         },
         {
           id: "pastela-brewat", nombre: t("Pastela i brewat", "Pastela y brewat", "Pastela and brewat"), precio: 3.50,
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Plat de fusta ple de brewats triangulars de pasta fil·lo daurada",
+                 "Plato de madera lleno de brewats triangulares de masa filo dorada",
+                 "Wooden dish full of triangular golden filo-pastry brewat")
         }
       ]
     },
