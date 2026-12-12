@@ -448,14 +448,18 @@
   // Opciones o sabores: etiquetas pequeñas bajo el nombre, siempre visibles ("Nutella · Pistacho").
   function opciones(p) {
     if (vacio(p.opciones)) return "";
-    return '<p class="opciones">' + (vacio(p.opcionesTitulo) ? '<span class="sr">' + esc(X("opciones")) + "</span>" :
-      '<span class="opciones-titulo">' + esc(tr(p.opcionesTitulo)) + "</span>") +
-      p.opciones.map(function (o) {
-        // Opción con precio: { nombre, total } = lo que vale el pan con ese extra (precio total, no el suplemento)
+    var titulo = vacio(p.opcionesTitulo) ? '<span class="sr">' + esc(X("opciones")) + "</span>" : '<span class="opciones-titulo">' + esc(tr(p.opcionesTitulo)) + "</span>";
+    var conPrecio = p.opciones.some(function (o) { return o && o.total !== undefined && o.nombre !== undefined; });
+    if (conPrecio) {
+      // Extras con precio (Msemen, Harcha): lista a todo el ancho, nombre a la izquierda y precio TOTAL (pan + extra) a la derecha,
+      // con la misma letra de precio que el del producto. Una opción { nombre, total } lleva precio; sin total = sin recargo.
+      return '<div class="opciones opciones-precios">' + titulo + "<ul>" + p.opciones.map(function (o) {
         var extra = o && o.total !== undefined && o.nombre !== undefined;
-        return '<span class="opcion">' + esc(tr(extra ? o.nombre : o)) +
-          (extra ? ' <span class="opcion-precio">(' + precio(o.total).replace(/\s/g, "\u00a0") + " " + esc(X("total")) + ")</span>" : "") + "</span>";
-      }).join("") + "</p>";
+        return "<li><span>" + esc(tr(extra ? o.nombre : o)) + "</span>" + (extra ? '<span class="opcion-total">' + precio(o.total) + "</span>" : "") + "</li>";
+      }).join("") + "</ul></div>";
+    }
+    return '<p class="opciones">' + titulo +
+      p.opciones.map(function (o) { return '<span class="opcion">' + esc(tr(o)) + "</span>"; }).join("") + "</p>";
   }
   function cuerpoFicha(p) {
     var inc = vacio(p.incluye) ? "" :

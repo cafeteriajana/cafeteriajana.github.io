@@ -168,7 +168,12 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 .ficha-explica { font: italic 500 1.15rem/1.3 var(--f-titulo); margin: 0 0 .3rem; }
 /* Opciones o sabores: etiquetas pequeñas bajo el nombre, siempre visibles ("Nutella · Pistacho"). */
 .opciones { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 0; margin: .15rem 0 .55rem; font-size: .88rem; line-height: 1.35; letter-spacing: .01em; color: var(--chocolate); }
-.opcion-precio { color: var(--tinta-suave); font-size: .85em; }
+/* Extras con precio total: lista a todo el ancho, nombre a la izquierda y precio (letra de precio) a la derecha */
+.opciones-precios { display: block; }
+.opciones-precios ul { list-style: none; margin: .25rem 0 0; padding: 0; }
+.opciones-precios li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .2rem 0; border-bottom: 1px solid var(--crema); font-size: 1rem; }
+.opciones-precios li:last-child { border-bottom: 0; }
+.opcion-total { font-family: var(--f-precio); font-size: 1.3rem; letter-spacing: .02em; line-height: 1.15; }
 .opciones-titulo { color: var(--tinta-suave); margin-right: .4em; }
 .opcion { font-weight: 500; white-space: nowrap; }
 .opcion:not(:last-child)::after { content: "·"; margin: 0 .45em; color: var(--tinta-suave); font-weight: 400; }   /* el punto se queda al final de la línea si salta */
