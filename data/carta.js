@@ -192,9 +192,9 @@ window.CARTA = {
       meta: t("Torrades de xocolata i plàtan, ou i formatge, salmó i alvocat, i tonyina.",
               "Tostadas de chocolate y plátano, huevo y queso, salmón y aguacate, y atún.",
               "Toasts with chocolate and banana, egg and cheese, salmon and avocado, and tuna."),
-      intro: t("Les torrades del nostre Brunch Jana, també soltes, i la torrada francesa.",
-               "Las tostadas de nuestro Brunch Jana, también sueltas, y la tostada francesa.",
-               "The toasts from our Brunch Jana, also available on their own, and the French toast."),
+      intro: t("Les nostres opcions de torrades grans amb pa rústic.",
+               "Nuestras opciones de tostadas grandes con pan rústico.",
+               "Our options of large toasts on rustic bread."),
       // Fotos nuevas de la clienta (2026-12-11) en 4 tostadas; chocolate y plátano con foto desde 2026-12-12.
       platos: [
         {
