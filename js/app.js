@@ -84,8 +84,8 @@
   var SIZES_FICHA = "(min-width: 960px) 420px, (min-width: 600px) 50vw, 100vw";
   var SIZES_BOTON = "(min-width: 960px) 160px, 120px";
   // Foto COMPLETA en un rectángulo de esquinas redondeadas (sin recorte); --r = ancho / alto. Las bebidas con fondo transparente llevan crema detrás.
-  function enMarco(html, p) {
-    var d = dims(p);
+  function enMarco(html, p, completa) {
+    var d = completa ? dimsGrande(p) : dims(p);
     return html ? '<span class="foto-marco' + (p && p.transparente ? " transparente" : "") + '" style="--r:' + (d[0] / d[1]).toFixed(4) + '">' + html + "</span>" : "";
   }
   // Tamaño (ancho, alto) de la foto grande de cada plato (data/fotos.js, lo genera npm run fotos-completas).
@@ -100,6 +100,11 @@
     extra = extra || {};
     if (!p.webp) return "";
     var base = "img/platos/" + p.id;
+    if (extra.completa && !p.transparente) {   // la foto original completa (portada): un solo archivo de 1200 px
+      var g = dimsGrande(p);
+      extra.ancho = g[0]; extra.alto = g[1];
+      return foto(base + "-completa-1200.webp" + V, alt, extra);
+    }
     var d = dims(p);
     extra.srcset = base + "-600.webp" + V + " 600w, " + base + "-1200.webp" + V + " " + d[0] + "w";
     extra.ancho = d[0]; extra.alto = d[1];
@@ -491,7 +496,7 @@
           '<a class="boton boton-claro" href="alergenos.html">' + esc(X("navAlergenos")) + "</a>" +
         "</div></div>" +
         (portada ? '<div class="hero-foto">' +
-          enMarco(fotoPlato(portada, tr(portada.alt) || tr(portada.nombre), { marcador: "", ansioso: true, sizes: "(min-width: 960px) 44rem, 100vw" }), portada) +
+          enMarco(fotoPlato(portada, tr(portada.alt) || tr(portada.nombre), { marcador: "", ansioso: true, completa: true, sizes: "(min-width: 960px) 44rem, 100vw" }), portada, true) +
         "</div>" : "") +
       "</section>" +
       '<section class="indice" aria-labelledby="indice-titulo"><h2 id="indice-titulo" class="indice-titulo">' + X("nuestraCartaH") + "</h2>" +

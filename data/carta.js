@@ -40,7 +40,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-12c"
+    fotos: "2026-12-12d"
   },
 
   local: {

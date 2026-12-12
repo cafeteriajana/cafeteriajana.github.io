@@ -645,6 +645,8 @@ html.sin-scroll { overflow: hidden; }
 .foto-marco.transparente { aspect-ratio: 5 / 4; }
 /* Foto ampliada: la proporción real de la foto (--r), nunca 4:3 ni recortada */
 .zoom .foto-marco, .zoom .foto-marco.transparente { aspect-ratio: var(--r, 1.25); }
+/* Portada: la foto original completa, con su proporción real */
+.hero .foto-marco, .hero .foto-marco > .foto { aspect-ratio: var(--r, 1.25); }
 
 /* Pantalla ancha: tres columnas si la sección tiene 3 platos (desde 1440: antes, la foto queda pequeña) */
 @media (min-width: 1440px) {

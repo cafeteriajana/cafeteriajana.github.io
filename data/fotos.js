@@ -17,7 +17,7 @@ window.FOTOS = {
   "bikini": [599, 449],
   "pastela-brewat": [1200, 900],
   "magdalenas": [1165, 874],
-  "roll-nutella-pistacho": [1200, 900],
+  "roll-nutella-pistacho": [1031, 773],
   "tortitas-pistacho": [1200, 900],
   "minidulces": [1085, 814],
   "cheesecake": [1200, 900],

@@ -36,9 +36,9 @@ const FUENTES = {
   "crepe": "aprobadas/crepe.jpg"
 };
 const RATIO = 4 / 3;
-const FOCO = { "yogur-granola": [0.5, 0.45], "tortitas-pistacho": [0.5, 0.55], "minidulces": [0.5, 0.58] };
+const FOCO = { "yogur-granola": [0.5, 0.45], "tortitas-pistacho": [0.5, 0.55], "roll-nutella-pistacho": [0.5, 0.22], "minidulces": [0.5, 0.58] };
 // Collage de varios productos: se recorta el panel que mejor representa el plato (alto = fracción del alto de la foto); la foto ampliada enseña el collage entero.
-const PANEL = { "bikini": 0.31 };
+const PANEL = { "bikini": 0.31, "roll-nutella-pistacho": 0.44 };
 const solo = process.argv.includes("--solo") ? process.argv[process.argv.indexOf("--solo") + 1].split(",") : null;
 const { CARTA } = cargar();
 const platos = CARTA.secciones.flatMap((s) => s.platos).filter((p) => p.webp);
