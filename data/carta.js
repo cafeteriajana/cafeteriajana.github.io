@@ -40,7 +40,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-11j"
+    fotos: "2026-12-12a"
   },
 
   local: {
@@ -112,9 +112,9 @@ window.CARTA = {
           opciones: [t("Cafè", "Café", "Coffee"), t("Te marroquí", "Té marroquí", "Moroccan tea")],
           alergenos: [], alergenosPendientes: true,
           webp: true,
-          alt: t("Brunch Jana vist des de dalt: safata de fusta rodona amb quatre torrades (xocolata i plàtan, tonyina, ou, salmó i alvocat), iogurt amb fruits vermells, suc de taronja i olives",
-                 "Brunch Jana visto desde arriba: bandeja de madera redonda con cuatro tostadas (chocolate y plátano, atún, huevo, salmón y aguacate), yogur con frutos rojos, zumo de naranja y aceitunas",
-                 "Brunch Jana seen from above: round wooden board with four toasts (chocolate and banana, tuna, egg, salmon and avocado), yogurt with red berries, orange juice and olives")
+          alt: t("Brunch Jana vist des de dalt: safata de fusta rodona amb quatre torrades (salmó i alvocat, dues de tonyina amb tomàquet, xocolata i plàtan), iogurt amb granola i maduixa, suc de taronja i olives",
+                 "Brunch Jana visto desde arriba: bandeja de madera redonda con cuatro tostadas (salmón y aguacate, dos de atún con tomate, chocolate y plátano), yogur con granola y fresa, zumo de naranja y aceitunas",
+                 "Brunch Jana seen from above: round wooden board with four toasts (salmon and avocado, two with tuna and tomato, chocolate and banana), yogurt with granola and strawberry, orange juice and olives")
         },
         {
           id: "mini-brunch-jana", nombre: "Mini Brunch Jana", precio: 9.95,
@@ -165,7 +165,11 @@ window.CARTA = {
           bebida: t("cafè o te marroquí", "café o té marroquí", "coffee or Moroccan tea"),
           opcionesTitulo: t("Inclou beguda:", "Incluye bebida:", "Drink included:"),
           opciones: [t("Cafè", "Café", "Coffee"), t("Te marroquí", "Té marroquí", "Moroccan tea")],
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Beldi: safata de fusta amb msemen, harcha, pernil, ou a la paella, mel, melmelada, formatge cremós i olives",
+                 "Beldi: bandeja de madera con msemen, harcha, jamón, huevo a la sartén, miel, mermelada, queso crema y aceitunas",
+                 "Beldi: wooden board with msemen, harcha, ham, a pan-fried egg, honey, jam, cream cheese and olives")
         },
         {
           id: "yogur-granola", nombre: "Jana Bowl", precio: 9.00,
@@ -276,7 +280,11 @@ window.CARTA = {
             t("Oli d'oliva", "Aceite de oliva", "Olive oil"),
             t("Mel", "Miel", "Honey")
           ],
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Cistell ple de harchas rodones, daurades i cruixents de sèmola",
+                 "Cesta llena de harchas redondas, doradas y con sémola crujiente",
+                 "Basket full of round golden harcha with crunchy semolina")
         }
       ]
     },
@@ -299,7 +307,11 @@ window.CARTA = {
         },
         {
           id: "bikini", nombre: "Bikini", precio: 4.80,
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Tres bikinis a la planxa en plats blancs: de tomàquet i mozzarella, de pernil dolç i formatge, i de formatge",
+                 "Tres bikinis a la plancha en platos blancos: de tomate y mozzarella, de jamón y queso, y de queso",
+                 "Three grilled bikini sandwiches on white plates: tomato and mozzarella, ham and cheese, and cheese")
         },
         {
           id: "taco-frances", nombre: t("Taco francès", "Taco francés", "French tacos"), precio: 7.95,

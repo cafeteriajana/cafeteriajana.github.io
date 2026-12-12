@@ -12,7 +12,7 @@ import sharp from "sharp";
 import { cargar, raiz } from "./cargar-carta.mjs";
 
 const FUENTES = {
-  "brunch-jana": "aprobadas/brunch-jana-nueva.jpg",
+  "brunch-jana": "aprobadas/brunch-jana-nueva-2.jpg",
   "mini-brunch-jana": "aprobadas/mini-brunch-jana.jpg",
   "yogur-granola": "aprobadas/yogur-granola.jpg",
   "ftor": "aprobadas/ftor-nueva-2.jpg",
@@ -20,7 +20,10 @@ const FUENTES = {
   "tostada-francesa": "aprobadas/tostada-francesa-nueva.jpg",
   "tostada-tomate-huevo": "aprobadas/tostada-huevo.jpg",
   "tostada-salmon-aguacate": "aprobadas/tostada-salmon.jpg",
-  "msemen": "aprobadas/msemen.jpg",
+  "msemen": "aprobadas/msemen-nueva.jpg",
+  "desayuno-beldi": "aprobadas/beldi-nueva.jpg",
+  "harcha": "aprobadas/harcha.jpg",
+  "bikini": "aprobadas/bikini.jpg",
   "bocadillo": "aprobadas/bocadillo.png",
   "magdalenas": "retocadas/IMG_9105.jpg",
   "roll-nutella-pistacho": "aprobadas/roll-foto.jpg",
@@ -31,6 +34,8 @@ const FUENTES = {
 };
 const RATIO = 4 / 3;
 const FOCO = { "yogur-granola": [0.5, 0.45], "tortitas-pistacho": [0.5, 0.55], "minidulces": [0.5, 0.58] };
+// Collage de varios productos: se recorta el panel que mejor representa el plato (alto = fracción del alto de la foto); la foto ampliada enseña el collage entero.
+const PANEL = { "bikini": 0.31 };
 const solo = process.argv.includes("--solo") ? process.argv[process.argv.indexOf("--solo") + 1].split(",") : null;
 const { CARTA } = cargar();
 const platos = CARTA.secciones.flatMap((s) => s.platos).filter((p) => p.webp);
@@ -56,7 +61,8 @@ for (const p of platos) {
     const g = await sharp(path.join(carpeta, `${p.id}-completa-1200.webp`)).metadata(); grandes[p.id] = [g.width, g.height]; continue; }
   const rot = await sharp(orig).rotate().toBuffer();   // EXIF → orientación correcta
   const { width: W, height: H } = await sharp(rot).metadata();
-  const cw = W / H > RATIO ? Math.round(H * RATIO) : W, ch = W / H > RATIO ? H : Math.round(W / RATIO);
+  const AH = PANEL[p.id] ? Math.round(H * PANEL[p.id]) : null;
+  const cw = AH ? Math.round(AH * RATIO) : W / H > RATIO ? Math.round(H * RATIO) : W, ch = AH || (W / H > RATIO ? H : Math.round(W / RATIO));
   const [fx, fy] = FOCO[p.id] || [0.5, 0.5];
   const left = Math.max(0, Math.min(W - cw, Math.round(fx * W - cw / 2))), top = Math.max(0, Math.min(H - ch, Math.round(fy * H - ch / 2)));
   // Foto ampliada: la foto ORIGINAL COMPLETA (sin el recorte 4:3), solo redimensionada a 1200 px de ancho.
