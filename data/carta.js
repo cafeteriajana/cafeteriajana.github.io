@@ -41,7 +41,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-12f"
+    fotos: "2026-12-12g"
   },
 
   local: {
@@ -365,7 +365,11 @@ window.CARTA = {
             { nombre: t("Vedella", "Ternera", "Beef"), precio: 7.00 },
             { nombre: t("Mixt", "Mixto", "Mixed"), precio: 8.00 }
           ],
-          alergenos: [], alergenosPendientes: true
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Taco francès tallat per la meitat, gratinat a la planxa, farcit de pollastre, formatge fos, enciam i tomàquet, en un plat amb patates fregides al fons",
+                 "Taco francés cortado por la mitad, gratinado a la plancha, relleno de pollo, queso fundido, lechuga y tomate, en un plato con patatas fritas al fondo",
+                 "French tacos cut in half, grilled on the plancha, filled with chicken, melted cheese, lettuce and tomato, on a plate with fries behind")
         },
         {
           id: "mini-pizzas", nombre: t("Mini-pizzes", "Mini-pizzas", "Mini pizzas"), precio: 2.00,
