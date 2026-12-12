@@ -359,7 +359,12 @@ window.CARTA = {
                  "Three grilled bikini sandwiches on white plates: tomato and mozzarella, ham and cheese, and cheese")
         },
         {
-          id: "taco-frances", nombre: t("Taco francès", "Taco francés", "French tacos"), precio: 7.95,
+          id: "taco-frances", nombre: t("Taco francès", "Taco francés", "French tacos"), precio: null,
+          variantes: [
+            { nombre: t("Pollastre", "Pollo", "Chicken"), precio: 7.00 },
+            { nombre: t("Vedella", "Ternera", "Beef"), precio: 7.00 },
+            { nombre: t("Mixt", "Mixto", "Mixed"), precio: 8.00 }
+          ],
           alergenos: [], alergenosPendientes: true
         },
         {
