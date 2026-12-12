@@ -24,6 +24,8 @@ const FUENTES = {
   "desayuno-beldi": "aprobadas/beldi-nueva.jpg",
   "harcha": "aprobadas/harcha.jpg",
   "bikini": "aprobadas/bikini.jpg",
+  "msemen-relleno": "aprobadas/msemen-relleno.jpg",
+  "sfenj": "aprobadas/sfenj.jpg",
   "bocadillo": "aprobadas/bocadillo.png",
   "magdalenas": "retocadas/IMG_9105.jpg",
   "roll-nutella-pistacho": "aprobadas/roll-foto.jpg",

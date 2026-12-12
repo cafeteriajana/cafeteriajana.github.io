@@ -202,7 +202,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 .rejilla-texto { display: grid; gap: 1rem; grid-template-columns: 1fr; }
 .rejilla-texto.tras-fotos, .rejilla.tras-texto { margin-top: 2.25rem; }
 .ficha-texto { padding: 1.35rem 1.5rem 1.5rem; }
-.ficha-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.ficha-titulo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .ficha-texto h2 { padding-right: 0; margin-bottom: .45rem; }
 /* Precio en texto (sin sello ni caja), misma letra y alineación en fichas, tarjetas y lista */
 .ficha-precio {
@@ -687,6 +687,10 @@ body[data-page="qr"] { page: qr; }
 .precio-variantes .variante-nombre { font-family: var(--f-texto); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-suave); }
 .ficha-precio.precio-variantes { font-size: 1.45rem; line-height: 1.15; }
 .linea-precio.precio-variantes { line-height: 1.15; }
+/* Más de tres tipos (Msemen farcit): lista a todo el ancho bajo el nombre, tipo a la izquierda y precio a la derecha */
+.ficha-precio.precio-lista { flex: 1 0 100%; text-align: left; margin-top: .5rem; font-size: 1.3rem; }
+.precio-lista p { justify-content: space-between; white-space: normal; padding: .2rem 0; border-bottom: 1px solid var(--crema); }
+.precio-lista p:last-child { border-bottom: 0; }
 
 /* ---------- Pantalla de carga de la portada (bloque generado en index.html por npm run entrada) ----------
    El logo negro sobre el crema, centrado; el crema tiene un agujero exacto en el hueco de una «a» y el zoom entra por él

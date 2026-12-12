@@ -436,7 +436,7 @@
   // Precio en texto; con variantes (Magdalenas), una línea por tipo con su nombre («Normal 1,65 € / Integral 1,95 €»).
   function precioHtml(p, clase) {
     if (vacio(p.variantes)) return '<p class="' + clase + '"><span class="sr">' + esc(X("precio")) + "</span>" + precio(p.precio) + "</p>";
-    return '<div class="' + clase + ' precio-variantes"><span class="sr">' + esc(X("precio")) + "</span>" + p.variantes.map(function (v) {
+    return '<div class="' + clase + ' precio-variantes' + (p.variantes.length > 3 ? " precio-lista" : "") + '"><span class="sr">' + esc(X("precio")) + "</span>" + p.variantes.map(function (v) {
       return '<p><span class="variante-nombre">' + esc(tr(v.nombre)) + '</span> <span class="variante-precio">' + precio(v.precio) + "</span></p>";
     }).join("") + "</div>";
   }

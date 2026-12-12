@@ -40,7 +40,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-12a"
+    fotos: "2026-12-12b"
   },
 
   local: {
@@ -269,6 +269,27 @@ window.CARTA = {
                  "Msemen folded into squares, golden from the griddle, stacked in a basket")
         },
         {
+          // Nuevo (2026-12-12): tres salados y tres dulces, cada uno con su precio (datos de Adam). Foto: collage de los 6 (la ficha
+          // recorta el centro; la foto ampliada enseña el collage entero).
+          id: "msemen-relleno", nombre: t("Msemen farcit", "Msemen relleno", "Stuffed msemen"), precio: null,
+          variantes: [
+            { nombre: t("Pollastre i formatge", "Pollo y queso", "Chicken and cheese"), precio: 6.50 },
+            { nombre: t("Embotit i formatge", "Embutido y queso", "Cold cuts and cheese"), precio: 4.50 },
+            { nombre: t("Tonyina i formatge", "Atún y queso", "Tuna and cheese"), precio: 5.00 },
+            { nombre: t("Festuc", "Pistacho", "Pistachio"), precio: 5.95 },
+            { nombre: "Nutella", precio: 5.50 },
+            { nombre: t("Mel amb fruits vermells", "Miel con frutos rojos", "Honey with red berries"), precio: 4.50 }
+          ],
+          descripcion: t("Salats (pollastre, embotit, tonyina) i dolços (festuc, Nutella, mel).",
+                         "Salados (pollo, embutido, atún) y dulces (pistacho, Nutella, miel).",
+                         "Savoury (chicken, cold cuts, tuna) and sweet (pistachio, Nutella, honey)."),
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Sis msemen farcits a la planxa en plats blancs: tres salats a dalt i tres dolços a baix (festuc, xocolata amb maduixa, fruits secs)",
+                 "Seis msemen rellenos a la plancha en platos blancos: tres salados arriba y tres dulces abajo (pistacho, chocolate con fresa, frutos secos)",
+                 "Six stuffed msemen grilled on white plates: three savoury on top and three sweet below (pistachio, chocolate with strawberry, nuts)")
+        },
+        {
           id: "harcha", nombre: "Harcha", precio: 2.50, pendiente: true,
           explica: t("Pa de sèmola.", "Pan de sémola.", "Semolina bread."),
           descripcion: t("Tendre per dins i torrat per fora.", "Tierno por dentro y tostado por fuera.", "Soft inside, toasted outside."),
@@ -285,6 +306,19 @@ window.CARTA = {
           alt: t("Cistell ple de harchas rodones, daurades i cruixents de sèmola",
                  "Cesta llena de harchas redondas, doradas y con sémola crujiente",
                  "Basket full of round golden harcha with crunchy semolina")
+        },
+        {
+          // Nuevo (2026-12-12): solo se vende sábados y domingos (dato de Adam). «Sfenj» no se traduce.
+          id: "sfenj", nombre: "Sfenj", precio: 0.70,
+          explica: t("Només dissabtes i diumenges.", "Solo sábados y domingos.", "Saturdays and Sundays only."),
+          descripcion: t("Bunyols marroquins amb sucre i xocolata per mullar.",
+                         "Buñuelos marroquíes con azúcar y chocolate para mojar.",
+                         "Moroccan doughnuts with sugar and chocolate for dipping."),
+          alergenos: [], alergenosPendientes: true,
+          webp: true,
+          alt: t("Plat de fusta amb sfenj, bunyols marroquins en forma d'anella, alguns amb sucre, i un got de xocolata per mullar",
+                 "Plato de madera con sfenj, buñuelos marroquíes en forma de anillo, algunos con azúcar, y un vaso de chocolate para mojar",
+                 "Wooden plate with sfenj, ring-shaped Moroccan doughnuts, some with sugar, and a glass of chocolate for dipping")
         }
       ]
     },
@@ -306,7 +340,13 @@ window.CARTA = {
                  "Sandwich wrapped in paper on a white plate with a salad of cucumber, tomato, beetroot and orange, and two sauces")
         },
         {
-          id: "bikini", nombre: "Bikini", precio: 4.80,
+          id: "bikini", nombre: "Bikini", precio: null,
+          variantes: [
+            { nombre: t("De la casa", "De la casa", "House"), precio: 4.95 },
+            { nombre: t("Gall dindi i formatge", "Jamón de pavo y queso", "Turkey ham and cheese"), precio: 3.80 },
+            { nombre: t("Formatge", "Queso", "Cheese"), precio: 3.50 }
+          ],
+          descripcion: t("El de la casa porta alvocat, tomàquet i rúcula.", "El de la casa lleva aguacate, tomate y rúcula.", "The house one comes with avocado, tomato and arugula."),
           alergenos: [], alergenosPendientes: true,
           webp: true,
           alt: t("Tres bikinis a la planxa en plats blancs: de tomàquet i mozzarella, de pernil dolç i formatge, i de formatge",
