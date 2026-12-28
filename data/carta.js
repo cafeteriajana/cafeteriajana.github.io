@@ -331,19 +331,6 @@ window.CARTA = {
           alt: t("Cistell ple de harchas rodones, daurades i cruixents de sèmola",
                  "Cesta llena de harchas redondas, doradas y con sémola crujiente",
                  "Basket full of round golden harcha with crunchy semolina")
-        },
-        {
-          // Nuevo (2026-12-12): solo se vende sábados y domingos (dato de Adam). «Sfenj» no se traduce.
-          id: "sfenj", nombre: "Sfenj", precio: 0.70,
-          explica: t("Només dissabtes i diumenges.", "Solo sábados y domingos.", "Saturdays and Sundays only."),
-          descripcion: t("Bunyols marroquins amb sucre i xocolata per mullar.",
-                         "Buñuelos marroquíes con azúcar y chocolate para mojar.",
-                         "Moroccan doughnuts with sugar and chocolate for dipping."),
-          alergenos: [], alergenosPendientes: true,
-          webp: true,
-          alt: t("Plat de fusta amb sfenj, bunyols marroquins en forma d'anella, alguns amb sucre, i un got de xocolata per mullar",
-                 "Plato de madera con sfenj, buñuelos marroquíes en forma de anillo, algunos con azúcar, y un vaso de chocolate para mojar",
-                 "Wooden plate with sfenj, ring-shaped Moroccan doughnuts, some with sugar, and a glass of chocolate for dipping")
         }
       ]
     },
