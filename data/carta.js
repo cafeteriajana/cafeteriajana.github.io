@@ -539,7 +539,8 @@ window.CARTA = {
               t("Cafè", "Café", "Coffee"),
               t("Coco", "Coco", "Coconut"),
               t("Vainilla", "Vainilla", "Vanilla"),
-              t("Cacau", "Cacao", "Cocoa")
+              t("Cacau", "Cacao", "Cocoa"),
+              t("Xocolata calenta", "Chocolate caliente", "Hot chocolate")
             ] }
           ],
           alergenos: [], alergenosPendientes: true,
