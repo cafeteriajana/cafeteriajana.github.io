@@ -41,7 +41,7 @@ window.CARTA = {
     moneda: "€",
     idiomas: ["ca", "es", "en"],   // el primero es el de por defecto
     // Versión de las fotos de img/platos/: cambiarla cada vez que se rehacen (así el móvil no enseña la de la caché).
-    fotos: "2026-12-12i",
+    fotos: "2026-12-29",
     alergenosCompletos: false
   },
 
@@ -207,9 +207,9 @@ window.CARTA = {
       id: "tostadas", pagina: "tostadas.html",
       nav: t("Torrades", "Tostadas", "Toasts"),
       titulo: t("Torrades", "Tostadas", "Toasts"), cursiva: "",
-      meta: t("Torrades de xocolata i plàtan, ou i formatge, salmó i alvocat, i tonyina.",
-              "Tostadas de chocolate y plátano, huevo y queso, salmón y aguacate, y atún.",
-              "Toasts with chocolate and banana, egg and cheese, salmon and avocado, and tuna."),
+      meta: t("Torrades de xocolata i plàtan, ou i formatge, salmó i alvocat, tonyina, alvocat sol, hummus amb guacamole i guacamole amb ous remenats.",
+              "Tostadas de chocolate y plátano, huevo y queso, salmón y aguacate, atún, solo aguacate, hummus con guacamole y guacamole con huevos revueltos.",
+              "Toasts with chocolate and banana, egg and cheese, salmon and avocado, tuna, plain avocado, hummus with guacamole, and guacamole with scrambled eggs."),
       intro: t("Les nostres opcions de torrades grans amb pa rústic.",
                "Nuestras opciones de tostadas grandes con pan rústico.",
                "Our options of large toasts on rustic bread."),
@@ -258,6 +258,27 @@ window.CARTA = {
           alt: t("Dues torrades franceses amb plàtan, maduixes, sucre llustre i un bol de nata en un plat negre",
                  "Dos tostadas francesas con plátano, fresas, azúcar glas y un cuenco de nata en un plato negro",
                  "Two slices of French toast with banana, strawberries, icing sugar and a bowl of whipped cream on a black plate")
+        },
+        {
+          id: "tostada-aguacate", nombre: t("Torrada d'alvocat", "Tostada de aguacate", "Avocado toast"), precio: null,
+          descripcion: t("Pa torrat amb guacamole cremós, alvocat fresc, tomàquets cherry, microbrots i flors comestibles.", "Pan tostado con guacamole cremoso, aguacate fresco, tomates cherry, microbrotes y flores comestibles.", "Toasted bread with creamy guacamole, fresh avocado, cherry tomatoes, microgreens and edible flowers."),
+          alergenos: ["gluten"],
+          webp: true,
+          alt: t("Torrada amb guacamole, làmines d'alvocat, mitges tomàquets cherry, microbrots i flors grogues i morades sobre una taula de fusta", "Tostada con guacamole, láminas de aguacate, mitades de tomate cherry, microbrotes y flores amarillas y moradas sobre una tabla de madera", "Toast with guacamole, avocado slices, halved cherry tomatoes, microgreens and yellow and purple flowers on a wooden board")
+        },
+        {
+          id: "tostada-hummus-guacamole", nombre: t("Torrada d'hummus i guacamole", "Tostada de hummus y guacamole", "Hummus and guacamole toast"), precio: null,
+          descripcion: t("Pa torrat amb hummus cremós, guacamole, pastanaga ratllada, olives negres i rúcula.", "Pan tostado con hummus cremoso, guacamole, zanahoria rallada, aceitunas negras y rúcula.", "Toasted bread with creamy hummus, guacamole, grated carrot, black olives and rocket."),
+          alergenos: ["gluten", "sesamo"],
+          webp: true,
+          alt: t("Torrada meitat amb hummus i meitat amb guacamole, amb pastanaga ratllada, olives negres, rúcula i flors grogues sobre una taula de fusta", "Tostada mitad con hummus y mitad con guacamole, con zanahoria rallada, aceitunas negras, rúcula y flores amarillas sobre una tabla de madera", "Toast half spread with hummus and half with guacamole, with grated carrot, black olives, rocket and yellow flowers on a wooden board")
+        },
+        {
+          id: "tostada-guacamole-huevos", nombre: t("Torrada de guacamole i ous remenats", "Tostada de guacamole y huevos revueltos", "Guacamole and scrambled egg toast"), precio: null,
+          descripcion: t("Pa torrat amb una base de guacamole cremós, ous remenats i rúcula.", "Pan tostado con una base de guacamole cremoso, huevos revueltos y rúcula.", "Toasted bread with a creamy guacamole base, scrambled eggs and rocket."),
+          alergenos: ["gluten", "huevo"],
+          webp: true,
+          alt: t("Torrada amb guacamole, ous remenats, cibulet picat i rúcula sobre una taula de fusta", "Tostada con guacamole, huevos revueltos, cebollino picado y rúcula sobre una tabla de madera", "Toast with guacamole, scrambled eggs, chopped chives and rocket on a wooden board")
         }
       ]
     },
