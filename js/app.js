@@ -447,6 +447,7 @@
   }
   // Opciones o sabores: etiquetas pequeñas bajo el nombre, siempre visibles ("Nutella · Pistacho").
   function opciones(p) {
+    if (!vacio(p.grupos)) return p.grupos.map(opciones).join("");   // varios grupos de etiquetas (Lattes / Frappés)
     if (vacio(p.opciones)) return "";
     var titulo = vacio(p.opcionesTitulo) ? '<span class="sr">' + esc(X("opciones")) + "</span>" : '<span class="opciones-titulo">' + esc(tr(p.opcionesTitulo)) + "</span>";
     var conPrecio = p.opciones.some(function (o) { return o && o.total !== undefined && o.nombre !== undefined; });
