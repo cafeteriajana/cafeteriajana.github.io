@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Tostada «Huevo y queso» recuperada (2026-12-29, corrección de la clienta):** sin foto, gluten, huevo y lácteos. 65 platos. Pendiente: foto nueva si la quieren.
+
 **Gluten en granola (2026-12-29, Adam):** Jana Bowl lo muestra (Brunch Jana ya lo llevaba).
 
 **Gluten añadido (2026-12-29, Adam):** magdalenas, bizcocho, pancakes, cheesecake, crepe, minidulces, taco francés y pastela y brewat. Todo plato con masa o pan ya muestra gluten.

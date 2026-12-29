@@ -207,13 +207,14 @@ window.CARTA = {
       id: "tostadas", pagina: "tostadas.html",
       nav: t("Torrades", "Tostadas", "Toasts"),
       titulo: t("Torrades", "Tostadas", "Toasts"), cursiva: "",
-      meta: t("Torrades de xocolata i plàtan, salmó i alvocat, i tonyina.",
-              "Tostadas de chocolate y plátano, salmón y aguacate, y atún.",
-              "Toasts with chocolate and banana, salmon and avocado, and tuna."),
+      meta: t("Torrades de xocolata i plàtan, ou i formatge, salmó i alvocat, i tonyina.",
+              "Tostadas de chocolate y plátano, huevo y queso, salmón y aguacate, y atún.",
+              "Toasts with chocolate and banana, egg and cheese, salmon and avocado, and tuna."),
       intro: t("Les nostres opcions de torrades grans amb pa rústic.",
                "Nuestras opciones de tostadas grandes con pan rústico.",
                "Our options of large toasts on rustic bread."),
       // Fotos nuevas de la clienta (2026-12-11) en 4 tostadas; chocolate y plátano con foto desde 2026-12-12.
+      ordenFijo: true,   // la de huevo y queso va sin foto y en su sitio (2.ª), no al final
       platos: [
         {
           id: "tostada-chocolate-platano", nombre: t("Xocolata i plàtan", "Chocolate y plátano", "Chocolate and banana"), precio: 6.95, pendiente: true,
@@ -223,6 +224,11 @@ window.CARTA = {
           alt: t("Torrada amb crema de cacau, plàtan, maduixes i nabius en una safata ovalada de fusta",
                  "Tostada con crema de cacao, plátano, fresas y arándanos en una bandeja ovalada de madera",
                  "Toast with cocoa spread, banana, strawberries and blueberries on an oval wooden tray")
+        },
+        {
+          id: "tostada-tomate-huevo", nombre: t("Ou i formatge", "Huevo y queso", "Egg and cheese"), precio: 6.95,
+          descripcion: t("Ous, formatge i alvocat.", "Huevos, queso y aguacate.", "Eggs, cheese and avocado."),
+          alergenos: ["gluten", "huevo", "lacteos"]
         },
         {
           id: "tostada-salmon-aguacate", nombre: t("Salmó i alvocat", "Salmón y aguacate", "Salmon and avocado"), precio: 7.50,
