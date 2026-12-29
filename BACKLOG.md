@@ -3,7 +3,8 @@
 ## >RESUME HERE
 **Cambios de la clienta (2026-12-29, juntados en `main`; push lo hace Adam):** fuera tostada «Huevo y queso» y Roll; «Batido cremoso» pasa a «Lattes y frappés» con dos grupos de sabores. 64 platos. Las notas de abajo que citan lo borrado son históricas.
 - **Pendiente: la clienta manda fotos nuevas del Brunch Jana y del Jana Bowl** (mientras, se mantienen las actuales).
-- Pendiente: precio de Lattes y frappés (5,50 € orientativo).
+- Pendiente: la clienta confirma el precio de Lattes y frappés (5,50 € orientativo, el mismo para todos los sabores).
+- Añadido el sabor «Chocolate caliente» a Frappés (en inglés, «Hot chocolate», igual que «Chocolate a la taza»).
 - **Pendiente: confirmar con la clienta** que las 4 tostadas del Brunch son chocolate y plátano, salmón y aguacate y dos de atún (puesto así el 2026-12-29 en los 3 idiomas).
 - Pendiente: revisar con la clienta los sabores en catalán e inglés; la foto de Lattes y frappés enseña solo tres vasos.
 - El `alt` de la Tostada francesa estaba bien en los 3 idiomas (el aviso anterior era un error de lectura).
