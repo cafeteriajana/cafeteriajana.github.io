@@ -120,9 +120,9 @@ window.CARTA = {
           id: "brunch-jana", nombre: "Brunch Jana", precio: 15.00,
           descripcion: t("El nostre brunch complet.", "Nuestro brunch completo.", "Our full brunch."),
           incluye: [
-            t("4 torrades variades: xocolata i plàtan, ou i formatge, salmó i alvocat, tonyina",
-              "4 tostadas variadas: chocolate y plátano, huevo y queso, salmón y aguacate, atún",
-              "4 assorted toasts: chocolate and banana, egg and cheese, salmon and avocado, tuna"),
+            t("4 torrades variades: xocolata i plàtan, salmó i alvocat, tonyina",
+              "4 tostadas variadas: chocolate y plátano, salmón y aguacate, atún",
+              "4 assorted toasts: chocolate and banana, salmon and avocado, tuna"),
             t("Iogurt amb granola i fruits vermells", "Yogur con granola y frutos rojos", "Yogurt with granola and red berries"),
             t("Olives", "Aceitunas", "Olives"),
             t("Mini suc de taronja natural", "Mini zumo de naranja natural", "Mini fresh orange juice")
@@ -207,9 +207,9 @@ window.CARTA = {
       id: "tostadas", pagina: "tostadas.html",
       nav: t("Torrades", "Tostadas", "Toasts"),
       titulo: t("Torrades", "Tostadas", "Toasts"), cursiva: "",
-      meta: t("Torrades de xocolata i plàtan, ou i formatge, salmó i alvocat, i tonyina.",
-              "Tostadas de chocolate y plátano, huevo y queso, salmón y aguacate, y atún.",
-              "Toasts with chocolate and banana, egg and cheese, salmon and avocado, and tuna."),
+      meta: t("Torrades de xocolata i plàtan, salmó i alvocat, i tonyina.",
+              "Tostadas de chocolate y plátano, salmón y aguacate, y atún.",
+              "Toasts with chocolate and banana, salmon and avocado, and tuna."),
       intro: t("Les nostres opcions de torrades grans amb pa rústic.",
                "Nuestras opciones de tostadas grandes con pan rústico.",
                "Our options of large toasts on rustic bread."),
@@ -223,15 +223,6 @@ window.CARTA = {
           alt: t("Torrada amb crema de cacau, plàtan, maduixes i nabius en una safata ovalada de fusta",
                  "Tostada con crema de cacao, plátano, fresas y arándanos en una bandeja ovalada de madera",
                  "Toast with cocoa spread, banana, strawberries and blueberries on an oval wooden tray")
-        },
-        {
-          id: "tostada-tomate-huevo", nombre: t("Ou i formatge", "Huevo y queso", "Egg and cheese"), precio: 6.95,
-          descripcion: t("Ous, formatge i alvocat.", "Huevos, queso y aguacate.", "Eggs, cheese and avocado."),
-          alergenos: [], alergenosPendientes: true,
-          webp: true,
-          alt: t("Torrada de pa rústic amb formatge, alvocat i dos ous a la planxa sobre una taula de fusta",
-                 "Tostada de pan rústico con queso, aguacate y dos huevos a la plancha sobre una tabla de madera",
-                 "Rustic bread toast with cheese, avocado and two griddled eggs on a wooden board")
         },
         {
           id: "tostada-salmon-aguacate", nombre: t("Salmó i alvocat", "Salmón y aguacate", "Salmon and avocado"), precio: 7.50,
@@ -430,9 +421,9 @@ window.CARTA = {
       id: "dulces", pagina: "dulces.html",
       nav: t("Dolços", "Dulces", "Sweets"),
       titulo: t("Dolços", "Dulces", "Sweets"), cursiva: "",
-      meta: t("Magdalenes, roll de Nutella o festuc, bescuit de xocolata, pancakes, cheesecake i crep.",
-              "Magdalenas, roll de Nutella o pistacho, bizcocho de chocolate, pancakes, cheesecake y crepe.",
-              "Muffins, Nutella or pistachio roll, chocolate sponge cake, pancakes, cheesecake and crêpe."),
+      meta: t("Magdalenes, bescuit de xocolata, pancakes, cheesecake i crep.",
+              "Magdalenas, bizcocho de chocolate, pancakes, cheesecake y crepe.",
+              "Muffins, chocolate sponge cake, pancakes, cheesecake and crêpe."),
       intro: t("Brioixeria i dolços de la casa.", "Bollería y dulces de la casa.", "Pastries and sweets made in-house."),
       platos: [
         {
@@ -447,18 +438,6 @@ window.CARTA = {
           alt: t("Quatre magdalenes integrals amb llavors de gira-sol, carbassa i sèsam en una safata de fusta",
                  "Cuatro magdalenas integrales con semillas de girasol, calabaza y sésamo en una bandeja de madera",
                  "Four wholemeal muffins with sunflower, pumpkin and sesame seeds on a wooden tray")
-        },
-        {
-          id: "roll-nutella-pistacho", nombre: t("Roll de Nutella o festuc", "Roll de Nutella o pistacho", "Nutella or pistachio roll"), precio: 4.80,
-          descripcion: t("Roll especial de la casa, farcit de Nutella o de festuc.",
-                         "Roll especial de la casa, relleno de Nutella o de pistacho.",
-                         "Special house roll, filled with Nutella or pistachio."),
-          opciones: ["Nutella", t("Festuc", "Pistacho", "Pistachio")],
-          alergenos: [], alergenosPendientes: true,
-          webp: true,
-          alt: t("Dos rolls de pasta de full amb crema de festuc i festuc picat en una taula de fusta, vistos des de dalt",
-                 "Dos rolls de hojaldre con crema de pistacho y pistacho picado en una tabla de madera, vistos desde arriba",
-                 "Two puff pastry rolls with pistachio cream and chopped pistachio on a wooden board, seen from above")
         },
         {
           id: "bizcocho-chocolate", nombre: t("Bescuit de xocolata", "Bizcocho de chocolate", "Chocolate sponge cake"), precio: 4.80,
@@ -544,13 +523,30 @@ window.CARTA = {
                  "Silver Moroccan tea teapot and a glass of mint tea on an embroidered cloth and a silver tray")
         },
         {
-          id: "batidos-cremosos", nombre: t("Batut cremós", "Batido cremoso", "Creamy shake"), precio: 5.50, pendiente: true, bloque: "calientes",
-          opciones: ["Frappé", "Matcha", t("Cúrcuma", "Cúrcuma", "Turmeric")],
+          id: "batidos-cremosos", nombre: t("Lattes i frappés", "Lattes y frappés", "Lattes and frappés"), precio: 5.50, pendiente: true, bloque: "calientes",
+          grupos: [
+            { opcionesTitulo: "Lattes:", opciones: [
+              "Chai latte",
+              t("Vainilla", "Vainilla", "Vanilla"),
+              t("Cúrcuma", "Cúrcuma", "Turmeric"),
+              "Matcha",
+              t("Especiat", "Spiced (especiado)", "Spiced"),
+              "Red velvet",
+              t("Matcha sense sucres afegits", "Matcha sin azúcares añadidos", "Matcha with no added sugar")
+            ] },
+            { opcionesTitulo: "Frappés:", opciones: [
+              t("Iogurt", "Yogur", "Yogurt"),
+              t("Cafè", "Café", "Coffee"),
+              t("Coco", "Coco", "Coconut"),
+              t("Vainilla", "Vainilla", "Vanilla"),
+              t("Cacau", "Cacao", "Cocoa")
+            ] }
+          ],
           alergenos: [], alergenosPendientes: true,
           webp: true, transparente: true,
-          alt: t("Tres batuts cremosos en gots ondulats: frappé de cafè, matcha i cúrcuma",
-                 "Tres batidos cremosos en vasos ondulados: frappé de café, matcha y cúrcuma",
-                 "Three creamy shakes in ribbed glasses: coffee frappé, matcha and turmeric")
+          alt: t("Tres lattes i frappés en gots ondulats: frappé de cafè, matcha i cúrcuma",
+                 "Tres lattes y frappés en vasos ondulados: frappé de café, matcha y cúrcuma",
+                 "Three lattes and frappés in ribbed glasses: coffee frappé, matcha and turmeric")
         },
         { id: "cafe", nombre: t("Cafè sol", "Café solo", "Black coffee"), precio: 1.50, bloque: "calientes", alergenos: [], alergenosPendientes: true },
         { id: "cortado", nombre: t("Tallat", "Cortado", "Cortado"), precio: 1.60, bloque: "calientes", alergenos: [], alergenosPendientes: true },

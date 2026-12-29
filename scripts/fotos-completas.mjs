@@ -18,7 +18,6 @@ const FUENTES = {
   "ftor": "aprobadas/ftor-nueva-2.jpg",
   "tostada-atun": "aprobadas/tostada-atun.jpg",
   "tostada-francesa": "aprobadas/tostada-francesa-nueva.jpg",
-  "tostada-tomate-huevo": "aprobadas/tostada-huevo.jpg",
   "tostada-salmon-aguacate": "aprobadas/tostada-salmon.jpg",
   "msemen": "aprobadas/msemen-nueva.jpg",
   "desayuno-beldi": "aprobadas/beldi-nueva.jpg",
@@ -33,16 +32,15 @@ const FUENTES = {
   "bocadillos-vegetales": "aprobadas/bocatas.png",
   "bocadillos-embutido": "aprobadas/bocatas-embutido.png",
   "magdalenas": "retocadas/IMG_9105.jpg",
-  "roll-nutella-pistacho": "aprobadas/roll-foto.jpg",
   "tortitas-pistacho": "nuevas/tortitas-pistacho.jpg",
   "minidulces": "aprobadas/minidulces.jpg",
   "cheesecake": "aprobadas/cheesecake.jpg",
   "crepe": "aprobadas/crepe.jpg"
 };
 const RATIO = 4 / 3;
-const FOCO = { "yogur-granola": [0.5, 0.45], "tortitas-pistacho": [0.5, 0.55], "taco-frances": [0.46, 0.5], "roll-nutella-pistacho": [0.5, 0.22], "minidulces": [0.5, 0.58] };
+const FOCO = { "yogur-granola": [0.5, 0.45], "tortitas-pistacho": [0.5, 0.55], "taco-frances": [0.46, 0.5], "minidulces": [0.5, 0.58] };
 // Collage de varios productos: se recorta el panel que mejor representa el plato (alto = fracción del alto de la foto); la foto ampliada enseña el collage entero.
-const PANEL = { "bikini": 0.31, "roll-nutella-pistacho": 0.44 };
+const PANEL = { "bikini": 0.31 };
 const solo = process.argv.includes("--solo") ? process.argv[process.argv.indexOf("--solo") + 1].split(",") : null;
 const { CARTA } = cargar();
 const platos = CARTA.secciones.flatMap((s) => s.platos).filter((p) => p.webp);

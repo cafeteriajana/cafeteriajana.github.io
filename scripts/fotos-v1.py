@@ -72,7 +72,7 @@ DECISIONES = {
     "ftor": {"foto": "aprobadas/ftor-nueva-2.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.04, 0.20, 0.98, 0.91]},
     "tostada-atun": {"foto": "aprobadas/tostada-atun.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.09, 0.10, 0.89, 0.82]},
     "tostada-francesa": {"foto": "aprobadas/tostada-francesa-nueva.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.08, 0.13, 0.93, 0.72]},
-    "tostada-tomate-huevo": {"foto": "aprobadas/tostada-huevo.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.04, 0.06, 0.96, 0.86]},
+    # "tostada-tomate-huevo": {"foto": "aprobadas/tostada-huevo.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.04, 0.06, 0.96, 0.86]},
     "tostada-salmon-aguacate": {"foto": "aprobadas/tostada-salmon.jpg", "aprobada": True, "modelo": "birefnet", "comida": [0.05, 0.05, 0.96, 0.82]},
     # Brunch: el producto es el plato Y la tabla (zumo, yogur, aceitunas); la máscara solo coge el plato: caja a mano.
     # 2026-12-11 (clienta): foto nueva aprobadas/brunch-jana-nueva.jpg (janabrunchnueava.jpg): bandeja redonda vertical; girada 90° para que quepa apaisada.
@@ -111,7 +111,7 @@ DECISIONES = {
                           "alt": "Tortitas apiladas con crema de pistacho y pistacho picado en un plato blanco, con un cuenco de pistachos detrás"},
     # Roll.PNG era una captura del móvil: aprobadas/roll-foto.jpg es solo la foto (sin barras ni botones). Tabla
     # vertical: girada para que quepa apaisada.
-    "roll-nutella-pistacho": {"foto": "aprobadas/roll-foto.jpg", "comida": [0.12, 0.17, 0.93, 0.74], "aprobada": True, "giro": 90, "bandeja": True},
+    # "roll-nutella-pistacho": {"foto": "aprobadas/roll-foto.jpg", "comida": [0.12, 0.17, 0.93, 0.74], "aprobada": True, "giro": 90, "bandeja": True},
     # bebidas: fondo blanco
     "te-marroqui": {"foto": "retocadas/IMG_9101.jpg", "aprobada": True, "estilo": "blanco", "modelo": "birefnet"},
     # cafe-con-leche: sin foto (decisión de Adam, 2026-12-10); su sitio junto al té lo ocupan los batidos cremosos.

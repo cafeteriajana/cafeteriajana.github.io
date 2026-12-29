@@ -123,6 +123,8 @@ for (const s of CARTA.secciones) {
     if (p.incluye !== undefined && !Array.isArray(p.incluye)) errores.push(`${donde}: incluye debe ser una lista`);
     if (p.opciones !== undefined && (!Array.isArray(p.opciones) || p.opciones.length < 2 || p.opciones.some((o) => !completo(o && o.nombre !== undefined ? o.nombre : o) || (o && o.total !== undefined && !esPrecio(o.total)))))
       errores.push(`${donde}: opciones debe ser una lista de al menos 2 textos`);
+    if (p.grupos !== undefined && (!Array.isArray(p.grupos) || !p.grupos.length || p.grupos.some((g) => !g.opcionesTitulo || !completo(g.opcionesTitulo) || !Array.isArray(g.opciones) || g.opciones.length < 2 || g.opciones.some((o) => !completo(o)))))
+      errores.push(`${donde}: cada grupo necesita opcionesTitulo y al menos 2 textos en los tres idiomas`);
     if (p.opcionesTitulo !== undefined && p.opciones === undefined) errores.push(`${donde}: opcionesTitulo sin opciones`);
     if (p.webp && (!completo(p.alt) || textos(p.alt).some((x) => x.trim().length < 10))) errores.push(`${donde}: con webp: true necesita un alt descriptivo`);
     if (p.pendiente) pendientes.push(p.id);
