@@ -4,9 +4,9 @@
 **Cambios de la clienta (2026-12-29, juntados en `main`; push lo hace Adam):** fuera tostada «Huevo y queso» y Roll; «Batido cremoso» pasa a «Lattes y frappés» con dos grupos de sabores. 64 platos. Las notas de abajo que citan lo borrado son históricas.
 - **Pendiente: la clienta manda fotos nuevas del Brunch Jana y del Jana Bowl** (mientras, se mantienen las actuales).
 - Pendiente: precio de Lattes y frappés (5,50 € orientativo).
-- Pendiente: el Brunch dice «4 tostadas variadas» y ahora lista 3 (chocolate y plátano, salmón y aguacate, atún); confirmar cuál es la cuarta o cambiar el número.
+- **Pendiente: confirmar con la clienta** que las 4 tostadas del Brunch son chocolate y plátano, salmón y aguacate y dos de atún (puesto así el 2026-12-29 en los 3 idiomas).
 - Pendiente: revisar con la clienta los sabores en catalán e inglés; la foto de Lattes y frappés enseña solo tres vasos.
-- Visto, sin tocar: el `alt` en inglés de la Tostada francesa describe los brewat.
+- Corregido el `alt` en inglés de la Tostada francesa (describía los brewat).
 
 **Sfenj borrado (2026-12-28, Adam):** fuera de la carta (ca/es/en), de `fotos-completas.mjs`, `data/fotos.js` y sus 3 WebP. 66 platos. Juntado en `main`; push lo hace Adam. Las notas de abajo que lo citan son históricas.
 

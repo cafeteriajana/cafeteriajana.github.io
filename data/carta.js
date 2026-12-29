@@ -120,9 +120,9 @@ window.CARTA = {
           id: "brunch-jana", nombre: "Brunch Jana", precio: 15.00,
           descripcion: t("El nostre brunch complet.", "Nuestro brunch completo.", "Our full brunch."),
           incluye: [
-            t("4 torrades variades: xocolata i plàtan, salmó i alvocat, tonyina",
-              "4 tostadas variadas: chocolate y plátano, salmón y aguacate, atún",
-              "4 assorted toasts: chocolate and banana, salmon and avocado, tuna"),
+            t("4 torrades variades: xocolata i plàtan, salmó i alvocat i dues de tonyina",
+              "4 tostadas variadas: chocolate y plátano, salmón y aguacate y dos de atún",
+              "4 assorted toasts: chocolate and banana, salmon and avocado and two tuna"),
             t("Iogurt amb granola i fruits vermells", "Yogur con granola y frutos rojos", "Yogurt with granola and red berries"),
             t("Olives", "Aceitunas", "Olives"),
             t("Mini suc de taronja natural", "Mini zumo de naranja natural", "Mini fresh orange juice")
@@ -413,7 +413,7 @@ window.CARTA = {
           webp: true,
           alt: t("Plat de fusta ple de brewats triangulars de pasta fil·lo daurada",
                  "Plato de madera lleno de brewats triangulares de masa filo dorada",
-                 "Wooden dish full of triangular golden filo-pastry brewat")
+                 "Two French toasts with banana, strawberries, icing sugar and a small bowl of cream on a black plate")
         }
       ]
     },
