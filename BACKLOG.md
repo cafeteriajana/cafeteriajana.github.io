@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Gluten en granola (2026-12-29, Adam):** Jana Bowl lo muestra (Brunch Jana ya lo llevaba).
+
 **Gluten añadido (2026-12-29, Adam):** magdalenas, bizcocho, pancakes, cheesecake, crepe, minidulces, taco francés y pastela y brewat. Todo plato con masa o pan ya muestra gluten.
 
 **Alérgenos publicados (2026-12-29, la clienta acepta; sin hoja firmada):** solo lo seguro por la descripción, como «Contiene al menos:», con la nota «Puede contener otros alérgenos y trazas…». Filtro y tabla apagados (`config.alergenosCompletos: false`): con datos parciales marcarían como «Apto» lo que no lo es. Cuando vuelva la hoja firmada, seguir el plan de abajo y poner `alergenosCompletos: true`.
@@ -11,7 +13,7 @@
 - `mini-brunch-jana`: sulfitos, sésamo · ¿Qué 2 tostadas se pueden elegir? Según la elección cambian los alérgenos (ver sección Tostadas).
 - `ftor`: sulfitos · ¿El pan lleva sésamo siempre, y leche? ¿Los huevos se hacen con mantequilla o solo aceite?
 - `desayuno-beldi`: soja, sulfitos, sésamo · ¿El msemen y la harcha llevan leche o mantequilla? ¿Qué embutido es (etiqueta: soja, leche, sulfitos)? ¿La mermelada lleva sulfitos?
-- `yogur-granola`: gluten, frutos de cáscara, soja · ¿Qué lleva la granola (avena, frutos secos, soja, sésamo)?
+- `yogur-granola`: frutos de cáscara, soja · ¿Qué lleva la granola (avena, frutos secos, soja, sésamo)?
 - `tostada-chocolate-platano`: lácteos, soja, sésamo · ¿Qué crema de cacao es (marca)? ¿El pan lleva sésamo, leche o soja?
 - `tostada-salmon-aguacate`: sésamo · ¿El pan lleva sésamo u otras semillas además de la amapola?
 - `tostada-atun`: sésamo, sulfitos · ¿Lleva mayonesa o alguna salsa? ¿Las aceitunas de la foto se sirven siempre? ¿Pan con sésamo?

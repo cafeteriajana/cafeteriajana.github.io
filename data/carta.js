@@ -195,7 +195,7 @@ window.CARTA = {
         {
           id: "yogur-granola", nombre: "Jana Bowl", precio: 9.00,
           descripcion: t("Iogurt, granola i fruits vermells.", "Yogur, granola y frutos rojos.", "Yogurt, granola and red berries."),
-          alergenos: ["lacteos"],
+          alergenos: ["gluten", "lacteos"],
           webp: true,
           alt: t("Jana Bowl: iogurt amb granola, nabius, maduixes, gerds i menta en un bol sobre un plat blanc, amb plàtan i un got de suc de taronja",
                  "Jana Bowl: yogur con granola, arándanos, fresas, frambuesas y hierbabuena en un cuenco sobre un plato blanco, con plátano y un vaso de zumo de naranja",
