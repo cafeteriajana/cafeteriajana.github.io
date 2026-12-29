@@ -413,7 +413,7 @@ window.CARTA = {
           webp: true,
           alt: t("Plat de fusta ple de brewats triangulars de pasta fil·lo daurada",
                  "Plato de madera lleno de brewats triangulares de masa filo dorada",
-                 "Two French toasts with banana, strawberries, icing sugar and a small bowl of cream on a black plate")
+                 "Wooden dish full of triangular golden filo-pastry brewat")
         }
       ]
     },

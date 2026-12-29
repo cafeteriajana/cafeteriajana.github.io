@@ -6,7 +6,7 @@
 - Pendiente: precio de Lattes y frappés (5,50 € orientativo).
 - **Pendiente: confirmar con la clienta** que las 4 tostadas del Brunch son chocolate y plátano, salmón y aguacate y dos de atún (puesto así el 2026-12-29 en los 3 idiomas).
 - Pendiente: revisar con la clienta los sabores en catalán e inglés; la foto de Lattes y frappés enseña solo tres vasos.
-- Corregido el `alt` en inglés de la Tostada francesa (describía los brewat).
+- El `alt` de la Tostada francesa estaba bien en los 3 idiomas (el aviso anterior era un error de lectura).
 
 **Sfenj borrado (2026-12-28, Adam):** fuera de la carta (ca/es/en), de `fotos-completas.mjs`, `data/fotos.js` y sus 3 WebP. 66 platos. Juntado en `main`; push lo hace Adam. Las notas de abajo que lo citan son históricas.
 
