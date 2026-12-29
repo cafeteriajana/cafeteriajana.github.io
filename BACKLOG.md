@@ -1,6 +1,12 @@
 # BACKLOG
 
 ## >RESUME HERE
+**3 tostadas nuevas (2026-12-29):** aguacate, hummus y guacamole, guacamole y huevos revueltos. 68 platos.
+- **Pendiente con la clienta: precio de las tres** (salen «Consultar»).
+- **Confirmar si el guacamole o el hummus llevan algo más** (lácteos, mostaza, sulfitos…); aceitunas negras: ¿sulfitos?
+- En las fotos se ve algo que la descripción no dice: cebollino en la de huevos y hierbas secas en la de hummus.
+- Textos en catalán e inglés por revisar.
+
 **Tostada «Huevo y queso» recuperada (2026-12-29, corrección de la clienta):** sin foto, gluten, huevo y lácteos. 65 platos. Pendiente: foto nueva si la quieren.
 
 **Gluten en granola (2026-12-29, Adam):** Jana Bowl lo muestra (Brunch Jana ya lo llevaba).
