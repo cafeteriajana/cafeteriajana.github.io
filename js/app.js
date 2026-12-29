@@ -405,9 +405,25 @@
 
   /* ---------- ficha de plato ---------- */
   function consulta() { return X("consulta"); }
-  // Alérgenos de la ficha: iconos, o el aviso si aún no están confirmados (nunca estimados).
+  // Nombre de una opción, sea texto suelto o { nombre, alergenos | total }.
+  function nom(o) { return o && o.nombre !== undefined ? o.nombre : o; }
+  // Tipos, rellenos y sabores que añaden alérgenos a los del plato.
+  function tiposConAlergenos(p) {
+    var todos = (p.variantes || []).concat(p.opciones || []);
+    (p.grupos || []).forEach(function (g) { todos = todos.concat(g.opciones); });
+    return todos.filter(function (o) { return o && !vacio(o.alergenos); });
+  }
+  // «Contiene al menos:» (solo lo seguro; la lista no es completa). La nota de «otros alérgenos y trazas» la pone quien llama.
+  function contiene(p) {
+    var tipos = tiposConAlergenos(p);
+    if (vacio(p.alergenos) && !tipos.length) return "";
+    return '<div class="contiene"><p class="contiene-titulo">' + esc(X("contieneAlMenos")) + "</p>" + iconosAlergenos(p.alergenos) +
+      (tipos.length ? '<ul class="contiene-tipos">' + tipos.map(function (o) {
+        return "<li><span>" + esc(tr(o.nombre)) + ":</span>" + iconosAlergenos(o.alergenos) + "</li>";
+      }).join("") + "</ul>" : "") + "</div>";
+  }
   function alergenosFicha(p) {
-    return p.alergenosPendientes ? '<p class="alergenos-consulta">' + esc(consulta()) + "</p>" : iconosAlergenos(p.alergenos);
+    return '<div class="alergenos">' + contiene(p) + '<p class="alergenos-consulta">' + esc(consulta()) + "</p></div>";
   }
   function iconosAlergenos(ids) {
     if (vacio(ids)) return "";
@@ -456,11 +472,11 @@
       // con la misma letra de precio que el del producto. Una opción { nombre, total } lleva precio; sin total = sin recargo.
       return '<div class="opciones opciones-precios">' + titulo + "<ul>" + p.opciones.map(function (o) {
         var extra = o && o.total !== undefined && o.nombre !== undefined;
-        return "<li><span>" + esc(tr(extra ? o.nombre : o)) + "</span>" + (extra ? '<span class="opcion-total">' + precio(o.total) + "</span>" : "") + "</li>";
+        return "<li><span>" + esc(tr(nom(o))) + "</span>" + (extra ? '<span class="opcion-total">' + precio(o.total) + "</span>" : "") + "</li>";
       }).join("") + "</ul></div>";
     }
     return '<p class="opciones">' + titulo +
-      p.opciones.map(function (o) { return '<span class="opcion">' + esc(tr(o)) + "</span>"; }).join("") + "</p>";
+      p.opciones.map(function (o) { return '<span class="opcion">' + esc(tr(nom(o))) + "</span>"; }).join("") + "</p>";
   }
   function cuerpoFicha(p) {
     var inc = vacio(p.incluye) ? "" :
@@ -512,7 +528,7 @@
       '<section class="indice" aria-labelledby="indice-titulo"><h2 id="indice-titulo" class="indice-titulo">' + X("nuestraCartaH") + "</h2>" +
       '<ul class="secciones">' + botones + "</ul></section>" +
       '<div class="destacados">' +
-        '<a class="destacado" href="alergenos.html"><span>' + esc(X("navAlergenos")) + "<small>" + esc(todosLosPlatos().every(function (x) { return x.plato.alergenosPendientes; }) ? X("pendientes") : X("filtra")) + '</small></span>' + I.ui("flecha") + "</a>" +
+        '<a class="destacado" href="alergenos.html"><span>' + esc(X("navAlergenos")) + "<small>" + esc(C.config.alergenosCompletos ? X("filtra") : X("pendientes")) + '</small></span>' + I.ui("flecha") + "</a>" +
         (vacio(C.local.fotos) ? "" :   // sin fotos del local, "El local" no se enseña (como en el menú)
           '<a class="destacado" href="local.html"><span>' + esc(X("navLocal")) + "<small>" + esc(resumenLocal()) + "</small></span>" + I.ui("flecha") + "</a>") +
       "</div>" +
@@ -596,15 +612,15 @@
       return '<section class="grupo-alergenos"><h2>' + titulo(s) + "</h2><ul>" + s.platos.map(function (p) {
         return '<li class="plato-alergenos" data-alergenos="' + esc(p.alergenos.join(" ")) + '"' + (p.alergenosPendientes ? ' data-consultar=""' : "") +
           '><div class="plato-alergenos-cab"><h3>' + esc(tr(p.nombre)) + '</h3><span class="estado"></span></div>' +
-          (p.alergenosPendientes ? alergenosFicha(p) :
+          (!C.config.alergenosCompletos ? alergenosFicha(p) :
             vacio(p.alergenos) ? '<p class="sin-alergenos">' + esc(X("alSin")) + "</p>" : iconosAlergenos(p.alergenos)) + "</li>";
       }).join("") + "</ul></section>";
     }).join("");
 
-    // Mientras ningún plato tenga los alérgenos confirmados (decisión de Adam, 2026-12-11), el filtro no puede decir
+    // Mientras la lista de alérgenos no esté completa y firmada (config.alergenosCompletos), el filtro no puede decir
     // nada útil (todo saldría «Consulta al personal») y la tabla serían 14 columnas vacías: solo se pinta la lista
     // por secciones con el aviso. En cuanto un plato tenga alérgenos confirmados, vuelven el filtro y la tabla.
-    if (todosLosPlatos().every(function (x) { return x.plato.alergenosPendientes; })) {
+    if (!C.config.alergenosCompletos) {   // datos parciales: un filtro diría «Apto» de lo que no se sabe
       marco(
         '<header class="titular"><h1>' + X("alTituloH") + "</h1><p>" + esc(X("alPendientes")) + "</p></header>" +
         '<div class="lista-alergenos lista-sola">' + lista + "</div>"
@@ -791,7 +807,7 @@
       var platos = sec.platos.filter(function (p) { return p.bloque === b.id; });
       var con = platos.filter(function (p) { return p.webp; });
       var sin = platos.filter(function (p) { return !p.webp; });
-      var consultar = sin.some(function (p) { return p.alergenosPendientes; });
+      var consultar = sin.length > 0;
       var html = '<section class="bloque" aria-labelledby="bloque-' + esc(b.id) + '">' +
         '<h2 class="bloque-titulo" id="bloque-' + esc(b.id) + '">' + titulo(b) + "</h2>";
       if (con.length) html += '<div class="rejilla' + (con.length % 3 === 0 ? " rejilla-3" : "") + '">' +
@@ -803,14 +819,14 @@
       return html + "</section>";
     }).join("");
   }
-  // Línea de la lista compacta. Alérgenos sin confirmar: asterisco y la nota al pie del bloque (nunca estimados).
+  // Línea de la lista compacta: «Contiene al menos» en la línea; asterisco y la nota de trazas al pie del bloque.
   function linea(p) {
     return '<li class="linea" id="' + esc(p.id) + '"><div class="linea-cab"><h3>' + esc(tr(p.nombre)) +
-      (p.alergenosPendientes ? '<span class="linea-aviso" aria-hidden="true">*</span><span class="sr"> (' + esc(consulta().toLowerCase()) + ")</span>" : "") +
+      '<span class="linea-aviso" aria-hidden="true">*</span><span class="sr"> (' + esc(consulta()) + ")</span>" +
       "</h3>" + precioHtml(p, "linea-precio") + "</div>" +
       opciones(p) +
       (vacio(p.descripcion) ? "" : '<p class="linea-desc">' + esc(tr(p.descripcion)) + "</p>") +
-      (p.alergenosPendientes ? "" : iconosAlergenos(p.alergenos)) + "</li>";
+      contiene(p) + "</li>";
   }
 
   /* ---------- arranque ---------- */

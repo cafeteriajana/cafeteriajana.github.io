@@ -123,17 +123,17 @@ for (const s of CARTA.secciones) {
     if (p.incluye !== undefined && !Array.isArray(p.incluye)) errores.push(`${donde}: incluye debe ser una lista`);
     if (p.opciones !== undefined && (!Array.isArray(p.opciones) || p.opciones.length < 2 || p.opciones.some((o) => !completo(o && o.nombre !== undefined ? o.nombre : o) || (o && o.total !== undefined && !esPrecio(o.total)))))
       errores.push(`${donde}: opciones debe ser una lista de al menos 2 textos`);
-    if (p.grupos !== undefined && (!Array.isArray(p.grupos) || !p.grupos.length || p.grupos.some((g) => !g.opcionesTitulo || !completo(g.opcionesTitulo) || !Array.isArray(g.opciones) || g.opciones.length < 2 || g.opciones.some((o) => !completo(o)))))
+    if (p.grupos !== undefined && (!Array.isArray(p.grupos) || !p.grupos.length || p.grupos.some((g) => !g.opcionesTitulo || !completo(g.opcionesTitulo) || !Array.isArray(g.opciones) || g.opciones.length < 2 || g.opciones.some((o) => !completo(o && o.nombre !== undefined ? o.nombre : o)))))
       errores.push(`${donde}: cada grupo necesita opcionesTitulo y al menos 2 textos en los tres idiomas`);
     if (p.opcionesTitulo !== undefined && p.opciones === undefined) errores.push(`${donde}: opcionesTitulo sin opciones`);
     if (p.webp && (!completo(p.alt) || textos(p.alt).some((x) => x.trim().length < 10))) errores.push(`${donde}: con webp: true necesita un alt descriptivo`);
     if (p.pendiente) pendientes.push(p.id);
     if (p.revisar) revisar.push(p.id);
-    // Alérgenos sin confirmar: no se publican estimaciones; la web dice "Consulta los alérgenos al personal".
-    if (p.alergenosPendientes) {
-      sinConfirmar.push(p.id);
-      if (Array.isArray(p.alergenos) && p.alergenos.length) errores.push(`${donde}: alergenosPendientes con alérgenos puestos (no se publican estimados; deja alergenos: [])`);
-    }
+    // Tipos, rellenos y sabores: sus alérgenos propios también tienen que ser ids válidos.
+    for (const o of [...(p.variantes || []), ...(p.opciones || []), ...(p.grupos || []).flatMap((g) => g.opciones || [])])
+      for (const a of (o && o.alergenos) || []) if (!idsAlergeno.has(a)) errores.push(`${donde}: alérgeno desconocido "${a}"`);
+    if (p.alergenosPendientes !== undefined) errores.push(`${donde}: alergenosPendientes ya no se usa`);
+    if (Array.isArray(p.alergenos) && !p.alergenos.length) sinConfirmar.push(p.id);
   }
 }
 const h = CARTA.local && CARTA.local.horario;
@@ -211,7 +211,7 @@ if (!existe(".nojekyll")) errores.push("falta .nojekyll en la raíz");
 if (!existe("img/qr.svg")) avisos.push("falta img/qr.svg (ejecuta npm run qr)");
 if (String(CARTA.config.url).includes("TU_USUARIO")) avisos.push("config.url aún lleva TU_USUARIO: cambia el usuario y ejecuta npm run qr antes de imprimir el QR");
 if (pendientes.length) avisos.push(`${pendientes.length} precio(s) pendiente(s): ${pendientes.join(", ")}`);
-if (sinConfirmar.length) avisos.push(`${sinConfirmar.length} plato(s) con alérgenos sin confirmar ("Consulta los alérgenos al personal"): ${sinConfirmar.join(", ")}`);
+if (sinConfirmar.length) avisos.push(`${sinConfirmar.length} plato(s) sin ningún alérgeno seguro (solo la nota de trazas): ${sinConfirmar.join(", ")}`);
 if (revisar.length) avisos.push(`${revisar.length} plato(s) con alérgenos por revisar: ${revisar.join(", ")}`);
 const faltan = fotosEsperadas(CARTA).filter((f) => !existe(f));
 if (faltan.length) avisos.push(`${faltan.length} foto(s) pendiente(s) (sh scripts/fotos-pendientes.sh para la lista)`);
