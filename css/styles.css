@@ -138,9 +138,7 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
 /* El cuerpo ocupa el resto de la tarjeta; los alérgenos (o el aviso) bajan hasta el fondo */
 .ficha-cuerpo { flex: 1 0 auto; display: flex; flex-direction: column; align-items: stretch; }
 .ficha-cuerpo > .pastilla { align-self: flex-start; }
-.ficha-cuerpo > .ficha-alergenos, .ficha-cuerpo > .alergenos-consulta { margin-top: auto; }
-.ficha-cuerpo > .ficha-alergenos { padding-top: 1rem; }
-.ficha-cuerpo > .alergenos-consulta { padding-top: .4rem; }
+.ficha-cuerpo > .alergenos { margin-top: auto; padding-top: .8rem; }
 
 /* Fotos COMPLETAS, sin recorte, en un rectángulo de esquinas redondeadas (--radio-foto, el mismo en todas).
    .foto-marco lleva --r = ancho / alto de la foto; las bebidas con fondo transparente llevan crema suave detrás. */
@@ -237,7 +235,12 @@ main { padding: 1.75rem max(var(--hueco), env(safe-area-inset-left, 0px)) 3rem; 
   color: var(--chocolate); white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .linea-desc { margin: .2rem 0 0; font-size: .92rem; line-height: 1.4; color: var(--tinta-suave); text-wrap: pretty; }
-.linea .ficha-alergenos { margin-top: .5rem; }
+.linea .contiene { margin-top: .5rem; }
+.contiene-titulo { font-size: .85rem; font-weight: 500; color: var(--chocolate); }
+.contiene .ficha-alergenos { margin-top: .35rem; }
+.contiene-tipos { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.contiene-tipos li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .85rem; color: var(--tinta-suave); }
+.contiene-tipos .ficha-alergenos { margin-top: 0; }
 .bloque-pie {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1.25rem;
   margin: .9rem .25rem 0; font-size: .88rem; color: var(--tinta-suave);

@@ -1,6 +1,84 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Alérgenos publicados (2026-12-29, la clienta acepta; sin hoja firmada):** solo lo seguro por la descripción, como «Contiene al menos:», con la nota «Puede contener otros alérgenos y trazas…». Filtro y tabla apagados (`config.alergenosCompletos: false`): con datos parciales marcarían como «Apto» lo que no lo es. Cuando vuelva la hoja firmada, seguir el plan de abajo y poner `alergenosCompletos: true`.
+
+**Probables SIN publicar, a confirmar (producto: alérgenos · preguntas):**
+- Generales: ¿plancha, freidora, tostadora, cuchillos o batidora compartidos? ¿Etiquetas de pan, embutidos, salsas, cremas, preparados y bollería? ¿Sulfitos en aceitunas, mermeladas y embutidos? ¿Pan sin gluten o leche vegetal?
+- `brunch-jana`: huevo, frutos de cáscara, soja, sulfitos, sésamo · ¿Qué pan llevan las tostadas y lleva sésamo? ¿Qué frutos secos tiene la granola? ¿La crema de cacao es Nutella u otra marca?
+- `mini-brunch-jana`: sulfitos, sésamo · ¿Qué 2 tostadas se pueden elegir? Según la elección cambian los alérgenos (ver sección Tostadas).
+- `ftor`: sulfitos · ¿El pan lleva sésamo siempre, y leche? ¿Los huevos se hacen con mantequilla o solo aceite?
+- `desayuno-beldi`: soja, sulfitos, sésamo · ¿El msemen y la harcha llevan leche o mantequilla? ¿Qué embutido es (etiqueta: soja, leche, sulfitos)? ¿La mermelada lleva sulfitos?
+- `yogur-granola`: gluten, frutos de cáscara, soja · ¿Qué lleva la granola (avena, frutos secos, soja, sésamo)?
+- `tostada-chocolate-platano`: lácteos, soja, sésamo · ¿Qué crema de cacao es (marca)? ¿El pan lleva sésamo, leche o soja?
+- `tostada-salmon-aguacate`: sésamo · ¿El pan lleva sésamo u otras semillas además de la amapola?
+- `tostada-atun`: sésamo, sulfitos · ¿Lleva mayonesa o alguna salsa? ¿Las aceitunas de la foto se sirven siempre? ¿Pan con sésamo?
+- `tostada-francesa`: huevo, lácteos, soja · ¿El brioche es casero o comprado? ¿Se sirve con nata? ¿Se hace con mantequilla?
+- `msemen`: — · ¿El msemen lleva leche o mantequilla? ¿Huevo?
+- `msemen-relleno`: — · ¿La plancha y el aceite son comunes con otros productos?
+- `msemen-relleno · Pollo y queso`: soja, apio, mostaza · ¿El pollo lleva adobo o salsa?
+- `msemen-relleno · Embutido y queso`: soja, sulfitos · ¿Qué embutido es?
+- `msemen-relleno · Atún y queso`: huevo · ¿Lleva mayonesa?
+- `msemen-relleno · Pistacho`: lácteos, soja · ¿Qué crema de pistacho es (leche, soja)?
+- `msemen-relleno · Miel con frutos rojos`: lácteos · ¿Lleva mantequilla o queso?
+- `harcha`: lácteos · ¿La harcha lleva leche o mantequilla? ¿Huevo?
+- `bocadillos-vegetales`: — · ¿Qué pan es? ¿Lleva sésamo, leche o soja?
+- `bocadillos-vegetales · Vegetal de atún`: mostaza, soja · ¿Qué mayonesa es (mostaza)?
+- `bocadillos-vegetales · Vegetal de pollo`: huevo, mostaza, soja, apio · ¿Qué lleva la salsa de la casa (huevo, mostaza, leche, apio)?
+- `bocadillos-vegetales · Vegetal mediterráneo`: sulfitos · ¿Los pimientos son de bote?
+- `bocadillos-vegetales · Vegetal Jana`: huevo, mostaza, soja, apio · ¿Lleva alguna salsa?
+- `bocadillos-embutido`: — · ¿Qué pan es?
+- `bocadillos-embutido · Fuet de pavo`: soja, lácteos, sulfitos · Revisar etiqueta del fuet.
+- `bocadillos-embutido · Chorizo`: soja, lácteos, sulfitos · Revisar etiqueta del chorizo.
+- `bocadillos-embutido · Jamón dulce y queso`: soja, sulfitos · Revisar etiqueta del jamón.
+- `bocadillos-embutido · Queso`: huevo · ¿El queso lleva lisozima (huevo)?
+- `bikini`: — · ¿El pan de molde lleva leche o soja? ¿Se unta mantequilla?
+- `bikini · De la casa`: lácteos, soja · ¿Lleva queso o alguna salsa?
+- `bikini · Jamón de pavo y queso`: soja, sulfitos · Revisar etiqueta del jamón.
+- `taco-frances`: gluten, lácteos · ¿Qué salsa lleva (queso, huevo, mostaza, apio)? ¿Las patatas o la carne se fríen en aceite compartido?
+- `taco-frances · Pollo`: huevo, mostaza, soja, apio
+- `taco-frances · Ternera`: huevo, mostaza, soja, apio, sulfitos
+- `taco-frances · Mixto`: huevo, mostaza, soja, apio, sulfitos
+- `mini-pizzas`: lácteos, soja, sulfitos · ¿Qué ingredientes llevan? ¿Atún, anchoas, marisco o embutido? ¿La salsa lleva apio?
+- `pastela-brewat`: gluten, huevo, frutos de cáscara, lácteos, sésamo · ¿De qué es el relleno de cada una (pollo, carne, pescado, marisco)? ¿Lleva almendra? ¿Se fríen en aceite compartido con pescado o marisco?
+- `magdalenas · Normal`: gluten, huevo, lácteos, soja · ¿Caseras o compradas? ¿Qué llevan?
+- `magdalenas · Integral`: gluten, huevo, lácteos, soja, frutos de cáscara · ¿Llevan frutos secos además de pipas y sésamo?
+- `bizcocho-chocolate`: gluten, huevo, lácteos, soja, frutos de cáscara · En la foto se ven láminas de almendra: ¿es así? ¿Lleva mantequilla?
+- `tortitas-pistacho`: gluten, huevo, lácteos, soja · ¿La masa lleva leche y huevo?
+- `tortitas-pistacho · Con pistacho`: lácteos, soja · ¿Qué crema de pistacho es?
+- `minidulces`: gluten, huevo, lácteos, sésamo, soja, sulfitos · ¿Qué variedades hay y qué frutos secos llevan? ¿Sésamo, cacahuete, mantequilla?
+- `cheesecake`: gluten, huevo, soja · ¿Base de galleta? ¿Lleva frutos secos?
+- `cheesecake · Chocolate`: soja, frutos de cáscara
+- `cheesecake · Frutos rojos`: sulfitos
+- `crepe`: gluten, huevo, soja, frutos de cáscara · ¿El chocolate es sirope o Nutella (avellana)?
+- `batidos-cremosos`: lácteos · ¿Qué leche usan? ¿Ofrecen bebida de soja, avena o frutos secos? ¿Llevan nata o sirope?
+- `batidos-cremosos · Chai latte`: soja, gluten · Revisar etiqueta del preparado.
+- `batidos-cremosos · Latte vainilla`: soja
+- `batidos-cremosos · Latte cúrcuma`: soja
+- `batidos-cremosos · Latte matcha`: soja
+- `batidos-cremosos · Latte spiced (especiado)`: soja, gluten
+- `batidos-cremosos · Latte red velvet`: soja, gluten · Revisar etiqueta del preparado.
+- `batidos-cremosos · Matcha sin azúcares añadidos`: soja
+- `batidos-cremosos · Frappé yogur`: soja
+- `batidos-cremosos · Frappé café`: soja
+- `batidos-cremosos · Frappé coco`: soja · El coco no cuenta como fruto de cáscara; revisar el preparado.
+- `batidos-cremosos · Frappé vainilla`: soja, huevo
+- `batidos-cremosos · Frappé cacao`: soja, gluten, frutos de cáscara
+- `batidos-cremosos · Frappé chocolate caliente`: soja, gluten
+- `capuchino`: — · ¿Se espolvorea cacao? ¿Lleva nata?
+- `carajillo`: — · ¿Qué licor lleva? (una crema de licor puede llevar leche o huevo)
+- `cortado-especial`: lácteos · ¿Qué lleva el cortado especial?
+- `colacao`: lácteos, soja, gluten · ¿Se sirve con leche? Revisar etiqueta.
+- `chocolate-taza`: lácteos, soja, gluten · ¿Qué preparado usan? ¿Con leche o agua?
+- `dragon-rojo`: — · ¿La fruta es fresca o pulpa preparada? (sulfitos)
+- `zah-zah`: cacahuetes, huevo · ¿Qué frutos secos lleva (incluye cacahuete)? ¿Se hace con leche, yogur o helado?
+- `valenciano`: huevo, soja · Revisar etiqueta del helado de vainilla.
+- `batido-proteinas-chocolate`: lácteos, soja, gluten · ¿Qué proteína usan? Revisar etiqueta.
+- `estrella-damm`: sulfitos
+- `damm-lemon`: sulfitos
+- `estrella-damm-quinto`: sulfitos
+- `copa-vino`: huevo, lácteos · ¿Qué vino es? La etiqueta dice si se clarificó con huevo o leche.
+
 **Alérgenos (2026-12-29): borrador para la clienta hecho, NADA publicado.** `revision-alergenos.html` (raíz, ignorado en git, solo en el Mac de Adam): A4 apaisado, 10 páginas, 64 productos con filas por tipo/relleno/sabor, 4 preguntas generales y 55 concretas. Pendiente: imprimir, que la clienta corrija, firme y feche.
 
 **Plan para cuando vuelva la hoja firmada:**
