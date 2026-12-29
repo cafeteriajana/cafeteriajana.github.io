@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 // Herramientas internas en la raíz: no son páginas de la carta. Los scripts no las
 // validan como página, no les tocan el <noscript> ni las capturan, y la carta no las enlaza.
-export const INTERNAS = ["fotos.html"];
+export const INTERNAS = ["fotos.html", "revision-alergenos.html"];
 
 export const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
