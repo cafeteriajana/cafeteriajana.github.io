@@ -1,5 +1,7 @@
 # SNAPSHOT · estado actual
 
+2026-12-29 · **Tostada «Huevo y queso» de vuelta, sin foto. 65 platos.**
+
 2026-12-29 · **Alérgenos seguros publicados («Contiene al menos:» + nota de trazas, 3 idiomas); probables pendientes en `BACKLOG.md`; filtro y tabla apagados hasta la hoja firmada.**
 
 2026-12-29 · **Alérgenos: borrador `revision-alergenos.html` (local, ignorado en git) pendiente de firma de la clienta. La web no cambia.** Plan en `BACKLOG.md`.
