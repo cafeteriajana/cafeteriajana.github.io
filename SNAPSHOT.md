@@ -1,8 +1,8 @@
 # SNAPSHOT · estado actual
 
-2026-12-29 · **3 tostadas nuevas con foto, precio «Consultar». 68 platos.**
+2026-12-29 · **3 tostadas nuevas con foto a 6,95 €; «Huevo y queso» fuera. 67 platos.**
 
-2026-12-29 · **Tostada «Huevo y queso» de vuelta, sin foto. 65 platos.**
+2026-12-29 · Tostada «Huevo y queso» recuperada (anulado: ver arriba).
 
 2026-12-29 · **Alérgenos seguros publicados («Contiene al menos:» + nota de trazas, 3 idiomas); probables pendientes en `BACKLOG.md`; filtro y tabla apagados hasta la hoja firmada.**
 
