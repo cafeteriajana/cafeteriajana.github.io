@@ -1,6 +1,17 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Alérgenos (2026-12-29): borrador para la clienta hecho, NADA publicado.** `revision-alergenos.html` (raíz, ignorado en git, solo en el Mac de Adam): A4 apaisado, 10 páginas, 64 productos con filas por tipo/relleno/sabor, 4 preguntas generales y 55 concretas. Pendiente: imprimir, que la clienta corrija, firme y feche.
+
+**Plan para cuando vuelva la hoja firmada:**
+1. Guardar la hoja firmada (foto o PDF) en `fotos-originales/alergenos/` (fuera de git). Manda la hoja, no el borrador. Fila sin revisar o con duda = el producto sigue pendiente.
+2. `data/carta.js`: en cada producto confirmado, `alergenos: [ids]` (ids ya definidos en `CARTA.alergenos`), `trazas: [ids]` si las hay, y quitar `alergenosPendientes`. En `variantes`, rellenos (`opciones`) y sabores (`grupos`), `alergenos` propios de cada uno (se suman a los de la base); las opciones que hoy son texto suelto pasan a objeto `{ nombre, alergenos }`.
+3. `js/app.js`: iconos con nombre en cada plato, en CA/ES/EN, también por tipo, relleno o sabor; trazas diferenciadas («Trazas: …»).
+4. Nota general en los 3 idiomas (`data/textos.js`), en cada página de platos y en Alérgenos: ca «Pot contenir traces, consulta al personal», es «Puede contener trazas, consulta al personal», en «May contain traces, please ask our staff».
+5. Página Alérgenos: vuelven filtro y tabla (ya programados); contar tipos y sabores; un alérgeno en trazas nunca sale como «Apto».
+6. `scripts/check.mjs`: validar `trazas` y los alérgenos de tipos/rellenos/sabores. Capturas en los 3 idiomas y comparar la web con la hoja fila por fila.
+7. Actualizar la regla de alérgenos de `CLAUDE.md` y repetir la revisión si cambia una receta o un proveedor.
+
 **Cambios de la clienta (2026-12-29, juntados en `main`; push lo hace Adam):** fuera tostada «Huevo y queso» y Roll; «Batido cremoso» pasa a «Lattes y frappés» con dos grupos de sabores. 64 platos. Las notas de abajo que citan lo borrado son históricas.
 - **Pendiente: la clienta manda fotos nuevas del Brunch Jana y del Jana Bowl** (mientras, se mantienen las actuales).
 - Pendiente: la clienta confirma el precio de Lattes y frappés (5,50 € orientativo, el mismo para todos los sabores).
