@@ -1,6 +1,8 @@
 # BACKLOG
 
 ## >RESUME HERE
+**Gluten añadido (2026-12-29, Adam):** magdalenas, bizcocho, pancakes, cheesecake, crepe, minidulces, taco francés y pastela y brewat. Todo plato con masa o pan ya muestra gluten.
+
 **Alérgenos publicados (2026-12-29, la clienta acepta; sin hoja firmada):** solo lo seguro por la descripción, como «Contiene al menos:», con la nota «Puede contener otros alérgenos y trazas…». Filtro y tabla apagados (`config.alergenosCompletos: false`): con datos parciales marcarían como «Apto» lo que no lo es. Cuando vuelva la hoja firmada, seguir el plan de abajo y poner `alergenosCompletos: true`.
 
 **Probables SIN publicar, a confirmar (producto: alérgenos · preguntas):**
@@ -35,22 +37,22 @@
 - `bikini`: — · ¿El pan de molde lleva leche o soja? ¿Se unta mantequilla?
 - `bikini · De la casa`: lácteos, soja · ¿Lleva queso o alguna salsa?
 - `bikini · Jamón de pavo y queso`: soja, sulfitos · Revisar etiqueta del jamón.
-- `taco-frances`: gluten, lácteos · ¿Qué salsa lleva (queso, huevo, mostaza, apio)? ¿Las patatas o la carne se fríen en aceite compartido?
+- `taco-frances`: lácteos · ¿Qué salsa lleva (queso, huevo, mostaza, apio)? ¿Las patatas o la carne se fríen en aceite compartido?
 - `taco-frances · Pollo`: huevo, mostaza, soja, apio
 - `taco-frances · Ternera`: huevo, mostaza, soja, apio, sulfitos
 - `taco-frances · Mixto`: huevo, mostaza, soja, apio, sulfitos
 - `mini-pizzas`: lácteos, soja, sulfitos · ¿Qué ingredientes llevan? ¿Atún, anchoas, marisco o embutido? ¿La salsa lleva apio?
-- `pastela-brewat`: gluten, huevo, frutos de cáscara, lácteos, sésamo · ¿De qué es el relleno de cada una (pollo, carne, pescado, marisco)? ¿Lleva almendra? ¿Se fríen en aceite compartido con pescado o marisco?
-- `magdalenas · Normal`: gluten, huevo, lácteos, soja · ¿Caseras o compradas? ¿Qué llevan?
-- `magdalenas · Integral`: gluten, huevo, lácteos, soja, frutos de cáscara · ¿Llevan frutos secos además de pipas y sésamo?
-- `bizcocho-chocolate`: gluten, huevo, lácteos, soja, frutos de cáscara · En la foto se ven láminas de almendra: ¿es así? ¿Lleva mantequilla?
-- `tortitas-pistacho`: gluten, huevo, lácteos, soja · ¿La masa lleva leche y huevo?
+- `pastela-brewat`: huevo, frutos de cáscara, lácteos, sésamo · ¿De qué es el relleno de cada una (pollo, carne, pescado, marisco)? ¿Lleva almendra? ¿Se fríen en aceite compartido con pescado o marisco?
+- `magdalenas · Normal`: huevo, lácteos, soja · ¿Caseras o compradas? ¿Qué llevan?
+- `magdalenas · Integral`: huevo, lácteos, soja, frutos de cáscara · ¿Llevan frutos secos además de pipas y sésamo?
+- `bizcocho-chocolate`: huevo, lácteos, soja, frutos de cáscara · En la foto se ven láminas de almendra: ¿es así? ¿Lleva mantequilla?
+- `tortitas-pistacho`: huevo, lácteos, soja · ¿La masa lleva leche y huevo?
 - `tortitas-pistacho · Con pistacho`: lácteos, soja · ¿Qué crema de pistacho es?
-- `minidulces`: gluten, huevo, lácteos, sésamo, soja, sulfitos · ¿Qué variedades hay y qué frutos secos llevan? ¿Sésamo, cacahuete, mantequilla?
-- `cheesecake`: gluten, huevo, soja · ¿Base de galleta? ¿Lleva frutos secos?
+- `minidulces`: huevo, lácteos, sésamo, soja, sulfitos · ¿Qué variedades hay y qué frutos secos llevan? ¿Sésamo, cacahuete, mantequilla?
+- `cheesecake`: huevo, soja · ¿Base de galleta? ¿Lleva frutos secos?
 - `cheesecake · Chocolate`: soja, frutos de cáscara
 - `cheesecake · Frutos rojos`: sulfitos
-- `crepe`: gluten, huevo, soja, frutos de cáscara · ¿El chocolate es sirope o Nutella (avellana)?
+- `crepe`: huevo, soja, frutos de cáscara · ¿El chocolate es sirope o Nutella (avellana)?
 - `batidos-cremosos`: lácteos · ¿Qué leche usan? ¿Ofrecen bebida de soja, avena o frutos secos? ¿Llevan nata o sirope?
 - `batidos-cremosos · Chai latte`: soja, gluten · Revisar etiqueta del preparado.
 - `batidos-cremosos · Latte vainilla`: soja
